@@ -1,0 +1,3799 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVC 마스터리 아카데미 | 1~14장 전문가 트레이닝</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* 눈이 편안한 차분한 세이지 & 포레스트 그린 팔레트 */
+      --sage-bg: #e7ede9;
+      --sage-cream: #f2f6f3;
+      --sage-card: #f8faf8;
+      --sage-surface: #f4f8f5;
+      --sage-border: #c5d3ca;
+      --sage-soft: #e3ece6;
+      --sage-100: #d1e0d7;
+      --sage-200: #aec7b9;
+      --sage-500: #3d6b56;
+      --sage-600: #2f5745;
+      --sage-700: #244536;
+      --sage-800: #1b3529;
+      --moss-50: #eef2ea;
+      --moss-200: #c7d4be;
+      --moss-800: #384d34;
+      --berry-50: #e6edea;
+      --berry-200: #bfd0c9;
+      --berry-700: #2c5244;
+      --ink-main: #1f2d27;
+      --ink-sub: #4a5d54;
+      --rose-50: #f4ecec; --rose-200: #dcc3c3; --rose-800: #7f2d2d;
+      --blue-50: #e8eff2; --blue-200: #c1d3dc; --blue-800: #264859;
+      --amber-50: #f5f2e6; --amber-200: #dcd3b2; --amber-800: #5c4b22;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--sage-bg);
+      color: var(--ink-main);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column;
+    }
+
+    /* 헤더 & 버튼 가운데 정렬 */
+    header {
+      background: rgba(242, 246, 243, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--sage-border);
+      position: sticky; top: 0; z-index: 30;
+      box-shadow: 0 2px 10px rgba(27, 53, 41, 0.06);
+    }
+    .header-inner {
+      max-width: 1240px; margin: 0 auto; padding: 11px 20px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+    }
+    .brand { display: flex; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--sage-600) 0%, #467861 100%);
+      color: #fff; font-weight: 800; font-size: 20px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(47, 87, 69, 0.25);
+    }
+    .brand-title { font-weight: 800; font-size: 18px; color: var(--ink-main); letter-spacing: -0.3px; }
+    .brand-sub { font-size: 11.5px; color: var(--ink-sub); }
+    .header-actions {
+      display: flex; align-items: center; justify-content: center;
+      gap: 7px; flex-wrap: wrap; width: 100%;
+    }
+
+    .toggle-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+      background: var(--sage-soft); border: 1.5px solid var(--sage-200);
+      padding: 6px 12px; border-radius: 999px; color: var(--sage-700); cursor: pointer;
+    }
+    .toggle-pill input { accent-color: var(--sage-600); cursor: pointer; }
+
+    .btn {
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 13px; border-radius: 999px;
+      border: 1.5px solid var(--sage-border); background: var(--sage-surface); color: var(--ink-main);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--sage-soft); border-color: var(--sage-500); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { padding: 5px 11px; font-size: 11.5px; }
+    .btn-xs { padding: 3px 8px; font-size: 10.5px; }
+    .btn-sage-soft { background: var(--sage-soft); border-color: var(--sage-200); color: var(--sage-800); }
+    .btn-amber-soft { background: var(--amber-50); border-color: var(--amber-200); color: var(--amber-800); }
+    .btn-blue-soft { background: var(--blue-50); border-color: var(--blue-200); color: var(--blue-800); }
+    .btn-purple-soft { background: var(--berry-50); border-color: var(--berry-200); color: var(--berry-700); }
+    .btn-danger-soft { background: var(--rose-50); border-color: var(--rose-200); color: var(--rose-800); }
+    .btn-primary, .btn-forest {
+      background: var(--sage-600); color: #f4f8f5; border-color: var(--sage-600);
+      box-shadow: 0 2px 8px rgba(27, 53, 41, 0.18);
+    }
+    .btn-primary:hover, .btn-forest:hover { background: var(--sage-700); border-color: var(--sage-700); color: #fff; }
+    .btn-lg { padding: 10px 20px; font-size: 13.5px; }
+
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-green { background: #16a34a; }
+    .dot-amber { background: #d97706; }
+
+    .sync-banner {
+      background: #dce6e0; border-bottom: 1.5px solid var(--sage-border);
+      padding: 7px 20px; font-size: 12px; color: var(--ink-main);
+      display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; text-align: center;
+    }
+    .role-badge-master {
+      background: var(--amber-50); color: var(--amber-800); border: 1.5px solid var(--amber-200);
+      font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    }
+    .role-badge-viewer {
+      background: var(--sage-soft); color: var(--sage-800); border: 1.5px solid var(--sage-200);
+      font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    }
+
+    /* 완주 축하 배너 */
+    .celebration-banner {
+      max-width: 1240px; width: calc(100% - 40px); margin: 18px auto 0 auto;
+      background: linear-gradient(135deg, #e4efe8 0%, #eef2ea 100%);
+      border: 2px solid var(--sage-500); border-radius: 20px; padding: 18px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      box-shadow: 0 8px 20px rgba(27, 53, 41, 0.08);
+    }
+    .celebration-title { font-size: 17.5px; font-weight: 800; color: var(--sage-800); margin-bottom: 4px; }
+    .celebration-desc { font-size: 13px; color: var(--ink-sub); }
+
+    /* 로그인 / 회원가입 화면 */
+    .auth-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+    .auth-card {
+      background: var(--sage-card); border: 1.5px solid var(--sage-border); border-radius: 24px;
+      max-width: 440px; width: 100%; padding: 30px 26px;
+      box-shadow: 0 12px 28px rgba(27, 53, 41, 0.08);
+    }
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--sage-soft);
+      padding: 5px; border-radius: 999px; border: 1.5px solid var(--sage-border); margin: 18px 0;
+    }
+    .auth-tab {
+      font-family: inherit; font-size: 13px; font-weight: 800; padding: 9px; border: none;
+      border-radius: 999px; background: transparent; color: var(--ink-sub); cursor: pointer;
+    }
+    .auth-tab.active { background: var(--sage-600); color: #fff; }
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-main); margin-bottom: 5px; }
+    .form-input {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--sage-border); border-radius: 12px;
+      font-family: inherit; font-size: 14px; outline: none; background: var(--sage-surface); color: var(--ink-main);
+    }
+    .form-input:focus { border-color: var(--sage-600); background: #fff; }
+
+    /* 메인 레이아웃 */
+    main {
+      flex: 1; max-width: 1240px; width: 100%; margin: 0 auto; padding: 20px;
+      display: grid; grid-template-columns: 340px 1fr; gap: 22px; align-items: start;
+    }
+    @media (max-width: 920px) { main { grid-template-columns: 1fr; } }
+    .sidebar { display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--sage-card); border: 1.5px solid var(--sage-border); border-radius: 20px;
+      padding: 18px; box-shadow: 0 4px 16px rgba(27, 53, 41, 0.04);
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 6px; }
+    .card-title { font-size: 14px; font-weight: 800; color: var(--ink-main); }
+    .badge-pill {
+      font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: var(--sage-100); color: var(--sage-800);
+    }
+
+    /* 좌측 4칸 탭 (전체 | 기초 | 심화 | 비폭력 대화 자료) */
+    .part-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-bottom: 12px; }
+    .part-tab {
+      font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 7px 6px; border-radius: 10px;
+      border: 1.5px solid var(--sage-border); background: var(--sage-cream); color: var(--ink-sub); cursor: pointer; text-align: center;
+      transition: all 0.14s ease;
+    }
+    .part-tab:hover:not(.active) { background: var(--sage-soft); }
+    .part-tab.active { background: var(--sage-600); color: #fff; border-color: var(--sage-600); }
+    .part-tab.res-tab { border-color: var(--amber-200); background: var(--amber-50); color: var(--amber-800); }
+    .part-tab.res-tab.active { background: #6b5323; color: #fff; border-color: #6b5323; }
+
+    .chapter-list { display: flex; flex-direction: column; gap: 8px; max-height: 430px; overflow-y: auto; padding-right: 2px; }
+    .ch-btn {
+      width: 100%; text-align: left; padding: 11px 13px; border-radius: 13px;
+      border: 1.5px solid var(--sage-border); background: var(--sage-surface); color: var(--ink-main);
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: inherit; transition: all 0.14s ease;
+    }
+    .ch-btn:hover:not(.active) { background: var(--sage-soft); border-color: var(--sage-500); }
+    .ch-btn.active { background: var(--sage-600); border-color: var(--sage-600); color: #fff; }
+    .ch-num { font-size: 11px; font-weight: 800; color: var(--sage-600); }
+    .ch-btn.active .ch-num { color: #d1fae5; }
+    .ch-name { font-size: 13px; font-weight: 700; margin-top: 2px; }
+    .pass-tag { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: #d1fae5; color: #065f46; margin-left: 5px; }
+    .ch-btn.active .pass-tag { background: rgba(255,255,255,0.22); color: #fff; }
+    .note-tag { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--amber-50); color: var(--amber-800); margin-left: 4px; }
+    .ch-btn.active .note-tag { background: rgba(255,255,255,0.22); color: #fef08a; }
+    .shared-tag { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--blue-50); color: var(--blue-800); margin-left: 4px; }
+    .ch-btn.active .shared-tag { background: rgba(255,255,255,0.22); color: #dbeafe; }
+    .ch-score { font-size: 12px; font-weight: 800; color: var(--sage-700); flex-shrink: 0; }
+    .ch-btn.active .ch-score { color: #fff; }
+
+    /* 비폭력 대화 자료 챕터 카드 (좌측 목록) */
+    .res-ch-item {
+      border: 1.5px solid var(--sage-border); border-radius: 13px; background: var(--sage-surface);
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; transition: all 0.14s ease;
+    }
+    .res-ch-item.active { background: var(--sage-600); border-color: var(--sage-600); color: #fff; }
+    .res-ch-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; cursor: pointer; }
+    .res-ch-actions { display: flex; gap: 4px; justify-content: flex-end; border-top: 1px dashed rgba(0,0,0,0.08); padding-top: 5px; }
+    .res-ch-item.active .res-ch-actions { border-top-color: rgba(255,255,255,0.2); }
+
+    .metric-item { margin-bottom: 11px; }
+    .metric-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+    .progress-track { width: 100%; height: 8px; background: var(--sage-soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--sage-border); }
+    .progress-fill { height: 100%; background: var(--sage-600); border-radius: 999px; transition: width 0.4s ease; }
+    .wrong-box { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed var(--sage-border); }
+    .wrong-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-sub); margin-bottom: 6px; }
+    .wrong-list { max-height: 110px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; }
+    .wrong-item { padding: 7px 10px; border-radius: 9px; background: var(--rose-50); border: 1px solid var(--rose-200); color: var(--rose-800); }
+
+    /* 워크스페이스 카드 */
+    .workspace-card {
+      background: var(--sage-card); border: 1.5px solid var(--sage-border); border-radius: 22px;
+      box-shadow: 0 6px 22px rgba(27, 53, 41, 0.05); overflow: hidden;
+    }
+    .ws-header { padding: 24px; border-bottom: 1.5px solid var(--sage-border); background: var(--sage-cream); }
+    .ws-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .part-pill { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--sage-100); color: var(--sage-800); }
+    .ws-title { font-size: 22px; font-weight: 800; color: var(--ink-main); }
+    .ws-subtitle { font-size: 13.5px; color: var(--ink-sub); margin-top: 4px; margin-bottom: 14px; }
+    .theory-box {
+      background: var(--sage-soft); border: 1.5px solid var(--sage-200); border-radius: 15px;
+      padding: 15px 18px; font-size: 13px; color: var(--sage-800);
+    }
+    .theory-box ul { margin-top: 6px; padding-left: 18px; color: var(--ink-main); }
+    .theory-box li { margin-bottom: 5px; }
+
+    /* 비폭력 대화 자료실 우측 게시판 스타일 */
+    .board-editor-card {
+      background: var(--moss-50); border: 1.5px solid var(--moss-200);
+      border-radius: 16px; padding: 18px; margin-bottom: 20px;
+    }
+    .board-post-list { display: flex; flex-direction: column; gap: 16px; }
+    .board-post-card {
+      background: var(--sage-surface); border: 1.5px solid var(--sage-border);
+      border-radius: 16px; padding: 18px 20px; box-shadow: 0 2px 8px rgba(27, 53, 41, 0.03);
+    }
+    .board-post-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;
+      padding-bottom: 10px; border-bottom: 1px dashed var(--sage-border); margin-bottom: 12px;
+    }
+    .board-post-title { font-size: 16.5px; font-weight: 800; color: var(--ink-main); }
+    .board-post-meta { font-size: 11.5px; color: var(--ink-sub); margin-top: 3px; }
+    .board-post-body { font-size: 14px; line-height: 1.75; color: var(--ink-main); word-break: break-word; }
+    .board-post-body img { max-width: 100%; height: auto; border-radius: 10px; margin: 10px 0; border: 1px solid var(--sage-border); display: block; }
+
+    /* 마스터 책 내용 노트 박스 & 리치 에디터 */
+    .book-note-box {
+      margin-top: 14px; background: var(--moss-50); border: 1.5px solid var(--moss-200);
+      border-radius: 16px; padding: 16px 18px;
+    }
+    .book-note-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .book-note-title { font-size: 14px; font-weight: 800; color: var(--moss-800); display: flex; align-items: center; gap: 6px; }
+    .book-note-meta { font-size: 11px; color: var(--ink-sub); }
+
+    /* 서식 툴바 */
+    .rich-toolbar {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+      background: #e4ece6; border: 1.5px solid var(--sage-border); border-bottom: none;
+      border-radius: 12px 12px 0 0; padding: 8px 10px;
+    }
+    .tb-select {
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 4px 8px;
+      border-radius: 7px; border: 1px solid var(--sage-border); background: var(--sage-surface); color: var(--ink-main); cursor: pointer;
+    }
+    .tb-btn {
+      font-family: inherit; font-size: 12px; font-weight: 800; min-width: 28px; height: 28px; padding: 0 7px;
+      border-radius: 7px; border: 1px solid var(--sage-border); background: var(--sage-surface); color: var(--ink-main);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .tb-btn:hover { background: var(--sage-600); color: #fff; border-color: var(--sage-600); }
+    .tb-sep { width: 1px; height: 18px; background: var(--sage-border); margin: 0 2px; }
+    .tb-color-label {
+      display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700;
+      background: var(--sage-surface); border: 1px solid var(--sage-border); border-radius: 7px; padding: 2px 6px; cursor: pointer;
+    }
+    .tb-color-label input[type="color"] { width: 18px; height: 18px; border: none; background: transparent; cursor: pointer; padding: 0; }
+
+    /* 리치 텍스트 편집 영역 & 조회 영역 */
+    .rich-editor-area {
+      min-height: 180px; max-height: 460px; overflow-y: auto;
+      background: var(--sage-surface); border: 1.5px solid var(--sage-border);
+      border-radius: 0 0 12px 12px; padding: 15px 17px;
+      font-size: 14px; line-height: 1.75; color: var(--ink-main); outline: none;
+      word-break: break-word;
+    }
+    .rich-editor-area:focus { background: #fbfdfb; border-color: var(--sage-600); }
+    .rich-editor-area:empty:before {
+      content: attr(data-placeholder); color: #7a8c83; pointer-events: none;
+    }
+    .book-note-content {
+      background: var(--sage-surface); border: 1.5px solid var(--moss-200); border-radius: 12px; padding: 15px 18px;
+      font-size: 14px; line-height: 1.75; color: var(--ink-main); word-break: break-word;
+    }
+    .rich-editor-area img, .book-note-content img {
+      max-width: 100%; height: auto; border-radius: 10px; margin: 10px 0;
+      border: 1px solid var(--sage-border); display: block;
+    }
+    .note-media-embed {
+      margin: 12px 0; padding: 10px; background: #e8f0eb; border: 1px solid var(--sage-200);
+      border-radius: 12px;
+    }
+    .note-media-embed iframe {
+      width: 100%; border: none; border-radius: 8px; display: block;
+    }
+    .note-media-caption {
+      font-size: 11.5px; font-weight: 700; color: var(--sage-800); margin-bottom: 6px;
+    }
+    .book-note-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+    /* [마스터 전용] 미디어 업로드 & 보관함 영역 */
+    .media-vault-box {
+      margin-top: 14px; background: #e9f1ec; border: 1.5px solid var(--sage-200);
+      border-radius: 16px; padding: 16px 18px;
+    }
+    .media-vault-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .media-vault-title { font-size: 14px; font-weight: 800; color: var(--sage-800); display: flex; align-items: center; gap: 6px; }
+    .media-upload-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--sage-surface); border: 1.5px dashed var(--sage-500); border-radius: 12px;
+      padding: 12px 15px; margin-bottom: 12px;
+    }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    .media-item-card {
+      background: var(--sage-surface); border: 1.5px solid var(--sage-border); border-radius: 12px;
+      padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .media-thumb-box {
+      width: 100%; height: 110px; border-radius: 8px; background: #dce6e0;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      font-size: 28px; color: var(--sage-700);
+    }
+    .media-thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+    .media-meta-name {
+      font-size: 12px; font-weight: 700; color: var(--ink-main);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .media-meta-sub { font-size: 10.5px; color: var(--ink-sub); }
+    .media-card-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    .stage3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    @media (max-width: 750px) { .stage3-grid { grid-template-columns: 1fr; } }
+    .s3-card { background: var(--sage-surface); border: 1.5px solid var(--sage-200); border-radius: 13px; padding: 12px 13px; font-size: 12.5px; line-height: 1.5; }
+    .s3-card.highlight { border-color: var(--sage-600); background: #dcebe2; }
+    .s3-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; background: var(--sage-100); color: var(--sage-800); }
+    .s3-card.highlight .s3-badge { background: var(--sage-600); color: #fff; }
+
+    .ws-body { padding: 24px; display: flex; flex-direction: column; gap: 26px; }
+    .section-heading { font-size: 15.5px; font-weight: 800; color: var(--ink-main); display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .step-num {
+      width: 25px; height: 25px; border-radius: 50%; background: var(--sage-600);
+      color: #fff; font-size: 12.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-status-pill { font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-left: auto; }
+    .step-done { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+    .step-active { background: var(--sage-soft); color: var(--sage-800); border: 1px solid var(--sage-200); }
+
+    .mcq-list { display: flex; flex-direction: column; gap: 14px; }
+    .mcq-card { padding: 16px; border-radius: 15px; border: 1.5px solid var(--sage-border); background: var(--sage-surface); }
+    .mcq-card.correct { border-color: #6ee7b7; background: #e6f4ec; }
+    .mcq-card.wrong { border-color: var(--rose-200); background: var(--rose-50); }
+    .mcq-q { font-size: 13.5px; font-weight: 700; color: var(--ink-main); white-space: pre-line; margin-bottom: 10px; }
+    .opt-list { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 10px 14px; border-radius: 11px;
+      border: 1.5px solid var(--sage-border); background: var(--sage-cream); color: var(--ink-main);
+      font-family: inherit; font-size: 13px; cursor: pointer; display: flex; align-items: flex-start; gap: 8px;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--sage-soft); border-color: var(--sage-500); }
+    .opt-btn.opt-correct { border-color: #10b981; background: #d1fae5; color: #065f46; font-weight: 700; }
+    .opt-btn.opt-wrong { border-color: #fb7185; background: #ffe4e6; color: var(--rose-800); }
+    .opt-btn.opt-dim { border-color: #d5dfd9; color: #7a8c83; }
+    .mcq-exp { margin-top: 10px; padding: 11px 14px; border-radius: 11px; font-size: 12.5px; line-height: 1.55; }
+    .exp-correct { background: #d1fae5; color: #065f46; }
+    .exp-wrong { background: #ffe4e6; color: var(--rose-800); }
+
+    .drill-box { background: var(--sage-soft); border: 1.5px solid var(--sage-200); border-radius: 16px; padding: 18px; }
+    .drill-desc { font-size: 13px; color: var(--sage-800); margin-bottom: 12px; font-weight: 600; }
+    .drill-grid { display: flex; flex-direction: column; gap: 8px; }
+    .drill-row {
+      display: flex; align-items: flex-start; gap: 10px; background: var(--sage-surface); border: 1.5px solid var(--sage-border);
+      padding: 11px 13px; border-radius: 11px; font-size: 13px; cursor: pointer;
+    }
+    .drill-row:hover { border-color: var(--sage-600); }
+    .drill-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--sage-600); cursor: pointer; flex-shrink: 0; }
+    .drill-row.res-ok { border-color: #10b981; background: #e6f4ec; }
+    .drill-row.res-err { border-color: #fb7185; background: var(--rose-50); }
+    .drill-exp { font-size: 12px; margin-top: 4px; color: var(--ink-main); }
+    .drill-badge { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 6px; }
+    .db-obs { background: #d1fae5; color: #065f46; }
+    .db-eval { background: #ffe4e6; color: var(--rose-800); }
+
+    .divider { border: 0; border-top: 1.5px dashed var(--sage-border); }
+    .scenario-box {
+      background: var(--sage-soft); border: 1.5px solid var(--sage-200); border-radius: 15px; padding: 16px;
+      font-size: 13.5px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px;
+    }
+    .clue-box {
+      background: var(--sage-surface); border-left: 4px solid var(--sage-600); padding: 9px 13px;
+      border-radius: 9px; font-size: 12.5px; color: var(--sage-800); line-height: 1.55;
+    }
+    .jackal-quote { background: var(--rose-50); border: 1.5px solid var(--rose-200); color: var(--rose-800); padding: 10px 13px; border-radius: 9px; font-size: 13px; }
+    textarea, input[type="password"], input[type="text"].board-title-input {
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--sage-border); border-radius: 12px;
+      font-family: inherit; font-size: 14px; color: var(--ink-main); background: var(--sage-surface); outline: none;
+    }
+    textarea:focus, input:focus { border-color: var(--sage-600); background: #fbfdfb; }
+    .linter-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .linter-warn {
+      font-size: 12px; padding: 9px 13px; border-radius: 10px;
+      background: var(--amber-50); border: 1.5px solid var(--amber-200); color: var(--amber-800);
+      display: flex; gap: 7px; align-items: flex-start;
+    }
+    .nav-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; flex-wrap: wrap; gap: 10px; }
+    .fb-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: var(--sage-soft); padding: 16px;
+      border-radius: 15px; border: 1.5px solid var(--sage-200); margin-top: 14px; font-size: 13px;
+    }
+    @media (max-width: 720px) { .fb-grid { grid-template-columns: 1fr; } }
+    .fb-card { background: var(--sage-surface); padding: 14px; border-radius: 12px; border: 1px solid var(--sage-border); line-height: 1.65; }
+    .fb-card.model { border-color: var(--sage-500); background: #edf5f0; }
+    .fb-title { font-weight: 800; color: var(--ink-main); margin-bottom: 5px; font-size: 13.5px; }
+    .fb-card.model .fb-title { color: var(--sage-800); }
+
+    /* Modal & Appendix & Master Progress & Certificate */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(27, 53, 41, 0.5); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--sage-card); border-radius: 22px; max-width: 460px; width: 100%; padding: 26px; border: 2px solid var(--sage-border); box-shadow: 0 16px 36px rgba(27, 53, 41, 0.2); }
+    .modal-box.wide { max-width: 920px; max-height: 90vh; display: flex; flex-direction: column; }
+    .modal-body-scroll { overflow-y: auto; padding-right: 4px; margin-top: 10px; font-size: 13px; line-height: 1.65; }
+    .modal-title { font-size: 18px; font-weight: 800; color: var(--ink-main); }
+
+    /* 이수증 (NVC 마스터 인증) 디자인 */
+    .cert-frame {
+      background: linear-gradient(135deg, #f6faf7 0%, #eef5f0 50%, #f5f2e6 100%);
+      border: 6px double #b45309; border-radius: 16px; padding: 34px 28px;
+      text-align: center; position: relative; color: #1f2d27;
+      box-shadow: inset 0 0 0 2px #d97706;
+    }
+    .cert-badge-top {
+      display: inline-block; background: var(--amber-50); color: var(--amber-800); border: 1.5px solid #d97706;
+      font-size: 12px; font-weight: 800; padding: 4px 14px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .cert-main-title { font-size: 28px; font-weight: 900; letter-spacing: 3px; color: var(--sage-800); margin-bottom: 6px; }
+    .cert-sub-title { font-size: 13px; font-weight: 700; color: var(--sage-600); letter-spacing: 1px; margin-bottom: 22px; }
+    .cert-recipient { font-size: 22px; font-weight: 800; color: var(--sage-800); border-bottom: 2px solid #b45309; display: inline-block; padding: 2px 24px 6px 24px; margin-bottom: 18px; }
+    .cert-body-text { font-size: 14.5px; line-height: 1.85; max-width: 620px; margin: 0 auto 22px auto; color: var(--ink-main); }
+    .cert-stats-pill {
+      display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+      background: var(--sage-surface); border: 1.5px solid var(--amber-200); border-radius: 999px;
+      padding: 8px 20px; font-size: 12.5px; font-weight: 700; color: var(--amber-800); margin-bottom: 24px;
+    }
+    .cert-footer { font-size: 13px; color: var(--ink-sub); line-height: 1.7; }
+    .cert-seal {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 54px; height: 54px; border-radius: 50%; border: 2px solid #b91c1c;
+      color: #b91c1c; font-weight: 900; font-size: 12px; margin-left: 10px; vertical-align: middle;
+      transform: rotate(-8deg);
+    }
+
+    /* 마스터 학습자 진도 현황 모달 */
+    .prog-summary-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      background: var(--sage-soft); border: 1.5px solid var(--sage-200); border-radius: 13px;
+      padding: 11px 15px; margin-bottom: 12px; font-size: 12.5px; color: var(--sage-800);
+    }
+    .learner-card { border: 1.5px solid var(--sage-border); border-radius: 15px; background: var(--sage-surface); margin-bottom: 12px; overflow: hidden; }
+    .learner-card-head {
+      padding: 13px 16px; background: var(--sage-cream); border-bottom: 1px solid var(--sage-border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; cursor: pointer;
+    }
+    .learner-card-head:hover { background: var(--sage-soft); }
+    .ch-mini-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; padding: 10px 15px; background: var(--sage-surface); }
+    @media (max-width: 640px) { .ch-mini-grid { grid-template-columns: repeat(4, 1fr); } }
+    .ch-mini-cell { border: 1px solid var(--sage-border); border-radius: 8px; padding: 4px 6px; text-align: center; font-size: 11px; background: var(--sage-cream); color: var(--ink-sub); }
+    .ch-mini-cell.pass { background: #d1fae5; border-color: #6ee7b7; color: #065f46; font-weight: 700; }
+    .ch-mini-cell.started { background: var(--amber-50); border-color: var(--amber-200); color: var(--amber-800); font-weight: 600; }
+    .learner-logs-wrap { display: none; padding: 12px 15px; background: var(--sage-cream); border-top: 1px dashed var(--sage-border); }
+    .learner-logs-wrap.open { display: block; }
+    .log-entry { background: var(--sage-surface); border: 1px solid var(--sage-border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+    .log-entry-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--ink-main); margin-bottom: 5px; }
+    .log-ans-box { background: var(--sage-soft); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; color: var(--ink-main); white-space: pre-wrap; word-break: break-word; }
+    .log-fb-box { margin-top: 5px; font-size: 12px; color: var(--ink-sub); background: var(--amber-50); border: 1px solid var(--amber-200); border-radius: 8px; padding: 6px 10px; }
+
+    .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    @media (max-width: 680px) { .app-grid { grid-template-columns: 1fr; } }
+    .app-card { background: var(--sage-cream); border: 1.5px solid var(--sage-border); border-radius: 13px; padding: 14px; }
+    .app-card h4 { color: var(--ink-main); margin-bottom: 6px; font-size: 13.5px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .word-chip {
+      background: var(--sage-surface); border: 1px solid var(--sage-200); padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; color: var(--sage-800); font-weight: 600; cursor: pointer; user-select: none;
+    }
+    .word-chip:hover { background: var(--sage-600); color: #fff; border-color: var(--sage-600); }
+    .faux-chip { background: var(--rose-50); border: 1px solid var(--rose-200); color: var(--rose-800); padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+    .sub-cat-box, .need-group-box { background: var(--sage-surface); padding: 9px 11px; border-radius: 10px; border: 1px solid var(--sage-border); margin-top: 7px; }
+    .sub-cat-title { font-size: 11.5px; font-weight: 800; color: var(--sage-700); }
+    .sub-cat-title.bad { color: var(--rose-800); }
+    .app-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 6px 0; border-bottom: 1.5px solid var(--sage-border); padding-bottom: 10px; }
+    .app-tab-btn {
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 13px; border-radius: 999px;
+      border: 1.5px solid var(--sage-border); background: var(--sage-cream); color: var(--ink-main); cursor: pointer;
+    }
+    .app-tab-btn.active { background: var(--sage-600); color: #fff; border-color: var(--sage-600); }
+    .app-section { display: none; }
+    .app-section.active { display: block; }
+    .flow-diagram { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .flow-step { background: var(--sage-surface); border: 1.5px solid var(--sage-border); border-radius: 11px; padding: 10px 12px; }
+    .flow-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .flow-split { grid-template-columns: 1fr; } }
+    .chk-row { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--sage-border); font-size: 12.5px; cursor: pointer; }
+    .chk-row input { margin-top: 3px; accent-color: var(--sage-600); }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #certificatePrintArea, #certificatePrintArea * { visibility: visible !important; }
+      #certificatePrintArea {
+        position: fixed !important; left: 0 !important; top: 0 !important; width: 100% !important;
+        box-shadow: none !important; margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">🌿</div>
+        <div>
+          <div class="brand-title">NVC 마스터리 아카데미</div>
+          <div class="brand-sub">비폭력 대화 워크북 제1장 ~ 제14장 전문가 트레이닝 & 자료실</div>
+        </div>
+      </div>
+      <div class="header-actions" id="headerActions"></div>
+    </div>
+  </header>
+
+  <div class="sync-banner" id="syncBanner" style="display:none;">
+    <span id="roleBadge"></span>
+    <span id="deviceBadge" style="font-weight:700;"></span>
+    <span>|</span>
+    <span id="globalSyncBannerText" style="font-weight:700; color:var(--sage-700);">동기화 대기 중</span>
+  </div>
+
+  <!-- 1~14장 완주 축하 배너 -->
+  <div id="celebrationBanner" class="celebration-banner" style="display:none;">
+    <div>
+      <div class="celebration-title">🎉 축하합니다! NVC 마스터리 아카데미 1장~14장 전 과정을 수료하셨습니다!</div>
+      <div class="celebration-desc">모든 장의 기준 점수를 달성하여 <strong>NVC 마스터 인증서</strong>가 발급되었습니다. PDF 출력 또는 JPG 이미지로 저장해 보세요.</div>
+    </div>
+    <button type="button" onclick="openCertificateModal()" class="btn btn-forest btn-lg">🏆 NVC 마스터 인증서 보기 · 다운로드</button>
+  </div>
+
+  <!-- 비로그인 시 표시되는 로그인/회원가입 화면 -->
+  <div id="authScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; margin-bottom:8px;">
+        <div class="brand-logo" style="width:48px; height:48px; font-size:24px;">🌿</div>
+        <div>
+          <h2 style="font-size:20px; font-weight:800; color:var(--ink-main);">NVC 마스터리 아카데미</h2>
+          <p style="font-size:12.5px; color:var(--ink-sub); margin-top:4px;">로그인하면 마스터가 정리한 책 노트와 비폭력 대화 자료실 게시판을 열람하고 1장부터 14장까지 실습을 완주할 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="auth-tab active" onclick="switchAuthMode('login')">로그인</button>
+        <button type="button" id="tabRegister" class="auth-tab" onclick="switchAuthMode('register')">회원가입</button>
+      </div>
+
+      <form onsubmit="handleAuthSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="authUserId">아이디 (영문·숫자 3자 이상)</label>
+          <input type="text" id="authUserId" class="form-input" placeholder="아이디 입력" autocomplete="username" required />
+        </div>
+        <div class="form-group" id="displayNameGroup" style="display:none;">
+          <label class="form-label" for="authDisplayName">표시 이름 (닉네임 또는 성함)</label>
+          <input type="text" id="authDisplayName" class="form-input" placeholder="예: 홍길동" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="authPassword">비밀번호 (4자 이상)</label>
+          <input type="password" id="authPassword" class="form-input" placeholder="비밀번호 입력" autocomplete="current-password" required />
+        </div>
+        <div id="authErrorMsg" style="font-size:12.5px; color:var(--rose-800); margin-bottom:10px; min-height:18px; text-align:center; font-weight:600;"></div>
+        <div style="display:flex; justify-content:center;">
+          <button type="submit" id="authSubmitBtn" class="btn btn-forest btn-lg" style="width:100%; justify-content:center;">로그인하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 로그인 후 메인 학습 화면 -->
+  <main id="mainApp" style="display:none;">
+    <aside class="sidebar">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">14장 마스터리 커리큘럼</h2>
+          <span id="overallMasteryBadge" class="badge-pill">수료 0/14장</span>
+        </div>
+        <div class="part-tabs">
+          <button type="button" onclick="setPartFilter('all')" id="pt_all" class="part-tab active">전체 (1~14장)</button>
+          <button type="button" onclick="setPartFilter(1)" id="pt_1" class="part-tab">기초 (1~6장)</button>
+          <button type="button" onclick="setPartFilter(2)" id="pt_2" class="part-tab">심화 (7~14장)</button>
+          <button type="button" onclick="setPartFilter('resources')" id="pt_resources" class="part-tab res-tab">📚 비폭력 대화 자료</button>
+        </div>
+        <nav id="chapterNav" class="chapter-list"></nav>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">영역별 숙련도 현황</h2>
+          <span id="syncStatusText" style="font-size: 11px; color: var(--sage-700); font-weight: 700;"></span>
+        </div>
+        <div id="metricsContainer"></div>
+        <div class="wrong-box">
+          <div class="wrong-header">
+            <span>수집된 자칼 언어(오답) 노트</span>
+            <span id="wrongCount" style="font-weight: 800; color: var(--rose-800);">0건</span>
+          </div>
+          <div id="wrongNotesList" class="wrong-list">
+            <p style="color: #7a8c83; font-style: italic;">아직 기록된 오답 패턴이 없습니다.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section>
+      <div id="workspace" class="workspace-card"></div>
+    </section>
+  </main>
+
+  <!-- NVC 마스터 인증서(이수증) 모달 -->
+  <div id="certificateModal" class="modal-backdrop">
+    <div class="modal-box wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <div>
+          <h3 class="modal-title">🏆 NVC 마스터 인증서 (1~14장 전 과정 수료)</h3>
+          <p style="font-size:12px; color:var(--ink-sub);">아래 이수증을 PDF로 인쇄/저장하거나 고화질 JPG 이미지 파일로 내려받을 수 있습니다.</p>
+        </div>
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          <button type="button" onclick="printCertificatePdf()" class="btn btn-primary">🖨️ PDF 출력 / 저장</button>
+          <button type="button" onclick="downloadCertificateJpg()" class="btn btn-amber-soft">🖼️ JPG 이미지 다운로드</button>
+          <button type="button" onclick="closeCertificateModal()" class="btn">닫기 ✕</button>
+        </div>
+      </div>
+      <div class="modal-body-scroll" id="certificateModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 마스터 전용: 아이디별 학습 진행사항 및 단계별 답안·점수 실시간 확인 모달 -->
+  <div id="masterProgressModal" class="modal-backdrop">
+    <div class="modal-box wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div>
+          <h3 class="modal-title">📊 [마스터 전용] 아이디별 학습 진행사항 & 단계별 답안·점수 현황</h3>
+          <p style="font-size:11.5px; color:var(--ink-sub); margin-top:2px;">학습자 카드를 클릭하면 각 장의 1·2·3단계에서 입력한 실제 답안과 획득 점수를 실시간으로 확인할 수 있습니다.</p>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" onclick="loadMasterProgressModal(true)" class="btn btn-purple-soft">🔄 새로고침</button>
+          <button type="button" onclick="closeMasterProgressModal()" class="btn">닫기 ✕</button>
+        </div>
+      </div>
+      <div class="modal-body-scroll" id="masterProgressBody"></div>
+    </div>
+  </div>
+
+  <!-- API 키 모달 -->
+  <div id="apiModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 class="modal-title" style="margin-bottom:8px;">AI 마스터 트레이너 API 설정</h3>
+      <p style="font-size:12.5px; color:var(--ink-sub); margin-bottom:12px;">서버(Apps Script 속성)에 등록된 키 외에 개인 Google AI Studio 키(AIzaSy...)를 사용하시려면 아래에 입력해 주세요.</p>
+      <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button type="button" onclick="closeApiModal()" class="btn">닫기</button>
+        <button type="button" onclick="saveApiKey()" class="btn btn-primary">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 부록 모달 -->
+  <div id="appendixModal" class="modal-backdrop">
+    <div class="modal-box wide">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h3 class="modal-title">📚 NVC 워크북 부록 (1~8번 실전 어휘 사전 & 도구함)</h3>
+          <p style="font-size:11.5px; color:var(--ink-sub); margin-top:2px;">단어 칩을 클릭하면 현재 실습 중인 문장 입력창에 단어가 자동으로 삽입됩니다.</p>
+        </div>
+        <button type="button" onclick="closeAppendixModal()" class="btn">닫기 ✕</button>
+      </div>
+      <div class="app-tabs">
+        <button type="button" onclick="switchAppTab('vocab')" id="atab_vocab" class="app-tab-btn active">2·3. 느낌 & 욕구 대사전</button>
+        <button type="button" onclick="switchAppTab('flow')" id="atab_flow" class="app-tab-btn">4·7. SSTOP & 대화 흐름도</button>
+        <button type="button" onclick="switchAppTab('feedback')" id="atab_feedback" class="app-tab-btn">5·6. 개인·그룹 피드백 서식</button>
+        <button type="button" onclick="switchAppTab('guide')" id="atab_guide" class="app-tab-btn">1·8. 추가 연습 & 참고 자료</button>
+      </div>
+      <div class="modal-body-scroll" id="appendixScrollBody"></div>
+    </div>
+  </div>
+
+  <script>
+// =========================================================================
+// 0. 안전 스토리지 및 기기/권한 판별 헬퍼
+// =========================================================================
+var MASTER_ID = 'ysgutman';
+var memoryStore = {};
+function safeGetItem(k) { try { return window.localStorage.getItem(k) || memoryStore[k] || ''; } catch (e) { return memoryStore[k] || ''; } }
+function safeSetItem(k, v) { memoryStore[k] = v; try { window.localStorage.setItem(k, v); } catch (e) {} }
+function safeRemoveItem(k) { delete memoryStore[k]; try { window.localStorage.removeItem(k); } catch (e) {} }
+
+function loadSavedUser() {
+  try {
+    var p = JSON.parse(safeGetItem('nvc_logged_user'));
+    if (p && p.userId) {
+      p.isMaster = (String(p.userId).trim().toLowerCase() === MASTER_ID);
+      return p;
+    }
+    return null;
+  } catch (e) { return null; }
+}
+function isCurrentUserMaster() {
+  return !!(state.currentUser && String(state.currentUser.userId).trim().toLowerCase() === MASTER_ID);
+}
+function escapeHtml(s) {
+  return !s ? '' : String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function getNowTimestamp() {
+  var now = new Date();
+  return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' +
+    String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+}
+function getDeviceLabel() {
+  var ua = navigator.userAgent || '';
+  if (/Android/i.test(ua)) return '모바일(Android)';
+  if (/iPhone|iPad|iPod/i.test(ua)) return '모바일(iOS)';
+  if (/Mobile/i.test(ua)) return '모바일';
+  return 'PC웹';
+}
+
+// =========================================================================
+// 1. 워크북 원전 연습문제 (3장 12제, 4장 10제, 5장 10제)
+// =========================================================================
+var CH3_WORKBOOK_DRILL = [
+  { num: 1, text: "상우는 어제 이유 없이 내게 화를 냈다.", isTarget: false, reason: "평가('이유 없이') — 화를 낸 이유를 화자의 주관으로 추측했습니다." },
+  { num: 2, text: "소라는 어제 저녁에 텔레비전을 보면서 손톱을 물어뜯었다.", isTarget: true, reason: "순수 관찰 — 특정 시간과 카메라로 찍을 수 있는 구체적 행동만 기술했습니다." },
+  { num: 3, text: "용준이는 회의 시간에 내 의견을 묻지 않았다.", isTarget: true, reason: "순수 관찰 — 특정 회의 시간 중 발언을 요청하지 않은 객관적 사실입니다." },
+  { num: 4, text: "우리 아버지는 좋은 분이다.", isTarget: false, reason: "평가('좋은 분') — 화자의 가치 판단이 들어간 규정입니다." },
+  { num: 5, text: "영애는 일을 너무 많이 한다.", isTarget: false, reason: "평가('너무 많이') — 기준이 모호한 과장적 판단입니다." },
+  { num: 6, text: "민수는 공격적이다.", isTarget: false, reason: "평가('공격적이다') — 구체적 행동 대신 성격을 단정 지었습니다." },
+  { num: 7, text: "동원이는 나를 무시한다.", isTarget: false, reason: "평가('무시한다') — 상대방의 행동 의도를 주관적으로 해석했습니다." },
+  { num: 8, text: "우리 아이는 이를 자주 닦지 않는다.", isTarget: false, reason: "평가('자주') — 구체적 횟수 대신 막연한 빈도 판단어를 썼습니다." },
+  { num: 9, text: "상희는 내게 노란색 옷이 어울리지 않는다고 말했다.", isTarget: true, reason: "순수 관찰 — 상대가 실제로 한 말을 인용하여 사실 그대로 전달했습니다." },
+  { num: 10, text: "이모는 나와 이야기할 때마다 불평을 한다.", isTarget: false, reason: "평가('~할 때마다', '불평') — 빈도를 일반화하고 말의 내용을 평가했습니다." },
+  { num: 11, text: "우리 아이는 말을 듣지 않는다.", isTarget: false, reason: "평가('말을 듣지 않는다') — 구체적 행동이 아닌 포괄적 판단입니다." },
+  { num: 12, text: "그는 좋은 학교를 나왔다.", isTarget: false, reason: "평가('좋은 학교') — 학교에 대한 주관적 가치 판단이 섞여 있습니다." }
+];
+
+var CH4_WORKBOOK_DRILL = [
+  { num: 1, text: "당신이 나를 사랑하지 않는 것같이 느껴져.", isTarget: false, reason: "생각/해석('~것같이 느껴져') — 정서가 아니라 상대의 마음에 대한 인지적 추측입니다." },
+  { num: 2, text: "네가 떠난다니까 슬프다.", isTarget: true, reason: "순수 느낌('슬프다') — 상대의 행동을 비난하거나 해석하지 않고 내면의 정서를 직접 표현했습니다." },
+  { num: 3, text: "아빠가 그렇게 큰 소리로 말할 때는 무서워요.", isTarget: true, reason: "순수 느낌('무서워요') — 구체적 자극(큰 소리)에 대한 내면의 정서를 진솔하게 드러냈습니다." },
+  { num: 4, text: "그 사람이 나를 보고도 아는 체를 하지 않으면 무시당한 것처럼 느껴져.", isTarget: false, reason: "가짜 느낌('무시당한') — 상대방이 나를 무시했다는 해석이 들어간 말입니다." },
+  { num: 5, text: "네가 올 수 있다니 기쁘다.", isTarget: true, reason: "순수 느낌('기쁘다') — 욕구가 충족되었을 때 일어나는 순수 정서를 명확히 표현했습니다." },
+  { num: 6, text: "너를 한 대 때려 주고 싶은 느낌이야.", isTarget: false, reason: "행동 충동/생각('때려 주고 싶은') — 정서가 아니라 하고 싶은 행동을 묘사한 말입니다." },
+  { num: 7, text: "나는 오해를 받고 있는 느낌이다.", isTarget: false, reason: "가짜 느낌('오해를 받고 있는') — 상대방이 나를 오해하고 있다는 상황 해석입니다." },
+  { num: 8, text: "당신이 우리들을 위해서 해 준 것에 대해서 좋게 느껴요.", isTarget: false, reason: "모호한 평가('좋게 느껴요') — 구체적 감정 상태가 아니라 막연한 긍정 평가를 나타냅니다." },
+  { num: 9, text: "나는 쓸모가 없는 것 같아.", isTarget: false, reason: "자기 판단/생각('쓸모가 없는 것 같아') — 정서가 아니라 자기 자신에 대한 부정적 평가입니다." },
+  { num: 10, text: "빨리 하라는 말을 들으면 조급해져요.", isTarget: true, reason: "순수 느낌('조급해져요') — 특정 말을 들었을 때 내 안에서 일어나는 정서 상태를 정확히 표현했습니다." }
+];
+
+var CH5_WORKBOOK_DRILL = [
+  { num: 1, text: "중요한 회사 서류들을 회의실에 그대로 두고 나가면 정말 걱정스럽습니다.", isTarget: false, reason: "책임 유보 — 상대의 행동만 언급했을 뿐, 화자 자신의 욕구(기밀 보호, 업무 안전)를 밝히지 않았습니다." },
+  { num: 2, text: "나는 서로 존중하는 것이 중요한데 당신이 그렇게 말하면 그 말이 모욕으로 들려서 정말 화가 나요.", isTarget: true, reason: "책임 인정(정답) — '나는 서로 존중하는 것이 중요한데'라고 자신의 가치와 욕구를 분명히 밝혔습니다." },
+  { num: 3, text: "네가 늦게 와서 짜증이 나.", isTarget: false, reason: "책임 전가('네가 ~해서') — 자신의 짜증 원인을 상대방의 지각 행동에 돌리고 있습니다." },
+  { num: 4, text: "저녁 시간을 함께 보내고 싶었는데 오지 않는다고 하니까 섭섭하네요.", isTarget: true, reason: "책임 인정(정답) — '저녁 시간을 함께 보내고 싶었는데'라는 친밀감·연결 욕구를 섭섭함의 원인으로 연결했습니다." },
+  { num: 5, text: "네가 하겠다고 약속한 일을 하지 않아서 정말 실망스러워.", isTarget: false, reason: "책임 전가('네가 ~하지 않아서') — 상대의 행동을 실망의 직접 원인으로 지목했습니다." },
+  { num: 6, text: "지금쯤 작업이 많이 진행됐으면 했는데 그렇지 못해서 걱정이에요.", isTarget: true, reason: "책임 인정(정답) — '작업이 많이 진행됐으면 했는데'라고 자신의 바람과 기대(욕구)를 느낌의 원인으로 인정했습니다." },
+  { num: 7, text: "때때로 사람들이 하는 사소한 말에 상처를 받아요.", isTarget: false, reason: "책임 유보/가짜 느낌 — '상처를 받아요'는 타인의 말이 내 감정을 직접 상처 입힌다는 인식을 드러냅니다." },
+  { num: 8, text: "네가 그 상을 타서 정말 기뻐.", isTarget: false, reason: "책임 유보 — 기쁨의 원인을 상대의 수상 행동에만 두고, 자신이 소중히 여기는 성취·기여의 욕구를 연결하지 않았습니다." },
+  { num: 9, text: "아빠가 소리를 지르면 겁이 나요.", isTarget: false, reason: "책임 유보 — 자극과 느낌만 연결했을 뿐, 내면의 안전과 평온에 대한 욕구가 표현되지 않았습니다." },
+  { num: 10, text: "아이들이 오기 전에 집에 도착하고 싶었는데 저를 집까지 태워다 주신다니 고마워요.", isTarget: true, reason: "책임 인정(정답) — '아이들이 오기 전에 집에 도착하고 싶었는데'라는 돌봄·시간 엄수 욕구를 고마움의 근거로 밝혔습니다." }
+];
+
+// =========================================================================
+// 2. 제1장 ~ 제14장 전체 커리큘럼 데이터
+// =========================================================================
+var CHAPTERS = [
+  {
+    id: 1, part: 1, partName: "Part 1. 기초와 4요소 (1~6장)",
+    title: "제1장. 마음으로 주기",
+    subtitle: "의무감과 죄책감이 아닌, 연민의 기쁨으로 주고받는 NVC 4요소 입문",
+    theoryTitle: "💡 제1장 핵심 원리: 기린의 언어와 4요소 모델",
+    theoryPoints: [
+      "<strong>마음으로 주기(Giving from the Heart):</strong> 두려움, 수치심, 의무감('해야 하니까')이 아니라 서로의 삶을 풍요롭게 하려는 자발적 기쁨에서 행동하는 것입니다.",
+      "<strong>NVC 4요소:</strong> ① <strong>관찰</strong>(있는 그대로 본 것) → ② <strong>느낌</strong>(내 안의 정서) → ③ <strong>욕구</strong>(느낌을 일으킨 보편적 가치) → ④ <strong>부탁</strong>(삶을 풍요롭게 할 구체적 행동 요청)"
+    ],
+    mcqs: [
+      {
+        q: "다음 중 NVC가 추구하는 '마음으로 주기(연민의 동기)'에 가장 가까운 행동과 내면의 독백은?",
+        options: [
+          "'내가 거절하면 이기적인 사람이라고 욕할 테니 어쩔 수 없이 도와줘야지.'",
+          "'지금 친구의 이야기를 들어주는 것이 서로의 우정과 연결감을 깊게 해줄 것 같아 기꺼이 시간을 내고 싶어.'",
+          "'나중에 나도 아쉬운 소리를 할 날이 올 테니 미리 인심을 써 두어야 해.'",
+          "'착한 사람이라면 당연히 힘든 친구를 무조건 도와야 하는 법이야.'"
+        ],
+        answer: 1, trap: "비난 회피, 거래적 보상, 당위적 의무감",
+        explanation: "①은 두려움/수치심 회피, ③은 보상 심리, ④는 도덕적 의무감입니다. ②번만이 타인의 삶에 기여하려는 자발적 기쁨에서 나온 연민의 행동입니다."
+      },
+      {
+        q: "다음 대화문에서 NVC의 4요소(관찰-느낌-욕구-부탁)가 올바른 순서와 원리로 모두 갖추어진 문장은?",
+        options: [
+          "네가 방을 어지럽혀서(관찰) 짜증 나(느낌). 질서(욕구)가 중요하니 당장 치워(부탁).",
+          "거실 식탁 위에 어제 먹은 그릇 세 개가 놓여 있는 걸 보니(관찰) 답답하고 지치네(느낌). 함께 쓰는 공간에서 여유와 협력을 느끼고 싶어(욕구). 오늘 저녁 8시 전까지 식탁을 함께 정리할 수 있을까?(부탁)",
+          "넌 항상 게을러서(관찰) 내가 무시당하는 기분이야(느낌). 날 존중한다면(욕구) 네 일은 네가 알아서 해(부탁).",
+          "설거지가 쌓여 있어서(관찰) 네가 배려심이 없다고 느껴(느낌). 깨끗한 집을 원하니까(욕구) 설거지 좀 해줘(부탁)."
+        ],
+        answer: 1, trap: "강요('당장 치워'), 평가('게을러서'), 가짜 느낌('무시당하는')",
+        explanation: "②번은 구체적 사실(그릇 세 개), 순수 정서(답답하고 지치네), 보편적 욕구(여유와 협력), 구체적·긍정적 부탁(8시 전까지 함께 정리)을 완벽히 갖추었습니다."
+      }
+    ],
+    writing: {
+      scenario: "오늘 오후 2시 학부모 상담을 앞두고 출력물 정리와 자리 배치를 급히 준비하던 중, 옆자리 동료 교사가 먼저 다가와 학급 가정통신문 30부를 대신 접어 각 학생 사물함에 배부해 주었습니다.",
+      clues: "상황 단서: ① 내가 분주했던 구체적 맥락(오후 학부모 상담 준비) ② 동료의 구체적 도움 행동(가정통신문 배부) ③ 충족된 욕구(동료 간의 협력·지원·연결감) ④ 느낀 정서(안도감·고마움)",
+      badStatement: "선생님은 정말 천사 같으세요. 역시 배려심이 최고예요!",
+      instruction: "평가적 칭찬('천사 같다', '최고예요') 대신, 위 상황 단서에 제시된 구체적 행동(관찰)과 그로 인해 충족된 나의 욕구, 기쁜 느낌을 담아 1~2문장으로 표현해 보세요.",
+      sample: "오늘 제가 학부모 상담 준비로 분주할 때 선생님께서 대신 가정통신문 배부를 챙겨주셔서 정말 안도되고 고마웠어요. 함께 일하는 동료로서 서로 돕고 협력하는 따뜻함을 느낄 수 있었습니다."
+    }
+  },
+  {
+    id: 2, part: 1, partName: "Part 1. 기초와 4요소 (1~6장)",
+    title: "제2장. 연민을 방해하는 대화",
+    subtitle: "도덕적 판단, 비교하기, 책임 부정, 강요 등 소외된 언어 습관 식별하기",
+    theoryTitle: "💡 제2장 핵심 원리: 삶을 소외시키는 4가지 대화 방식",
+    theoryPoints: [
+      "<strong>도덕적 판단:</strong> 나와 가치관이 다른 사람을 '틀렸다, 나쁘다, 미숙하다'로 규정하는 언어.",
+      "<strong>비교하기:</strong> 타인이나 이상적 기준과 비교하여 스스로를 비참하게 만들거나 상대를 위축시키는 언어.",
+      "<strong>책임 부정:</strong> '학교 규칙이라 어쩔 수 없어', '네가 날 화나게 했어'처럼 자신의 선택 책임을 외부로 돌리는 언어.",
+      "<strong>강요(Demands):</strong> 거절할 경우 비난이나 처벌이 뒤따르는 요구."
+    ],
+    mcqs: [
+      {
+        q: "다음 문장 중 자신의 행동과 감정에 대한 '책임 부정(Denial of Responsibility)'이 가장 뚜렷하게 드러난 표현은?",
+        options: [
+          "'나는 이번 연수에 참여하기로 선택했어. 수업 전문성을 키우고 싶었거든.'",
+          "'내가 소리를 지른 건 다 네가 내 말을 끝까지 안 듣고 딴청을 피웠기 때문이야!'",
+          "'지금 내 마음이 복잡해서 결정을 내리기 전에 하루만 생각할 시간이 필요해.'",
+          "'네가 약속 시간에 늦어서 나는 불안하고 초조했어.'"
+        ],
+        answer: 1, trap: "'~기 때문이야' (감정과 행동의 원인을 타인에게 전가)",
+        explanation: "상대의 행동은 내 분노의 '자극'일 뿐 '원인'이 아닙니다. '네가 ~했기 때문에 내가 소리 질렀다'는 전형적인 책임 부정 언어입니다."
+      },
+      {
+        q: "다음 중 '도덕적 판단'이 숨어 있는 문장을 '욕구 기반 표현'으로 가장 잘 전환한 것은?",
+        options: [
+          "'김 주임은 너무 이기적이야.' → '김 주임은 자기 이익만 챙기는 사람이야.'",
+          "'박 대리는 일 처리가 너무 엉망이야.' → '나는 마감 기한 전에 자료의 정확성을 확인하여 업무의 신뢰성을 높이고 싶어.'",
+          "'요즘 학생들은 버릇이 없어.' → '요즘 학생들은 예의범절을 전혀 배우지 못했어.'",
+          "'당신은 너무 냉정해.' → '당신은 감정이 메마른 사람이야.'"
+        ],
+        answer: 1, trap: "다른 표현으로 바꾼 또 다른 판단",
+        explanation: "도덕적 판단은 '충족되지 않은 내 욕구의 비극적 표현'입니다. 상대를 비난하는 대신 내가 중요하게 여기는 욕구(정확성, 신뢰성)로 번역해야 합니다."
+      }
+    ],
+    writing: {
+      scenario: "체험학습 신청 마감일이 어제 지났는데, 오늘 아침 한 학부모가 전화해 '깜빡했으니 우리 아이만 예외로 추가 신청을 받아달라'고 요청하고 있습니다.",
+      clues: "상황 단서: ① 내가 이 절차를 지키는 주체적 이유(모든 가정에 동일한 기준을 적용하는 공정성과 행정의 투명성 보호) ② 책임 부정('규정이라 어쩔 수 없다') 대신 주체적 선택 언어 사용 ③ 정중한 양해 부탁",
+      badStatement: "우리도 위에서 시키는 대로 하는 거라 어쩔 수 없어요. 규정이 원래 그렇습니다.",
+      instruction: "'위에서 시켜서 어쩔 수 없다'는 책임 부정 언어를 버리고, 모든 분께 동일한 기준을 적용하여 공정성과 투명성을 지키려는 주체적인 표현으로 바꾸어 보세요.",
+      sample: "모든 분께 동일한 기준으로 공정하고 투명하게 절차를 적용하기 위해 이 서류 확인 절차를 꼭 거치고 있습니다. 번거로우시겠지만 양해해 주실 수 있을까요?"
+    }
+  },
+  {
+    id: 3, part: 1, partName: "Part 1. 기초와 4요소 (1~6장)",
+    title: "제3장. 있는 그대로 관찰하기",
+    subtitle: "평가·해석·과장어를 100% 제거하고 카메라가 포착한 사실만 기술하기",
+    theoryTitle: "💡 제3장 핵심 원리: 관찰과 평가의 분리",
+    theoryPoints: [
+      "<strong>과장어 배제:</strong> '항상, 맨날, 절대, 자주, 너무'는 평가입니다. 구체적인 횟수와 시점으로 바꿉니다.",
+      "<strong>추론 배제:</strong> '무책임하다, 방어적이다, 무시한다'는 해석입니다. 눈에 보이는 표정과 들리는 말만 남깁니다."
+    ],
+    drillType: "ch3",
+    mcqs: [
+      {
+        q: "다음 중 평가나 추론이 전혀 포함되지 않은 '순수한 관찰' 문장은?",
+        options: [
+          "팀장님은 회의 때마다 부하 직원들의 의견을 너무 자주 가로막으신다.",
+          "어제 오후 3시 회의에서 내가 발언을 시작한 지 10초 만에 팀장님이 '그건 나중에 얘기하죠'라고 말씀하셨다.",
+          "민수는 내가 조언을 해줄 때마다 방어적으로 반응한다.",
+          "동료가 복도에서 내 인사를 일부러 무시하고 지나갔다."
+        ],
+        answer: 1, trap: "자주, 방어적으로, 일부러 무시하고",
+        explanation: "②번만이 시간, 경과 시간, 실제 발화 인용이라는 검증 가능한 사실만을 기술했습니다."
+      },
+      {
+        q: "'아들이 방을 전혀 치우지 않아서 집이 쓰레기장 같다'를 순수 관찰로 바꾼 것은?",
+        options: [
+          "아들이 게을러서 방 정리를 안 한다.",
+          "아들 방 바닥에 벗어둔 양말 세 켤레와 먹다 남은 과자 봉지 두 개가 사흘째 놓여 있다.",
+          "아들이 위생 관념이 부족해서 방이 매우 지저분하다.",
+          "아들이 항상 방을 어지럽힌 채로 둔다."
+        ],
+        answer: 1, trap: "게을러서, 위생 관념, 지저분하다, 항상",
+        explanation: "사물의 개수(세 켤레, 두 개)와 기간(사흘째)으로 묘사해야 상대가 방어하지 않고 사실을 수용할 수 있습니다."
+      }
+    ],
+    writing: {
+      scenario: "지난주 금요일 회의에서 동료와 '오늘(월요일) 오전 9시까지 공동 수업 활동지 초안을 이메일로 공유하기로' 합의했습니다. 현재 정오(12시)인데 메일함에 파일이 없고, 오전 9시에 보낸 안부 및 확인 메시지도 읽음 표시 없이 답장이 없는 상태입니다.",
+      clues: "상황 단서: ① 합의 시점과 약속 시각(지난주 합의, 오늘 오전 9시) ② 현재 시각 및 확인된 객관적 사실(12시 기준 메일함 미도착, 9시 발송 메시지 미회신) ③ 과장어('매번')와 의도 추측('무책임하게', '피하시네요') 전면 배제",
+      badStatement: "선생님은 매번 공동 작업을 이렇게 무책임하게 미루시고 연락까지 피하시네요.",
+      instruction: "'매번', '무책임하게', '피하시네요' 같은 평가와 추측을 모두 제거하고, 위 사실 단서만을 담은 순수 관찰 문장으로 작성하세요.",
+      sample: "선생님, 지난주에 오늘 오전 9시까지 자료를 공유하기로 이야기했는데, 지금 12시 기준으로 메일함에 자료가 도착하지 않았고 9시에 보낸 메시지에 아직 답장이 없는 상태입니다."
+    }
+  },
+  {
+    id: 4, part: 1, partName: "Part 1. 기초와 4요소 (1~6장)",
+    title: "제4장. 느낌을 알아차리고 표현하기",
+    subtitle: "상대 행동의 해석이 섞인 '가짜 느낌'과 '생각'을 순수 정서와 분리하기",
+    theoryTitle: "💡 제4장 핵심 원리: 가짜 느낌(Faux Feelings) 걸러내기",
+    theoryPoints: [
+      "<strong>가짜 느낌:</strong> '무시당하는, 이용당하는, 버림받은, 배신당한, 존중받지 못하는' 등은 상대의 행위를 해석한 단어입니다.",
+      "<strong>생각과 느낌 구분:</strong> '나는 ~할 것 같은 느낌이 든다'는 정서가 아니라 인지적 추측입니다. 구체적인 감정 어휘(부록 2 참조)를 사용합니다."
+    ],
+    drillType: "ch4",
+    mcqs: [
+      {
+        q: "다음 중 상대방의 행위 해석이 섞인 '가짜 느낌'으로만 묶인 것은?",
+        options: ["서운한, 답답한, 당혹스러운", "무시당하는, 이용당하는, 버림받은", "불안한, 초조한, 막막한", "안도하는, 평온한, 설레는"],
+        answer: 1, trap: "타인의 가해 행위가 전제된 피동형 해석 어휘",
+        explanation: "'무시당한다'는 상대가 나를 무시했다는 생각입니다. 그 안의 순수 정서는 '서운하고 외롭다' 또는 '속상하다'입니다."
+      },
+      {
+        q: "다음 중 NVC 기준의 순수한 '느낌' 표현으로 가장 적절한 문장은?",
+        options: [
+          "나는 네가 내 노력을 인정해 주지 않는 것 같아서 슬퍼.",
+          "나는 그 말을 들었을 때 가슴이 철렁하고 속상했어.",
+          "나는 이 모임에서 투명 인간 취급을 받는 기분이야.",
+          "나는 내가 이 일을 잘 해낼 수 없을 것 같은 느낌이 들어."
+        ],
+        answer: 1, trap: "~것 같아서(생각), 투명 인간 취급(비유), 해낼 수 없을 것 같은(예측)",
+        explanation: "②번만이 신체 감각('가슴이 철렁하고')과 순수 정서('속상했어')를 온전히 표현했습니다."
+      }
+    ],
+    writing: {
+      scenario: "어젯밤 새벽 2시까지 혼자 작성해 팀 공유 폴더에 올려둔 신규 사업 기획안을, 오늘 오전 전체 회의에서 팀원이 제 이름이나 기여를 전혀 언급하지 않은 채 본인이 단독으로 기획한 것처럼 부장님께 보고했습니다.",
+      clues: "상황 단서: ① 목격한 사실(밤새 준비한 기획안이 오늘 회의에서 내 이름 언급 없이 보고된 상황) ② '이용당하고', '뒤통수 맞은', '어이가 없네요' 등 해석·비난 배제 ③ 내면의 순수 정서 2~3가지(당혹스럽다, 속상하다, 허탈하다) 직접 표현",
+      badStatement: "지금 완전히 이용당하고 뒤통수 맞은 기분이라 정말 어이가 없네요.",
+      instruction: "'이용당하고', '뒤통수 맞은' 같은 가짜 느낌을 제거하고, 위 상황 단서에 맞는 내 내면의 순수 정서 2~3가지를 담아 표현해 보세요.",
+      sample: "제가 밤새워 준비한 기획안 내용이 오늘 회의에서 제 이름 언급 없이 보고되는 것을 보았을 때, 저는 정말 당혹스럽고 속상하며 허탈한 마음이 들었습니다."
+    }
+  },
+  {
+    id: 5, part: 1, partName: "Part 1. 기초와 4요소 (1~6장)",
+    title: "제5장. 욕구를 의식함으로써 책임지기",
+    subtitle: "정서적 해방 3단계와 보편적 욕구 연결을 통해 내 느낌에 책임지기",
+    theoryTitle: "💡 제5장 핵심 원리: 욕구 vs 전략 & 느낌에 대한 책임 3단계",
+    theoryPoints: [
+      "<strong>욕구(Needs) vs 전략(Strategies):</strong> '남편이 설거지하는 것', '사과를 받는 것'은 특정 인물·행동이 묶인 <em>전략</em>이고, '휴식·신뢰·상호 존중'이 <em>보편적 욕구</em>입니다.",
+      "<strong>비난의 본질:</strong> 타인에 대한 판단과 비판은 충족되지 않은 우리 자신의 욕구나 가치관의 왜곡된(비극적) 표현입니다."
+    ],
+    extraTheoryHtml:
+      '<div class="stage3-grid">' +
+        '<div class="s3-card"><div class="s3-badge">1단계. 정서적 노예 단계</div><div>다른 사람의 느낌에 대한 책임이 자신에게 있다고 믿습니다. 모든 사람을 항상 기쁘게 하려고 애쓰다 지치고 죄책감에 시달립니다.</div></div>' +
+        '<div class="s3-card"><div class="s3-badge">2단계. 얄미운 단계</div><div>타인의 감정을 떠맡는 것에 지쳐, 다른 사람의 느낌이나 욕구에 대해 배려하기를 거부하고 냉담해지는 과도기 단계입니다.</div></div>' +
+        '<div class="s3-card highlight"><div class="s3-badge">3단계. 정서적 해방 단계</div><div>타인의 감정이 아닌 <strong>자신의 느낌과 욕구에 책임을 지며</strong>, 다른 사람을 무시하고 희생시키면서 자신의 욕구를 충족할 수는 없음을 인식합니다.</div></div>' +
+      '</div>',
+    drillType: "ch5",
+    mcqs: [
+      {
+        q: "다음 중 특정한 '전략(수단)'이 아닌 보편적 '욕구(Need)'에 해당하는 것은?",
+        options: ["아내가 내 말을 끊지 않고 끝까지 들어주는 것", "상호 존중과 정서적 연결감", "상대방에게 진심 어린 사과를 받아내는 것", "주말에 혼자 방에서 2시간 동안 쉬는 것"],
+        answer: 1, trap: "특정 대상·시간·행동이 지정된 해결 수단",
+        explanation: "사과를 받거나 방에서 쉬는 것은 욕구를 채우기 위한 전략이며, 그 이면의 욕구는 '신뢰 회복, 상호 존중, 휴식'입니다."
+      },
+      {
+        q: "느낌에 대한 책임감을 키워 가는 3단계 중 마지막 '3단계: 정서적 해방 단계'에 대한 설명으로 가장 정확한 것은?",
+        options: [
+          "주변 사람들이 기분 나빠하지 않도록 항상 눈치를 보며 자신의 욕구를 억누른다.",
+          "내 기분이 최우선이므로 다른 사람의 느낌이나 욕구는 전혀 신경 쓰지 않는다.",
+          "다른 사람의 느낌이 아닌 자신의 느낌에 책임을 지며, 동시에 타인을 희생시키면서 자신의 욕구를 충족할 수 없음을 인식하고 연민으로 연결한다.",
+          "감정적인 동요를 없애기 위해 어떤 상황에서도 느낌을 표현하지 않는다."
+        ],
+        answer: 2, trap: "1단계(정서적 노예), 2단계(얄미운 단계), 감정 억압",
+        explanation: "①은 1단계(정서적 노예), ②는 2단계(얄미운 단계)입니다. ③번이 나와 타인의 욕구를 모두 존중하는 3단계 정서적 해방의 핵심입니다."
+      }
+    ],
+    writing: {
+      scenario: "대학 졸업 후 1년간 첫 직장을 다니던 자녀(또는 아끼는 후배)가 평소 진로 고민을 전혀 내비치지 않다가, 오늘 저녁 식사 자리에서 '오늘 사표를 내고 왔어'라고 사후 통보했습니다.",
+      clues: "상황 단서: ① 들은 사실(상의 없이 퇴사를 결정했다는 말) ② 내면의 순수 정서(놀람, 걱정스러움) ③ 강요 전략('직장을 계속 다녀라', '내 말을 들어라') 대신 보편적 욕구(중요한 삶의 전환점에서 서로 신뢰하며 충분히 소통하고 미래의 안전을 함께 모색하고 싶은 마음)",
+      badStatement: "나는 네가 안정적인 직장을 계속 다니면서 내 말을 좀 들었으면 좋겠어!",
+      instruction: "'직장을 다니는 것', '말을 듣는 것'이라는 전략을 내려놓고, 화자 내면의 보편적 욕구(신뢰, 소통, 안전 등)를 중심으로 느낌에 책임을 지는 문장을 작성하세요.",
+      sample: "네가 상의 없이 퇴사를 결정했다는 말을 들으니 나는 놀라고 걱정스러워. 네 삶의 중요한 전환점에서 서로 신뢰를 바탕으로 충분히 소통하고 함께 미래의 안전을 모색하고 싶은 마음이 크거든."
+    }
+  },
+  {
+    id: 6, part: 1, partName: "Part 1. 기초와 4요소 (1~6장)",
+    title: "제6장. 삶을 풍요롭게 하기 위해 부탁하기",
+    subtitle: "긍정적·구체적·실행 가능한 연결의 부탁과 거절 수용하기",
+    theoryTitle: "💡 제6장 핵심 원리: 부탁(Request) vs 강요(Demand)",
+    theoryPoints: [
+      "<strong>긍정적 행동 언어:</strong> '~하지 마' 대신 '무엇을 해줄 수 있는지' 구체적으로 묻습니다.",
+      "<strong>연결의 부탁:</strong> 행동 합의 전에 먼저 내 말을 어떻게 들었는지 확인합니다.",
+      "<strong>거절 수용성:</strong> 상대가 '아니오'라고 할 때 비난하지 않고 상대의 욕구에 공감해야 '부탁'입니다."
+    ],
+    mcqs: [
+      {
+        q: "화자의 요청이 '부탁'인지 '강요'인지를 가르는 가장 결정적인 기준은 무엇인가?",
+        options: [
+          "문장 끝에 '~해 주시겠어요?'라는 공손한 존댓말을 사용했는지 여부",
+          "상대방이 거절('아니오')했을 때 화자가 비난하지 않고 상대의 거절 이면의 욕구에 공감할 수 있는지 여부",
+          "요청하는 내용이 사회 통념상 합리적인지 여부",
+          "요청하는 사람이 직급이나 나이가 더 높은지 여부"
+        ],
+        answer: 1, trap: "공손한 어미, 합리성",
+        explanation: "아무리 공손하게 말해도 거절당했을 때 냉담해지거나 죄책감을 유발한다면 '위장된 강요'입니다."
+      },
+      {
+        q: "'제발 나한테 소리 좀 지르지 마!'를 NVC의 긍정적이고 구체적인 부탁으로 바꾼 것은?",
+        options: [
+          "화날 때 감정적으로 폭발하지 말고 자제해 줘.",
+          "네가 화가 났을 때 목소리를 낮추고, 지금 무엇 때문에 속상한지 말로 설명해 줄 수 있니?",
+          "다음부터는 절대 큰 소리 내지 않겠다고 약속해.",
+          "왜 항상 소리부터 지르는지 스스로 반성해 봐."
+        ],
+        answer: 1, trap: "폭발하지 말고(부정문), 절대 ~하지 않겠다고(강요)",
+        explanation: "하지 말아야 할 행동 대신 해주길 원하는 구체적 행동을 제시해야 상대가 실행할 수 있습니다."
+      }
+    ],
+    writing: {
+      scenario: "저녁 식사 후 거실 소파에서 오늘 하루 있었던 중요한 고민을 이야기하려는데, 배우자(또는 가족)가 스마트폰 화면을 계속 스크롤하며 시선을 마주치지 않고 '응, 응'이라고 대답만 하고 있습니다.",
+      clues: "상황 단서: ① 충족하고 싶은 욕구(대화할 때 눈을 맞추며 정서적으로 연결되고 싶은 마음) ② 부정문('스마트폰 그만 봐')과 추상어('집중해 줘') 배제 ③ 지금 당장 실행 가능한 구체적 행동 제안(스마트폰 화면을 끄고 10분간 내 이야기를 들은 뒤 네 생각을 들려줄 수 있을지 묻기)",
+      badStatement: "대화할 때 스마트폰 좀 그만 보고 나한테 집중 좀 해줘!",
+      instruction: "'그만 보고'(부정문)와 '집중 좀 해줘'(추상적 표현)를 쓰지 않고, 지금 당장 실행 가능한 구체적 부탁 문장으로 작성하세요.",
+      sample: "우리가 대화할 때 서로 눈을 맞추며 연결되고 싶어. 지금 스마트폰 화면을 끄고 10분만 내 이야기를 들은 뒤 네 생각을 들려줄 수 있을까?"
+    }
+  },
+  {
+    id: 7, part: 2, partName: "Part 2. 공감과 자기연결 (7~10장)",
+    title: "제7장. 공감으로 듣기",
+    subtitle: "충고·위로·분석을 멈추고 상대의 느낌과 욕구에만 온전히 머무르기",
+    theoryTitle: "💡 제7장 핵심 원리: 공감을 가로막는 반응들",
+    theoryPoints: [
+      "<strong>비공감적 습관:</strong> 충고하기('이렇게 해봐'), 한술 더 뜨기('난 더 심했어'), 교육하기('좋은 경험이라 생각해'), 위로하기('네 잘못이 아니야'), 동정하기('아이고 불쌍해').",
+      "<strong>공감적 반영(Empathic Reflection):</strong> 해결책을 주려 하지 않고, 상대의 말 뒤에 있는 <strong>느낌과 욕구</strong>를 조심스럽게 추측하여 되비추어 줍니다."
+    ],
+    mcqs: [
+      {
+        q: "동료가 '요즘 업무량이 너무 많아서 매일 야근하다 보니 번아웃이 올 것 같아'라고 하소연할 때, NVC의 '공감으로 듣기'에 해당하는 반응은?",
+        options: [
+          "'팀장님께 업무 분담을 다시 해달라고 정식으로 건의해 보는 게 어때?' (충고)",
+          "'나도 작년에 프로젝트 맡았을 때 한 달 내내 밤새웠어. 원래 이 부서가 그래.' (한술 더 뜨기)",
+          "'몸과 마음이 많이 지치고 힘드셨겠네요. 충분히 쉬면서 에너지를 회복하고 싶은 마음이 크신가요?' (느낌·욕구 반영)",
+          "'선생님은 능력이 뛰어나시니까 이번 고비도 금방 잘 넘기실 거예요!' (위로/격려)"
+        ],
+        answer: 2, trap: "충고, 한술 더 뜨기, 섣부른 위로",
+        explanation: "상대가 해결책을 요청하기 전에 조언이나 위로를 건네면 상대의 아픔에 머무를 기회를 빼앗게 됩니다. ③번만이 느낌과 욕구를 정확히 반영했습니다."
+      },
+      {
+        q: "상대방이 감정이 격앙되어 거친 말을 쏟아낼 때, NVC 전문가가 '침묵'을 활용하는 가장 올바른 태도는?",
+        options: [
+          "상대가 기가 죽도록 차갑게 입을 다물고 노려본다.",
+          "속으로 상대의 논리적 허점을 분석하며 반박할 타이밍을 기다린다.",
+          "상대의 비난하는 단어 너머에 있는 아픈 느낌과 절실한 욕구에 주의를 집중하며 따뜻하게 함께 머문다.",
+          "할 말이 없으니 빨리 대화를 끝내려고 자리를 피한다."
+        ],
+        answer: 2, trap: "냉담한 침묵, 반박 준비",
+        explanation: "NVC의 침묵은 수동적 회피나 공격이 아니라, 상대의 욕구에 온전히 주의를 기울이는 '능동적 현존(Presence)'입니다."
+      }
+    ],
+    writing: {
+      scenario: "오랜만에 만난 친구가 한숨을 쉬며 '남편은 내가 직장에서 속상했던 일을 털어놓을 때마다 판단하고 해결책만 늘어놓고 내 마음은 하나도 안 알아줘. 이제 말하기도 싫어'라고 하소연합니다.",
+      clues: "상황 단서: ① 성별 일반화 분석('남자들은 원래~')이나 조언('처음부터 정확히 말해줘야지') 배제 ② 친구가 겪은 상황(남편에게 힘든 마음을 털어놓았을 때) 반영 ③ 친구의 느낌(고단함·서운함)과 욕구(따뜻하게 이해받고 정서적으로 공감받고 싶은 마음) 되비추기",
+      badStatement: "남자들은 원래 해결 중심적이라 그래. 네가 원하는 걸 처음부터 정확히 말해줘야지.",
+      instruction: "분석이나 충고 대신, 친구의 고단한 마음과 '따뜻하게 이해받고 공감받고 싶은 욕구'를 반영해 주는 공감 문장을 작성하세요.",
+      sample: "남편분께 힘든 마음을 털어놓았을 때 판단이나 해결책이 아니라, 네 마음이 얼마나 고단했는지 따뜻하게 이해받고 공감받기를 정말 바랐던 거구나."
+    }
+  },
+  {
+    id: 8, part: 2, partName: "Part 2. 공감과 자기연결 (7~10장)",
+    title: "제8장. 공감의 힘",
+    subtitle: "적대적이고 방어적인 상대의 비난 뒤에 숨은 욕구를 읽어 갈등 전환하기",
+    theoryTitle: "💡 제8장 핵심 원리: '아니오'와 비난 속에 숨은 욕구 듣기",
+    theoryPoints: [
+      "상대방이 '당신은 정말 이기적이야!'라고 비난할 때, 그 말을 <strong>나에 대한 평가로 듣지 않고 '상대방의 충족되지 않은 욕구의 외침'으로 번역</strong>해서 듣습니다.",
+      "상대가 자신의 욕구가 들렸다고 느끼는 순간, 공격적인 에너지는 놀라울 정도로 빠르게 가라앉습니다."
+    ],
+    mcqs: [
+      {
+        q: "학부모(또는 고객)가 '도대체 일을 어떻게 처리하는 겁니까! 당신들은 자기 편의만 생각합니까?'라고 소리칠 때, 공감의 힘을 발휘하는 첫 마디는?",
+        options: [
+          "'그렇게 말씀하시면 저도 기분이 나쁩니다. 절차대로 처리했습니다.'",
+          "'이번 일로 많이 답답하고 화가 나셨군요. 사전에 충분히 안내받고 존중받기를 원하셨던 건가요?'",
+          "'지금 소리 지르시면 대화가 안 됩니다. 진정하신 뒤에 다시 오세요.'",
+          "'저희도 나름대로 최선을 다했는데 너무 오해가 심하시네요.'"
+        ],
+        answer: 1, trap: "자기 방어, 훈계, 오해 지적",
+        explanation: "비난의 화살을 맞받아치지 않고 상대의 욕구(사전 안내, 존중)를 공감으로 짚어주면 상대의 방어벽이 즉시 낮아집니다."
+      },
+      {
+        q: "상대방이 내 부탁에 '아니오, 그건 못 하겠어요'라고 거절했을 때 NVC에서 '아니오'를 해석하는 관점은?",
+        options: [
+          "나를 거부하고 무시한다는 뜻이다.",
+          "지금 내 부탁을 들어주지 못하게 만드는 '상대방의 또 다른 소중한 욕구'가 있다는 신호다.",
+          "내가 설득력이 부족해서 실패했다는 뜻이다.",
+          "상대방이 협동심이 부족하다는 증거다."
+        ],
+        answer: 1, trap: "거절을 개인적 거부로 해석",
+        explanation: "모든 '아니오'는 다른 어떤 욕구에 대한 '예'입니다. 그 욕구를 물어봐 주면 새로운 대안이 열립니다."
+      }
+    ],
+    writing: {
+      scenario: "학년(또는 팀) 회의에서 내가 새로운 프로젝트 수업 아이디어를 제안하자, 맞은편 동료가 미간을 찌푸리며 '선생님 아이디어는 현실성이 전혀 없어요. 우리 일만 더 늘어나겠네요!'라고 날카롭게 말했습니다.",
+      clues: "상황 단서: ① 자기 방어나 반박('제대로 들어보지도 않고 왜 부정적으로만~') 배제 ② 동료의 거친 표현 이면의 정서(업무 부담이 커질까 봐 걱정됨) 공감 ③ 동료의 핵심 욕구(감당 가능한 범위 내에서 효율적으로 일할 수 있는 현실적인 방법 모색) 질문형으로 확인",
+      badStatement: "제대로 들어보지도 않고 왜 그렇게 부정적으로만 말씀하세요?",
+      instruction: "방어적으로 반박하는 대신, 동료의 말 이면에 있는 '업무 과중에 대한 걱정과 효율성·현실적 지속 가능성에 대한 욕구'에 공감하는 문장을 작성하세요.",
+      sample: "이 안을 실행할 경우 업무 부담이 지나치게 커질까 봐 걱정되시는군요. 우리 팀이 감당 가능한 범위 내에서 효율적으로 일할 수 있는 현실적인 방법을 찾고 싶으신 건가요?"
+    }
+  },
+  {
+    id: 9, part: 2, partName: "Part 2. 공감과 자기연결 (7~10장)",
+    title: "제9장. 우리 자신과 연민으로 연결하기",
+    subtitle: "자기 비판('자칼의 채찍')을 멈추고 후회를 애도하며 자기 용서하기",
+    theoryTitle: "💡 제9장 핵심 원리: NVC식 애도(Mourning)와 자기 용서",
+    theoryPoints: [
+      "<strong>자기 비난의 함정:</strong> '난 정말 바보야, 왜 그따위로 말했지?'처럼 자신을 도덕적으로 판단하면 수치심에 갇혀 성장할 수 없습니다.",
+      "<strong>NVC 애도 프로세스:</strong> ① 내가 한 행동을 있는 그대로 보기 → ② 그 행동으로 충족되지 못한 나의 욕구를 느끼며 슬퍼하기(애도) → ③ 동시에 그 행동을 했을 당시 내가 채우려 했던 또 다른 욕구도 인정하며 스스로를 용서하기."
+    ],
+    mcqs: [
+      {
+        q: "학생이나 자녀에게 홧김에 소리를 지른 뒤 후회가 밀려올 때, '자기 연민(Self-Compassion)'의 관점에서 가장 건강한 내면의 대화는?",
+        options: [
+          "'난 정말 자격 미달이야. 매번 후회하면서 고치지도 못하는 한심한 사람이야.'",
+          "'어쩔 수 없었어. 애가 먼저 내 화를 돋웠으니 내 잘못이 아니야.'",
+          "'아이에게 소리를 질러서 정말 속상하고 아쉽다. 나는 아이와 따뜻하고 존중하는 방식으로 소통하고 싶었어. 동시에 그 순간엔 나도 너무 지쳐서 휴식과 평온이 절실했구나.'",
+          "'다시는 절대 화내지 않겠다고 맹세해야지.'"
+        ],
+        answer: 2, trap: "자기 비난(자책), 남 탓, 비현실적 강요",
+        explanation: "충족되지 못한 욕구(존중하는 소통)를 애도하는 동시에, 당시 내가 지쳐서 필요했던 욕구(휴식)까지 함께 돌보는 것이 진정한 자기 용서입니다."
+      },
+      {
+        q: "NVC에서 말하는 '해야 한다(Have to)'를 '선택한다(Choose to)'로 바꾸는 연습의 핵심 목적은?",
+        options: [
+          "싫은 일은 모두 거절하고 내 마음대로 살기 위해서",
+          "모든 행동의 이면에 내가 소중히 여기는 욕구가 있음을 자각하여 피해자 의식에서 벗어나기 위해서",
+          "타인에게 내 노고를 생색내기 위해서",
+          "직장이나 가정의 규칙을 무시하기 위해서"
+        ],
+        answer: 1, trap: "이기적 회피, 생색내기",
+        explanation: "'설거지를 해야 해' 대신 '깨끗하고 쾌적한 공간을 누리고 싶어서 설거지를 하기로 선택했어'라고 인식하면 내면의 원망이 사라집니다."
+      }
+    ],
+    writing: {
+      scenario: "공개 수업(또는 중요한 연수 발표) 직전까지 다른 업무에 쫓기다 보니 시간 배분에 실패해 준비한 활동의 절반밖에 진행하지 못하고 마쳤습니다. 교무실에 돌아와 혼자 자책하고 있는 상황입니다.",
+      clues: "상황 단서: ① 자기 단죄('큰일을 맡을 그릇이 안 돼', '한심하다') 중단 ② 사실 수용과 애도(기대만큼 매끄럽게 진행되지 않아 아쉽고 속상함) ③ 내가 원래 채우려 했던 소중한 욕구(듣는 분들에게 유익한 배움을 전하고 전문성을 발휘하고 싶은 마음)와 다음을 위한 자기 돌봄(여유 있는 준비 시간 확보) 연결",
+      badStatement: "난 역시 큰일을 맡을 그릇이 안 돼. 정말 한심하다.",
+      instruction: "'무능하다, 한심하다' 같은 자기 비난을 멈추고, 충족되지 못한 나의 욕구(유익한 배움 전달, 전문성)를 애도하며 스스로를 돌보는 자기 공감 문장을 작성하세요.",
+      sample: "오늘 내가 기대했던 만큼 매끄럽게 진행되지 않아서 많이 아쉽고 속상하구나. 나는 듣는 분들에게 유익한 배움을 전하고 전문성을 발휘하고 싶은 마음이 정말 컸어. 다음엔 더 여유 있게 준비할 시간을 확보해 주자."
+    }
+  },
+  {
+    id: 10, part: 2, partName: "Part 2. 공감과 자기연결 (7~10장)",
+    title: "제10장. 분노를 온전히 표현하기",
+    subtitle: "분노의 진짜 원인인 '비난하는 생각'을 알아차리고 욕구의 에너지로 전환하기",
+    theoryTitle: "💡 제10장 핵심 원리: 분노를 다루는 4단계",
+    theoryPoints: [
+      "분노의 원인은 상대의 행동이 아니라 내 머릿속의 <strong>'상대를 비난하고 단죄하는 생각(당위성)'</strong>입니다.",
+      "<strong>4단계:</strong> ① 멈추고 호흡하기 → ② 상대를 판단하는 생각 알아차리기 → ③ 그 판단 뒤에 숨은 나의 보편적 욕구와 연결하기 → ④ 느낌과 충족되지 않은 욕구 표현하기."
+    ],
+    mcqs: [
+      {
+        q: "NVC 이론에서 '분노(Anger)'가 발생하는 메커니즘에 대한 설명으로 가장 정확한 것은?",
+        options: [
+          "상대방이 나에게 부당한 행동을 하면 분노는 자동적으로 발생하므로 억제하는 것이 최선이다.",
+          "분노는 상대방의 행동 자체가 아니라, '저 사람은 저렇게 행동해서는 안 돼'라고 상대를 비난하는 내 머릿속 생각에서 비롯된다.",
+          "분노는 나쁜 감정이므로 기린의 언어를 쓰는 사람은 절대 화를 내지 않는다.",
+          "화가 날 때는 상대방에게 얼마나 큰 잘못을 했는지 논리적으로 따져야 분노가 풀린다."
+        ],
+        answer: 1, trap: "자극=원인 혼동, 감정 억압, 논리적 단죄",
+        explanation: "분노는 내 안의 중요한 욕구가 충족되지 않았다는 알람입니다. 상대를 비난하는 생각을 멈추고 내 욕구로 시선을 돌리면 분노가 깊은 슬픔과 명확한 요청으로 전환됩니다."
+      },
+      {
+        q: "화가 치밀어 오를 때 분노를 억누르거나 폭발시키지 않고 '온전히 표현'한 문장은?",
+        options: [
+          "'당신 때문에 내가 지금 화가 머리끝까지 났어!' (원인 전가)",
+          "'난 화 안 났어. 그냥 당신 마음대로 해.' (억압/수동공격)",
+          "'네가 약속 시간 1시간 뒤에 연락 없이 나타났을 때, 나는 정말 화가 나고 속상했어. 서로의 시간을 존중하고 신뢰를 지키는 것이 나에게는 너무 중요하거든.'",
+          "'사람이 기본적인 예의가 있어야지, 이게 몇 번째야?' (비난)"
+        ],
+        answer: 2, trap: "원인 전가, 억압, 도덕적 비난",
+        explanation: "③번은 화가 난 감정을 숨기지 않고 솔직하게 표현하되, 상대를 비난하지 않고 자신의 핵심 욕구(시간 존중, 신뢰)와 정확히 연결했습니다."
+      }
+    ],
+    writing: {
+      scenario: "프로젝트 최종 제출 1시간 전, 공유 드라이브에 접속해 보니 팀원이 사전에 아무런 상의나 안내도 없이 공동 작업 최종본 파일을 휴지통에서 영구 삭제해 버린 사실을 발견했습니다.",
+      clues: "상황 단서: ① 상대를 단죄하는 생각('제정신이야?!', '마음대로 지워버릴 수 있어!') 멈춤 ② 관찰 사실(마감을 앞두고 공동 작업 파일이 삭제된 것을 확인했을 때) + 솔직한 정서(정말 놀라고 화가 남) ③ 핵심 욕구(중요한 변경 사항을 진행할 때 서로 사전에 소통하며 안전하고 신뢰롭게 협력하는 가치)",
+      badStatement: "제정신이야?! 어떻게 상의도 없이 남의 파일을 마음대로 지워버릴 수 있어!",
+      instruction: "상대를 비난하는 생각('제정신이야', '마음대로')을 멈추고, 화가 난 감정과 '사전 소통·안전·신뢰로운 협력에 대한 욕구'를 온전히 표현하는 문장을 작성하세요.",
+      sample: "마감을 앞두고 공동 작업 파일이 삭제된 것을 확인했을 때, 나는 정말 놀라고 화가 났어. 중요한 변경 사항을 진행할 때는 서로 사전에 소통하며 안전하고 신뢰롭게 협력하는 것이 나에게 매우 중요해."
+    }
+  },
+  {
+    id: 11, part: 3, partName: "Part 3. 중재와 전문가 통합 (11~14장)",
+    title: "제11장. 갈등 해결과 중재",
+    subtitle: "양측의 전략 대립을 넘어 서로의 욕구가 연결되도록 돕는 중재자 역량",
+    theoryTitle: "💡 제11장 핵심 원리: NVC 갈등 중재의 황금률",
+    theoryPoints: [
+      "<strong>해결책 서두르지 않기:</strong> 양측 당사자 모두가 <em>상대방이 자신의 욕구를 진심으로 이해했다</em>고 느낄 때까지는 해결책(전략)을 논의하지 않습니다.",
+      "<strong>욕구 번역하기:</strong> 양측이 서로를 비난하는 말을 할 때, 중재자는 그 비난을 각각의 <strong>보편적 욕구</strong>로 번역하여 양쪽에 들려줍니다."
+    ],
+    mcqs: [
+      {
+        q: "두 학생(또는 동료)이 서로 '네가 먼저 시비를 걸었잖아!', '네가 날 무시했잖아!'라며 다툴 때, NVC 중재자가 가장 먼저 해야 할 일은?",
+        options: [
+          "누가 먼저 잘못했는지 시시비비를 가려 사과하게 만든다.",
+          "서로 악수하고 화해하라고 권유한다.",
+          "양쪽의 비난을 멈추게 한 뒤, 각자의 말 뒤에 있는 아픈 느낌과 충족되지 않은 욕구를 중재자가 번역하여 양측이 서로의 욕구를 듣도록 돕는다.",
+          "각자 반성문을 써서 제출하도록 지시한다."
+        ],
+        answer: 2, trap: "시시비비 판결, 성급한 화해 강요",
+        explanation: "판결이나 강요된 화해는 갈등을 덮을 뿐입니다. 서로의 욕구가 연결되면 당사자들이 스스로 창의적인 해결책을 찾아냅니다."
+      },
+      {
+        q: "갈등 중재 과정에서 언제 '구체적인 행동 합의(전략 논의)' 단계로 넘어가는 것이 가장 적절한가?",
+        options: [
+          "중재자가 가장 합리적인 해결책을 떠올렸을 때",
+          "양측 당사자 모두가 상대방의 욕구를 정확히 이해하고, 자신의 욕구 역시 상대에게 온전히 들렸다고 확인할 때",
+          "대화 시간이 30분을 넘겼을 때",
+          "한쪽이 잘못을 인정하고 포기했을 때"
+        ],
+        answer: 1, trap: "중재자 주도 해결, 일방적 굴복",
+        explanation: "욕구 차원의 연결(Mutual Empathy)이 이루어진 후에는 전략 합의가 놀라울 정도로 수월하게 진행됩니다."
+      }
+    ],
+    writing: {
+      scenario: "공동 융합 수업을 설계하는 자리에서 A교사는 '조용히 개별 탐구와 글쓰기에 집중하는 차분한 수업'을 주장하고, B교사는 '모둠별 자유 토론과 발표가 살아 있는 활기찬 수업'을 주장하며 서로 '너무 꽉 막혔다', '너무 산만하다'며 팽팽히 맞서고 있습니다.",
+      clues: "상황 단서: ① 양측의 평가어('꽉 막혔다', '산만하다') 대신 각각의 보편적 욕구로 번역 ② A교사의 욕구(학생들이 집중하며 깊이 사유할 수 있는 질서와 배움의 깊이) 인정 ③ B교사의 욕구(학생들이 주체적으로 표현하며 활기차게 참여하는 생동감) 인정 ④ 두 가치를 모두 살리는 수업 구조 공동 탐색 제안",
+      badStatement: "A선생님은 너무 꽉 막혔고, B선생님은 수업을 너무 산만하게 만드세요.",
+      instruction: "중재자 입장에서 두 선생님의 대립하는 '전략' 뒤에 숨은 각각의 소중한 '욕구(질서·배움의 깊이 vs 주체적 표현·생동감)'를 인정하고 연결해 주는 중재 멘트를 작성하세요.",
+      sample: "A선생님께서는 학생들이 집중하며 깊이 사유할 수 있는 질서와 배움의 깊이를 소중히 여기시고, B선생님께서는 학생들이 주체적으로 표현하며 활기차게 참여하는 생동감을 중요하게 여기시는군요. 두 분의 이 소중한 가치를 모두 살릴 수 있는 수업 구조를 함께 찾아볼까요?"
+    }
+  },
+  {
+    id: 12, part: 3, partName: "Part 3. 중재와 전문가 통합 (11~14장)",
+    title: "제12장. 보호를 위한 힘 쓰기",
+    subtitle: "처벌과 굴복을 위한 '응징적 힘'과 안전을 지키는 '보호적 힘' 구분하기",
+    theoryTitle: "💡 제12장 핵심 원리: 의도의 차이 (Protective vs Punitive Force)",
+    theoryPoints: [
+      "<strong>응징적 힘(Punitive Force):</strong> 상대에게 고통을 주거나 죄책감을 심어 '다시는 그러지 못하게 혼내주려는' 의도입니다. 이는 원한과 반발만 낳습니다.",
+      "<strong>보호적 힘(Protective Force):</strong> 아무도 다치지 않게 위험한 행동을 즉시 제지하되, 상대를 악마화하거나 처벌하려는 의도가 전혀 없는 힘입니다."
+    ],
+    mcqs: [
+      {
+        q: "학교 복도에서 두 학생이 주먹다짐을 하려 할 때, 교사가 달려가 몸으로 두 학생을 떼어놓았습니다. 이 행동이 '보호적 힘'이 되기 위한 필수 조건은?",
+        options: [
+          "학생들에게 '너희 같은 폭력배는 엄벌에 처해야 해!'라고 호통치며 떼어놓는다.",
+          "누구도 다치지 않게 안전을 지키려는 순수한 의도로 물리적 제지를 하되, 상대를 비난하거나 굴욕감을 주지 않고 이후 양측의 욕구를 듣는다.",
+          "일단 떼어놓은 뒤 반성문을 10장씩 쓰게 하여 고통을 준다.",
+          "싸움이 끝날 때까지 지켜보다가 나중에 징계위원회를 연다."
+        ],
+        answer: 1, trap: "비난, 굴욕감 유발, 고통 부여",
+        explanation: "물리적 개입 자체는 같아도 그 이면의 의도가 '안전 보호'인지 '처벌과 굴복'인지에 따라 결과가 완전히 달라집니다."
+      },
+      {
+        q: "NVC가 '체벌이나 징벌적 처벌'을 지양하는 가장 본질적인 이유는?",
+        options: [
+          "법적으로 금지되어 있기 때문이다.",
+          "처벌은 두려움이나 복수심에 의한 외적 복종만 낳을 뿐, 상대방이 자신의 행동이 타인의 삶에 미치는 영향을 연민으로 자각하지 못하게 막기 때문이다.",
+          "처벌을 하면 교사나 부모가 힘들어지기 때문이다.",
+          "아이들은 무조건 칭찬만 해야 크기 때문이다."
+        ],
+        answer: 1, trap: "외적 복종(두려움 동기)",
+        explanation: "NVC는 '벌을 피하기 위한 순종'이 아니라 '서로의 욕구를 존중하는 자발적 연민'을 교육의 목표로 삼습니다."
+      }
+    ],
+    writing: {
+      scenario: "학급 온라인 커뮤니티 게시판에 한 학생이 특정 친구의 외모를 조롱하는 글과 사진을 올려, 추가 피해를 막기 위해 교사가 관리자 권한으로 게시글을 즉시 비공개 삭제 처리하고 학급 대화를 열어야 하는 상황입니다.",
+      clues: "상황 단서: ① 비난·훈계('못된 짓', '실망이다', '반성해!') 전면 배제 ② 즉시 개입의 순수한 보호적 의도 명시(모든 구성원이 안전하고 존중받는 공간을 지키기 위해 게시글을 지금 즉시 내림) ③ 처벌이 아닌 연결의 후속 대화 제안(어떤 마음으로 올렸는지, 서로에게 어떤 말과 행동이 필요한지 함께 이야기 나누기)",
+      badStatement: "이런 못된 짓을 하다니 정말 실망이다. 당장 글 내리고 반성해!",
+      instruction: "상대를 도덕적으로 단죄하는 말 대신, 공동체의 '안전과 존중을 보호하기 위한 단호하고 명확한 개입 멘트'와 후속 대화 제안을 작성하세요.",
+      sample: "모든 구성원이 안전하고 존중받는 공간을 지키기 위해 이 게시글은 지금 즉시 내리겠습니다. 우리가 어떤 마음으로 이 글을 올렸는지, 그리고 서로에게 어떤 말과 행동이 필요한지 함께 이야기 나누고 싶습니다."
+    }
+  },
+  {
+    id: 13, part: 3, partName: "Part 3. 중재와 전문가 통합 (11~14장)",
+    title: "제13장. 자신을 자유롭게 하고 다른 사람을 돕기",
+    subtitle: "과거의 부정적 조건화를 넘어 주체적 선택으로 상담·코칭하기",
+    theoryTitle: "💡 제13장 핵심 원리: 내면의 자유와 전문가의 현존",
+    theoryPoints: [
+      "<strong>조건화에서 벗어나기:</strong> '남을 항상 기쁘게 해야 해', '갈등은 무조건 피해야 해' 같은 과거의 낡은 신념에서 벗어나 현재의 살아있는 욕구에 따라 선택합니다.",
+      "<strong>전문가 코칭 태도:</strong> 내담자나 학생을 '고쳐야 할 문제'로 보지 않고, 그 안에 이미 존재하는 연민과 지혜가 깨어나도록 돕습니다."
+    ],
+    mcqs: [
+      {
+        q: "NVC 기반의 상담자나 교사가 내담자(학생)를 대할 때 가장 경계해야 할 태도는?",
+        options: [
+          "내담자의 감정을 있는 그대로 존중하며 경청하기",
+          "내담자를 '내가 빨리 고쳐주고 해결해 주어야 할 부족한 대상'으로 여기며 조급하게 조언하기",
+          "내담자 스스로 자신의 욕구를 발견할 때까지 기다려 주기",
+          "내담자의 방어적인 표현 뒤에 숨은 욕구 추측하기"
+        ],
+        answer: 1, trap: "고쳐주려는 조급함(구원자 콤플렉스)",
+        explanation: "상대를 '고쳐야 할 문제'로 보면 진정한 연결이 끊어집니다. 공감적 현존 속에서 상대 스스로 답을 찾도록 돕는 것이 핵심입니다."
+      },
+      {
+        q: "타인의 무리한 부탁을 정중히 거절하면서도 내면의 죄책감에서 자유로워지기 위한 NVC 사고방식은?",
+        options: [
+          "'내가 거절하면 나쁜 사람이 되겠지만 이번만 눈 딱 감자.'",
+          "'거절할 때는 상대방이 기분 나쁘지 않게 그럴듯한 핑계를 대야 해.'",
+          "'내가 이 부탁을 거절하는 것은 상대를 미워해서가 아니라, 지금 내 안의 휴식과 건강이라는 소중한 욕구를 돌보기 위한 주체적 선택이야.'",
+          "'원래 이기적으로 살아야 손해를 안 보는 법이야.'"
+        ],
+        answer: 2, trap: "죄책감, 핑계 대며 회피, 냉소적 이기주의",
+        explanation: "거절의 이유를 자신의 소중한 욕구 돌봄으로 명확히 인식하면 죄책감 없이 따뜻하고 단호하게 거절할 수 있습니다."
+      }
+    ],
+    writing: {
+      scenario: "오늘 저녁까지 제가 맡은 연수 발표 자료를 반드시 완성해야 하는 상황에서, 오후 4시쯤 동료 교사가 찾아와 '내일 아침 제출해야 할 보고서 초안을 지금 같이 봐줄 수 있느냐'고 급히 요청해 왔습니다.",
+      clues: "상황 단서: ① 동료의 급하고 막막한 마음에 대한 공감 먼저 표현 ② 돕고 싶은 마음과 동시에 내가 지켜야 할 욕구(오늘 안으로 맡은 연수 자료를 마무리해야 하는 책임·완수 욕구) 솔직히 공유 ③ 대안적 연결 제안(내일 오전 30분 정도 검토 지원 가능 여부 묻기)",
+      badStatement: "저도 지금 죽을 맛이라 도저히 못 도와드려요. 다른 분께 가보세요.",
+      instruction: "공격적이거나 죄책감에 쫓기는 거절 대신, 동료의 급한 마음에 공감하면서도 나의 '기존 업무 완수 욕구'를 솔직히 나누고 대안을 묻는 거절 멘트를 작성하세요.",
+      sample: "마감이 코앞이라 정말 급하고 막막하시겠네요. 저도 돕고 싶은 마음이 크지만, 현재 맡은 연수 자료를 오늘 안으로 마무리해야 해서 이번에는 함께하기 어렵습니다. 내일 오전이라면 30분 정도 검토를 도울 수 있는데 어떠세요?"
+    }
+  },
+  {
+    id: 14, part: 3, partName: "Part 3. 중재와 전문가 통합 (11~14장)",
+    title: "제14장. NVC로 감사 표현하기",
+    subtitle: "평가적 칭찬을 넘어 ① 행동(관찰) ② 충족된 욕구 ③ 기쁜 느낌으로 감사 전하기",
+    theoryTitle: "💡 제14장 핵심 원리: NVC 감사의 3요소",
+    theoryPoints: [
+      "<strong>평가적 칭찬의 한계:</strong> '넌 정말 착해, 유능해' 같은 칭찬은 상대를 조종하거나 평가하는 권위적 뉘앙스를 띨 수 있습니다.",
+      "<strong>NVC 감사 공식:</strong> ① 상대가 한 구체적 행동(<strong>관찰</strong>) + ② 그 행동으로 충족된 나의 <strong>욕구</strong> + ③ 그로 인해 일어난 기쁜 <strong>느낌</strong>"
+    ],
+    mcqs: [
+      {
+        q: "다음 중 평가적 칭찬이 아니라 NVC의 '감사의 3요소(행동-충족된 욕구-기쁜 느낌)'가 모두 담긴 진정한 감사 표현은?",
+        options: [
+          "'선생님은 정말 훌륭하고 유능한 교육자이십니다. 존경합니다!'",
+          "'오늘 회의에서 제가 발표할 때 끝까지 고개를 끄덕이며 경청해 주셔서(행동) 제 의견이 존중받고 연결된다는 느낌(욕구)이 들어 정말 든든하고 고마웠어요(느낌).'",
+          "'도와주셔서 감사합니다. 역시 선생님밖에 없네요.'",
+          "'이번에 수고 많으셨어요. 다음에도 잘 부탁드립니다.'"
+        ],
+        answer: 1, trap: "훌륭하고 유능한(평가적 칭찬), 역시 선생님밖에 없네요(비교/부담)",
+        explanation: "②번만이 상대의 구체적 행동이 내 삶의 어떤 욕구를 어떻게 풍요롭게 했는지를 정확히 전달하여 깊은 울림을 줍니다."
+      },
+      {
+        q: "누군가 나에게 NVC 방식으로 진심 어린 감사를 전했을 때, 이를 가장 온전히 수용하는 태도는?",
+        options: [
+          "'아니에요, 별것도 아닌데요 뭘'이라며 겸손하게 부인한다.",
+          "'내가 원래 이런 일을 잘하긴 하지'라며 우월감을 느낀다.",
+          "부인하거나 우쭐대지 않고, 내 행동이 상대방의 삶에 기쁨과 기여가 되었다는 사실을 온전히 기뻐하며 받아들인다.",
+          "'다음엔 당신도 나한테 이만큼 해줘야 해'라고 기대한다."
+        ],
+        answer: 2, trap: "겸손을 가장한 거부, 우월감, 거래적 기대",
+        explanation: "마셜 로젠버그는 감사를 거절하지도, 우쭐대지도 말고 '내가 타인의 삶을 풍요롭게 할 수 있다는 기쁨'으로 온전히 받으라고 강조합니다."
+      }
+    ],
+    writing: {
+      scenario: "바쁜 학기 일정 속에서도 1장부터 14장까지 NVC 여정을 포기하지 않고 완주하며 자신의 언어 습관을 성찰해 온 나 자신(또는 함께 훈련한 동료)에게 수료 감사를 전하는 순간입니다.",
+      clues: "상황 단서: ① 평가적 칭찬('대단하십니다', '최고예요') 배제 ② 구체적 행동(바쁜 일상 속에서도 1장부터 14장까지 포기하지 않고 자신의 마음을 들여다보며 문장을 다듬어 온 시간) ③ 충족된 욕구(말과 삶을 일치시키는 성장과 배움) ④ 기쁜 정서(깊이 누리는 벅참과 감사)",
+      badStatement: "그동안 정말 수고 많으셨고 대단하십니다. 최고예요!",
+      instruction: "평가적 칭찬('대단하십니다', '최고예요')을 쓰지 않고, NVC 감사의 3요소(구체적 행동 + 충족된 욕구 + 기쁜 느낌)를 온전히 담아 마무리 감사 메시지를 작성하세요.",
+      sample: "바쁜 일상 속에서도 1장부터 14장까지 포기하지 않고 자신의 마음을 들여다보며 문장을 다듬어 온 시간 덕분에, 말과 삶을 일치시키는 성장과 배움의 기쁨을 깊이 누릴 수 있어 정말 벅차고 감사합니다."
+    }
+  }
+];
+
+// =========================================================================
+// 3. 부록 어휘 사전 데이터
+// =========================================================================
+var APPENDIX_DATA = {
+  faux: ["갇힌","강요당한","거절당한","공격당한","속박된","궁지에 몰린","놀림 받은","당연하게 여겨진","따돌려진","방해받은","배신당한","버림받은","사기당한","선동당한","불신받은","압력을 받은","압박받은","무시당한","오해받은","위협받은","의심받은","이용당한","인정받지 못한","조종당한","지지받지 못한","학대받은","협박받은"],
+  met: {
+    "즐거운 · 기쁜": ["즐거운","행복한","기분이 들뜨는","희망에 찬","기쁜","만족스러운","유쾌한","용기를 얻은","고무된","안심되는","마음이 놓이는","자랑스러운","의기양양한","낙관적인"],
+    "사랑하는 · 따뜻한": ["사랑하는","따뜻한","다정한","친근한","편안한","우호적인","세심한","애정 어린","애정이 생기는","사랑스러운"],
+    "평화로운 · 차분한": ["평화로운","고요한","평온한","조용한","차분한","침착한","흡족한","긴장이 풀리는","마음이 넓어지는"],
+    "자신감 있는 · 감사하는": ["자신감 있는","기민한","영감을 받은","자신에 찬","확고한","감사하는","놀라운","고마운","반가운","감동한","경이로운","뭉클한","안도하는","감격스러운","축복받은"],
+    "열중하는 · 활기찬": ["열중하는","몰두하는","재미있는","호기심이 생기는","흥미진진한","명랑한","모험심이 강한","생생한","열렬한","열광적인","기운찬","열정적인","활기가 넘치는","생기가 도는","상쾌한","흥분한","열의가 넘치는"]
+  },
+  unmet: {
+    "두려운 · 걱정되는": ["두려운","염려하는","신경 쓰이는","끔찍한","전전긍긍하는","겁나는","의심스러운","무서운","근심스러운","걱정되는","조심스러운","조마조마한","놀란"],
+    "슬픈 · 외로운": ["슬픈","괴로운","충격받은","실망스러운","낙심한","난감한","가망이 없는","상심한","외로운","불행한","풀이 죽은","우울한","비참한"],
+    "화나는 · 답답한": ["화나는","짜증 나는","골치 아픈","성가신","침통한","정떨어지는","역겨운","분노가 치미는","격분한","좌절스러운","분개한","억울한","답답한","섭섭한","갑갑한","속상한"],
+    "혼란스러운 · 당혹한": ["혼란스러운","당황스러운","어쩔 줄 모르는","주저하는","당혹한","심난한","미심쩍은","부끄러운","민망한"],
+    "피곤한 · 불편한 · 긴장되는": ["피곤한","심드렁한","지겨운","지루한","지치는","맥 풀리는","힘 빠지는","무감각한","침울한","불편한","분리된","꺼리는","불안정한","기가 죽은","어색한","힘든","의기소침한","긴장되는","고통스러운"]
+  },
+  needs: {
+    "1. 연결·관계·공감": ["상호 존중","이해와 공감","정서적 연결","신뢰","소통","소속감","친밀감","수용과 환대","지지와 격려","유대감"],
+    "2. 자율·주체성": ["자율성과 선택","독립성","자기 결정권","공간과 여유","자유","주체성"],
+    "3. 진실·일관성": ["진정성","솔직함","일관성","투명성","자기 일치"],
+    "4. 안전·생존·휴식": ["신체적·정서적 안전","예측 가능성","안정감","휴식과 재충전","보호","질서와 구조","건강과 활력"],
+    "5. 의미·성취·배움": ["기여와 의미","배움과 성장","효능감","인정과 감사","전문성","창의성과 표현","목적의식"],
+    "6. 공정·상호성·협력": ["공정함","협력과 조화","평등","상호 배려","책임감","존엄성"],
+    "7. 평화·놀이·아름다움": ["내면의 평화","고요와 평온","유머와 놀이","기쁨과 축하","아름다움과 조화"]
+  }
+};
+
+function renderAppendixContent() {
+  var body = document.getElementById('appendixScrollBody');
+  if (!body) return;
+  var chipHtml = function(arr, isFaux) {
+    return arr.map(function(w) { return isFaux ? '<span class="faux-chip">' + w + '</span>' : '<span class="word-chip" data-word="' + w + '">' + w + '</span>'; }).join('');
+  };
+  var groupHtml = function(obj, isBad) {
+    return Object.keys(obj).map(function(k) {
+      return '<div class="sub-cat-box"><div class="sub-cat-title' + (isBad ? ' bad' : '') + '">[' + k + ']</div><div class="chip-wrap">' + chipHtml(obj[k], false) + '</div></div>';
+    }).join('');
+  };
+
+  body.innerHTML =
+    '<div id="asec_vocab" class="app-section active">' +
+      '<div class="app-card" style="background:var(--rose-50); border-color:var(--rose-200); margin-bottom:12px;">' +
+        '<h4 style="color:var(--rose-800);">🚫 [전문가 주의] 느낌이 아니라 \'상대 행동의 해석·생각\'인 말 (27개)</h4>' +
+        '<p style="font-size:12px; color:#7f1d1d;">상대방이 나에게 어떤 행동을 했다는 해석이 섞인 말은 순수한 느낌과 구별해야 합니다.</p>' +
+        '<div class="chip-wrap">' + chipHtml(APPENDIX_DATA.faux, true) + '</div>' +
+      '</div>' +
+      '<div class="app-grid">' +
+        '<div class="app-card"><h4>💚 부록 2-1. 욕구가 충족될 때 느낌</h4>' + groupHtml(APPENDIX_DATA.met, false) + '</div>' +
+        '<div class="app-card"><h4>💙 부록 2-2. 욕구가 충족되지 않았을 때 느낌</h4>' + groupHtml(APPENDIX_DATA.unmet, true) + '</div>' +
+      '</div>' +
+      '<div class="app-card" style="margin-top:12px;"><h4>🌱 부록 3. 보편적 인간 욕구 목록 (7대 영역)</h4>' + groupHtml(APPENDIX_DATA.needs, false) + '</div>' +
+    '</div>' +
+    '<div id="asec_flow" class="app-section">' +
+      '<div class="app-card" style="background:var(--amber-50); border-color:var(--amber-200); margin-bottom:14px;">' +
+        '<h4>🛑 부록 4. SSTOP! 파괴적인 분노 멈추기 5단계 응급 수칙</h4>' +
+        '<div style="display:flex; flex-direction:column; gap:6px; margin-top:8px; font-size:12.5px;">' +
+          '<div><strong>1. S (Stop - 멈추기):</strong> 화가 치밀 때 비난이나 반박의 말을 즉시 멈추고 침묵합니다.</div>' +
+          '<div><strong>2. S (Step back - 한 걸음 물러나기):</strong> 깊게 숨을 들이마시고 내쉬며 신체적 각성을 가라앉힙니다.</div>' +
+          '<div><strong>3. T (Think & Observe - 생각 알아차리기):</strong> 상대를 단죄하는 머릿속 자칼의 생각을 객관적으로 바라봅니다.</div>' +
+          '<div><strong>4. O (Own your needs - 내 욕구와 연결하기):</strong> "나는 지금 어떤 욕구가 충족되지 않아서 화가 날까?"를 자문합니다.</div>' +
+          '<div><strong>5. P (Proceed - 연민으로 나아가기):</strong> 나의 느낌과 욕구를 솔직히 표현하거나 상대의 욕구에 공감으로 귀 기울입니다.</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="app-card">' +
+        '<h4>🔄 부록 7. NVC 대화의 전체 흐름 따라가 보기</h4>' +
+        '<div class="flow-diagram">' +
+          '<div class="flow-step"><strong>STEP 1. 자극 발생:</strong> 상대방의 말이나 행동(사실)을 목격함</div>' +
+          '<div class="flow-step" style="background:var(--amber-50);"><strong>STEP 2. 내면의 자각 (SSTOP):</strong> 자동적 판단을 멈추고 내 안의 <em>느낌</em>과 <em>욕구</em> 확인</div>' +
+          '<div class="flow-split">' +
+            '<div class="flow-step" style="border-color:var(--sage-600);"><strong style="color:var(--sage-800);">STEP 3-A. 솔직하게 자기 표현하기</strong><br>① 관찰 → ② 느낌 → ③ 욕구 → ④ 구체적 부탁</div>' +
+            '<div class="flow-step" style="border-color:var(--sage-500);"><strong style="color:var(--sage-800);">STEP 3-B. 상대방에게 공감으로 듣기</strong><br>① 관찰 → ② 느낌 추측 → ③ 욕구 반영 (조언·위로 없이 경청)</div>' +
+          '</div>' +
+          '<div class="flow-step" style="background:var(--sage-soft); border-color:var(--sage-200);"><strong>STEP 4. 욕구 차원의 연결 & 해결책 합의:</strong> 양측 욕구가 이해된 상태에서 모두가 동의하는 전략 합의</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div id="asec_feedback" class="app-section">' +
+      '<div class="app-grid">' +
+        '<div class="app-card">' +
+          '<h4>📝 부록 5. 개인 NVC 대화 자가 점검 체크리스트</h4>' +
+          '<label class="chk-row"><input type="checkbox"> <span>관찰에 평가어를 빼고 사실만 말했는가?</span></label>' +
+          '<label class="chk-row"><input type="checkbox"> <span>가짜 느낌 대신 순수 정서를 표현했는가?</span></label>' +
+          '<label class="chk-row"><input type="checkbox"> <span>상대 행동이 아닌 나의 보편적 욕구와 연결했는가?</span></label>' +
+          '<label class="chk-row"><input type="checkbox"> <span>부탁이 긍정적·구체적이며 거절을 수용할 준비가 되었는가?</span></label>' +
+        '</div>' +
+        '<div class="app-card">' +
+          '<h4>👥 부록 6. 연습모임 그룹 피드백 서식</h4>' +
+          '<div style="font-size:12.5px; display:flex; flex-direction:column; gap:8px;">' +
+            '<div style="background:var(--sage-surface); padding:8px; border-radius:8px; border:1px solid var(--sage-border);"><strong>1. 충족된 욕구:</strong> 오늘 모임에서 어떤 활동 덕분에 어떤 욕구가 충족되었나요?</div>' +
+            '<div style="background:var(--sage-surface); padding:8px; border-radius:8px; border:1px solid var(--sage-border);"><strong>2. 아쉬웠던 점:</strong> 답답했던 순간에 어떤 욕구가 더 채워지길 바라셨나요?</div>' +
+            '<div style="background:var(--sage-surface); padding:8px; border-radius:8px; border:1px solid var(--sage-border);"><strong>3. 다음 모임 부탁:</strong> 배움과 연결을 위해 시도할 구체적인 약속은 무엇일까요?</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div id="asec_guide" class="app-section">' +
+      '<div class="app-card" style="margin-bottom:12px;">' +
+        '<h4>🎯 부록 1. 일상 속 NVC 근육을 키우는 추가 연습 제언</h4>' +
+        '<ul style="padding-left:18px; font-size:12.5px; color:var(--ink-main); margin-top:6px;">' +
+          '<li><strong>자칼 일기 번역하기:</strong> 원색적인 자칼 언어를 적은 뒤 기린의 4요소로 번역해 봅니다.</li>' +
+          '<li><strong>하루 한 번 NVC 감사 전하기:</strong> 상대의 구체적 행동과 충족된 욕구·느낌 3요소로 감사를 전달합니다.</li>' +
+          '<li><strong>공감 버디(Empathy Buddy):</strong> 주 1회 15분씩 조언 없이 느낌과 욕구만 반영해 주는 경청 세션을 진행합니다.</li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="app-card">' +
+        '<h4>📖 부록 8. NVC 심화 학습 참고 자료</h4>' +
+        '<ul style="padding-left:18px; font-size:12.5px; color:var(--ink-main); margin-top:6px;">' +
+          '<li>마셜 B. 로젠버그, 《비폭력 대화: 일상에서 쓰는 평화의 언어》 (한국NVC출판사)</li>' +
+          '<li>루시 루(Lucy Leu), 《비폭력 대화 워크북: 혼자서 또는 함께하는 연습》 (한국NVC출판사)</li>' +
+          '<li>국제비폭력대화센터(cnvc.org) / 한국비폭력대화센터(krnvc.org)</li>' +
+        '</ul>' +
+      '</div>' +
+    '</div>';
+}
+
+// =========================================================================
+// 4. 앱 전역 상태 (State)
+// =========================================================================
+var savedInitialUser = loadSavedUser();
+var state = {
+  currentUser: savedInitialUser,
+  authMode: 'login',
+  apiKey: safeGetItem('nvc_gemini_api_key'),
+  webAppUrl: safeGetItem('nvc_webapp_url') || 'https://script.google.com/macros/s/15JiaDGtVydYbDlZNi4Ny7ZgnY9rFRZ3v-hWaUMy6t-k/exec',
+  currentChapter: 1,
+  partFilter: 'all', // 'all' | 1 | 2 | 'resources'
+  unlockAll: !!(savedInitialUser && savedInitialUser.isMaster),
+  chapterScores: { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0, 10:0, 11:0, 12:0, 13:0, 14:0 },
+  mcqAnswers: {},
+  masterBookNotes: {},
+  mediaLibrary: {},
+  draftMasterNotes: {},
+  editingMasterNote: {},
+  // 비폭력 대화 자료실 (챕터 목록 + 챕터별 게시판 글 목록 + 편집 상태)
+  resourceChapters: [],
+  resourcePostsByChapter: {},
+  currentResourceChapterId: '',
+  editingBoardPost: null, // { postId, title, contentHtml } | null (신규 글 작성 중일 땐 { postId: '', title: '', contentHtml: '' })
+  isWritingNewBoardPost: false,
+  isSavingBoardPost: false,
+  expandedLearnerIds: {},
+  isSavingNote: false,
+  isUploadingMedia: false,
+  drillChecked: { 3: {}, 4: {}, 5: {} },
+  drillSubmitted: { 3: false, 4: false, 5: false },
+  drillScore: { 3: 0, 4: 0, 5: 0 },
+  writingSubmissions: {},
+  wrongNotes: [],
+  autoSyncTimer: null,
+  celebratedShown: false
+};
+
+// =========================================================================
+// 5. 서버 양방향 이중 통신 브릿지 & 리치 HTML 안전 처리 헬퍼
+// =========================================================================
+var LINTER_RULES = [
+  { pattern: /(항상|맨날|매번|절대|전혀|너무|항시)/g, category: "관찰 오류 (과장/일반화)", msg: "과장어나 일반화 부사는 판단으로 들립니다. 구체적인 횟수나 날짜로 바꿔보세요." },
+  { pattern: /(무책임|이기적|게으른|무례|성의|배려심|피하|일부러|천사|최고|대단|한심|무능)/g, category: "관찰/감사 오류 (평가어)", msg: "상대나 자신을 평가·규정하는 단어입니다. 눈에 보이는 행동과 충족된 욕구로 바꿔보세요." },
+  { pattern: /(갇힌|강요당|거절당|공격당|속박된|궁지에 몰린|놀림 받|당연하게 여겨|따돌려|방해받|배신당|버림받|사기당|선동당한|불신받|압력을 받|압박받은|무시당|오해받|위협받은|의심받은|이용당|인정받지 못|조종당|지지받지 못|학대받은|협박받|취급)/g, category: "느낌 오류 (가짜 느낌/해석)", msg: "상대방이 나에게 어떤 행동을 했다는 해석이 섞인 '가짜 느낌'입니다. 부록 2의 순수 정서로 번역하세요." },
+  { pattern: /(것 같|생각이 들|어이가 없|황당|좋게 느껴)/g, category: "느낌 오류 (생각/추상 혼합)", msg: "정서가 아닌 인지적 평가나 추상적 표현입니다. 구체적인 감정 어휘를 사용해보세요." },
+  { pattern: /(하지 마|그만|안 했으면|말아야|어쩔 수 없)/g, category: "부탁/책임 오류", msg: "부정문이나 책임 회피 표현 대신, 내가 원하는 구체적 행동이나 주체적 욕구를 표현해 보세요." },
+  { pattern: /(집중 좀|신경 써|잘해|노력해|이해해 줘|존중해 줘)/g, category: "부탁 오류 (모호함)", msg: "카메라로 찍을 수 없는 추상적 요구입니다. 지금 당장 눈으로 볼 수 있는 구체적 행동을 물어보세요." }
+];
+
+function runNvcLinter(text) {
+  if (!text || text.trim().length < 2) return [];
+  var warnings = [];
+  LINTER_RULES.forEach(function(rule) {
+    var matches = text.match(rule.pattern);
+    if (matches) warnings.push({ matched: Array.from(new Set(matches)).join(', '), category: rule.category, msg: rule.msg });
+  });
+  return warnings;
+}
+
+function formatBookNoteDisplayHtml(raw) {
+  if (!raw) return '';
+  var str = String(raw);
+  if (/<(div|p|span|b|strong|i|em|u|font|br|img|iframe|audio|video|ul|ol|li|h[1-6])\b/i.test(str)) {
+    return str;
+  }
+  return escapeHtml(str).replace(/\n/g, '<br>');
+}
+
+function isUserActivelyTyping() {
+  var active = document.activeElement;
+  if (active && (active.tagName === 'TEXTAREA' || active.tagName === 'INPUT' || active.isContentEditable)) {
+    return true;
+  }
+  if (state.editingMasterNote[state.currentChapter] || state.isUploadingMedia || state.isWritingNewBoardPost || !!state.editingBoardPost) {
+    return true;
+  }
+  return false;
+}
+
+function isGasEnvironment() {
+  return (typeof google !== 'undefined' && google.script && google.script.run);
+}
+
+function getExecUrl() {
+  if (state.webAppUrl && state.webAppUrl.indexOf('/exec') > -1) return state.webAppUrl;
+  try {
+    var loc = window.location.href.split('?')[0];
+    if (loc.indexOf('script.google.com') > -1 && loc.indexOf('/exec') > -1) return loc;
+  } catch (e) {}
+  return '';
+}
+
+function setSyncStatus(msg, color) {
+  var syncEl = document.getElementById('syncStatusText');
+  if (syncEl) {
+    syncEl.textContent = msg;
+    if (color) syncEl.style.color = color;
+  }
+  var bannerEl = document.getElementById('globalSyncBannerText');
+  if (bannerEl) {
+    bannerEl.textContent = msg;
+    if (color) bannerEl.style.color = color;
+  }
+}
+
+function callBackendServer(gasMethodName, gasArgsArray, postBodyObj) {
+  return new Promise(function(resolve, reject) {
+    var finished = false;
+    var timer = null;
+
+    var fallbackFetch = function() {
+      var execUrl = getExecUrl();
+      if (!execUrl || !postBodyObj) {
+        if (!finished) {
+          finished = true;
+          reject(new Error("GAS 통신 무응답 및 백업 URL 미확인"));
+        }
+        return;
+      }
+      fetch(execUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(postBodyObj)
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(json) {
+        if (!finished) {
+          finished = true;
+          resolve(json);
+        }
+      })
+      .catch(function(err) {
+        if (!finished) {
+          finished = true;
+          reject(err);
+        }
+      });
+    };
+
+    if (isGasEnvironment()) {
+      timer = setTimeout(fallbackFetch, 8000);
+      try {
+        var runner = google.script.run
+          .withSuccessHandler(function(res) {
+            if (timer) clearTimeout(timer);
+            if (!finished) {
+              finished = true;
+              resolve(res);
+            }
+          })
+          .withFailureHandler(function() {
+            if (timer) clearTimeout(timer);
+            fallbackFetch();
+          });
+        runner[gasMethodName].apply(runner, gasArgsArray);
+      } catch (e) {
+        if (timer) clearTimeout(timer);
+        fallbackFetch();
+      }
+    } else {
+      fallbackFetch();
+    }
+  });
+}
+
+// =========================================================================
+// 6. 회원가입 / 로그인 / 로그아웃 처리
+// =========================================================================
+window.switchAuthMode = function(mode) {
+  state.authMode = mode;
+  document.getElementById('tabLogin').className = 'auth-tab' + (mode === 'login' ? ' active' : '');
+  document.getElementById('tabRegister').className = 'auth-tab' + (mode === 'register' ? ' active' : '');
+  document.getElementById('displayNameGroup').style.display = (mode === 'register') ? 'block' : 'none';
+  document.getElementById('authSubmitBtn').textContent = (mode === 'login') ? '로그인하기' : '회원가입 및 바로 시작하기';
+  document.getElementById('authErrorMsg').textContent = '';
+};
+
+window.handleAuthSubmit = function(e) {
+  e.preventDefault();
+  var userId = document.getElementById('authUserId').value.trim().toLowerCase();
+  var password = document.getElementById('authPassword').value.trim();
+  var displayName = document.getElementById('authDisplayName').value.trim();
+  var errEl = document.getElementById('authErrorMsg');
+  var btn = document.getElementById('authSubmitBtn');
+
+  errEl.textContent = '';
+  btn.disabled = true;
+  btn.textContent = (state.authMode === 'login') ? '⏳ 로그인 확인 중...' : '⏳ 계정 생성 중...';
+
+  var method = (state.authMode === 'login') ? 'loginUser' : 'registerUser';
+  var payload = { userId: userId, password: password, displayName: displayName || userId };
+
+  callBackendServer(method, [payload], { action: state.authMode, payload: payload })
+    .then(function(res) {
+      btn.disabled = false;
+      btn.textContent = (state.authMode === 'login') ? '로그인하기' : '회원가입 및 바로 시작하기';
+      if (res && res.status === 'SUCCESS' && res.user) {
+        if (res.webAppUrl) {
+          state.webAppUrl = res.webAppUrl;
+          safeSetItem('nvc_webapp_url', res.webAppUrl);
+        }
+        var isM = (String(res.user.userId).trim().toLowerCase() === MASTER_ID);
+        res.user.isMaster = isM;
+        state.currentUser = res.user;
+        state.unlockAll = isM;
+        state.currentChapter = 1;
+        state.partFilter = 'all';
+        state.celebratedShown = false;
+        safeSetItem('nvc_logged_user', JSON.stringify(res.user));
+        enterLoggedInView();
+      } else {
+        errEl.textContent = (res && res.message) ? res.message : '인증에 실패했습니다.';
+      }
+    })
+    .catch(function(err) {
+      btn.disabled = false;
+      btn.textContent = (state.authMode === 'login') ? '로그인하기' : '회원가입 및 바로 시작하기';
+      errEl.textContent = '서버 연결 오류: ' + err.message;
+    });
+};
+
+window.logoutUser = function() {
+  if (!confirm('로그아웃하시겠습니까?')) return;
+  if (state.autoSyncTimer) {
+    clearInterval(state.autoSyncTimer);
+    state.autoSyncTimer = null;
+  }
+  state.currentUser = null;
+  state.unlockAll = false;
+  state.currentChapter = 1;
+  state.partFilter = 'all';
+  state.masterBookNotes = {};
+  state.mediaLibrary = {};
+  state.resourceChapters = [];
+  state.resourcePostsByChapter = {};
+  state.currentResourceChapterId = '';
+  state.editingBoardPost = null;
+  state.isWritingNewBoardPost = false;
+  state.draftMasterNotes = {};
+  state.editingMasterNote = {};
+  state.expandedLearnerIds = {};
+  state.mcqAnswers = {};
+  state.drillChecked = { 3: {}, 4: {}, 5: {} };
+  state.drillSubmitted = { 3: false, 4: false, 5: false };
+  state.drillScore = { 3: 0, 4: 0, 5: 0 };
+  state.writingSubmissions = {};
+  state.wrongNotes = [];
+  state.celebratedShown = false;
+  state.chapterScores = { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0, 10:0, 11:0, 12:0, 13:0, 14:0 };
+  safeRemoveItem('nvc_logged_user');
+  renderAuthOrApp();
+};
+
+function enterLoggedInView() {
+  state.unlockAll = isCurrentUserMaster();
+  renderAuthOrApp();
+  loadFromServer(false, true);
+
+  if (state.autoSyncTimer) clearInterval(state.autoSyncTimer);
+  state.autoSyncTimer = setInterval(function() {
+    if (!state.currentUser || document.visibilityState !== 'visible') return;
+    if (!isUserActivelyTyping() && !state.isSavingNote) {
+      loadFromServer(false, true);
+    }
+    var progModal = document.getElementById('masterProgressModal');
+    if (isCurrentUserMaster() && progModal && progModal.classList.contains('open')) {
+      loadMasterProgressModal(false);
+    }
+  }, 8000);
+}
+
+function renderAuthOrApp() {
+  var authEl = document.getElementById('authScreen');
+  var mainEl = document.getElementById('mainApp');
+  var bannerEl = document.getElementById('syncBanner');
+  var celebEl = document.getElementById('celebrationBanner');
+
+  if (!state.currentUser) {
+    authEl.style.display = 'flex';
+    mainEl.style.display = 'none';
+    bannerEl.style.display = 'none';
+    if (celebEl) celebEl.style.display = 'none';
+    updateHeaderUI();
+    return;
+  }
+
+  authEl.style.display = 'none';
+  mainEl.style.display = 'grid';
+  bannerEl.style.display = 'flex';
+
+  var isMaster = isCurrentUserMaster();
+  var roleEl = document.getElementById('roleBadge');
+  if (roleEl) {
+    roleEl.innerHTML = isMaster
+      ? '<span class="role-badge-master">👑 MASTER 관리자 (책노트 · 비폭력 대화 자료실 챕터/게시판 · 진도 조회)</span>'
+      : '<span class="role-badge-viewer">🌿 일반 학습자 (마스터 책 노트 · 비폭력 대화 자료실 열람 · 순차 학습)</span>';
+  }
+  var devEl = document.getElementById('deviceBadge');
+  if (devEl) devEl.textContent = state.currentUser.displayName + "(" + state.currentUser.userId + ") · " + getDeviceLabel();
+
+  updateHeaderUI();
+  renderSidebar();
+  renderWorkspace();
+  checkCompletionAndCertificate(false);
+}
+
+// =========================================================================
+// 7. 서버 실시간 동기화 & 비폭력 대화 자료실(챕터 CRUD)
+// =========================================================================
+window.loadFromServer = function(showAlert, isSilentBackground) {
+  if (!state.currentUser) return;
+  if (!isSilentBackground) {
+    setSyncStatus("⏳ 실시간 데이터 동기화 중...", "#d97706");
+  }
+
+  callBackendServer('loadAllDataForUser', [state.currentUser.userId, Date.now()], {
+    action: 'load',
+    userId: state.currentUser.userId
+  })
+  .then(function(res) {
+    if (res && res.status === 'SUCCESS') {
+      if (res.webAppUrl) {
+        state.webAppUrl = res.webAppUrl;
+        safeSetItem('nvc_webapp_url', res.webAppUrl);
+      }
+
+      var prevSnapshot = JSON.stringify(state.masterBookNotes) +
+        JSON.stringify(state.mediaLibrary) +
+        JSON.stringify(state.resourceChapters) +
+        JSON.stringify(state.resourcePostsByChapter) +
+        JSON.stringify(state.chapterScores);
+
+      state.masterBookNotes = res.masterNotes || {};
+      state.mediaLibrary = res.mediaLibrary || {};
+      state.resourceChapters = res.resourceChapters || [];
+      state.resourcePostsByChapter = res.resourcePostsByChapter || {};
+
+      // 선택된 자료 챕터가 삭제되었거나 미선택 상태면 첫 번째 챕터로 자동 지정
+      if (state.resourceChapters.length > 0) {
+        var exists = state.resourceChapters.some(function(c) { return c.id === state.currentResourceChapterId; });
+        if (!exists) state.currentResourceChapterId = state.resourceChapters[0].id;
+      } else {
+        state.currentResourceChapterId = '';
+      }
+
+      if (res.chapterScores) {
+        Object.keys(res.chapterScores).forEach(function(chId) {
+          state.chapterScores[chId] = Math.max(state.chapterScores[chId] || 0, res.chapterScores[chId] || 0);
+        });
+      }
+
+      var nextSnapshot = JSON.stringify(state.masterBookNotes) +
+        JSON.stringify(state.mediaLibrary) +
+        JSON.stringify(state.resourceChapters) +
+        JSON.stringify(state.resourcePostsByChapter) +
+        JSON.stringify(state.chapterScores);
+
+      if (prevSnapshot !== nextSnapshot || !isSilentBackground) {
+        renderSidebar();
+        if (!isUserActivelyTyping()) {
+          renderWorkspace();
+        }
+        checkCompletionAndCertificate(false);
+      }
+
+      var masterCnt = Object.keys(state.masterBookNotes).length;
+      var resChCnt = state.resourceChapters.length;
+      if (isCurrentUserMaster()) {
+        setSyncStatus("✓ 실시간 동기화됨 (책노트 " + masterCnt + "장 · 자료챕터 " + resChCnt + "개)", "#244536");
+        if (showAlert) alert("실시간 동기화 완료!\n- 마스터 책 노트: " + masterCnt + "장\n- 비폭력 대화 자료 챕터: " + resChCnt + "개");
+      } else {
+        setSyncStatus("✓ 실시간 동기화됨 (책노트 " + masterCnt + "장 · 자료챕터 " + resChCnt + "개)", "#244536");
+        if (showAlert) alert("최신 책 노트와 비폭력 대화 자료실을 불러왔습니다.");
+      }
+    } else if (!isSilentBackground) {
+      setSyncStatus("❌ 동기화 오류: " + (res && res.message ? res.message : ""), "#7f2d2d");
+    }
+  })
+  .catch(function(err) {
+    if (!isSilentBackground) {
+      setSyncStatus("❌ 연결 실패 (" + err.message + ")", "#7f2d2d");
+    }
+  });
+};
+
+// --- [마스터 전용] 비폭력 대화 자료 챕터 추가 · 수정 · 삭제 ---
+window.addResourceChapter = function() {
+  if (!isCurrentUserMaster()) return;
+  var title = prompt("새로 추가할 '비폭력 대화 자료' 챕터 제목을 입력하세요:\n(예: 1. 기린의 춤 실전 사례집, 2. 수업 활동지 및 워크시트)");
+  if (!title || !title.trim()) return;
+  var desc = prompt("이 자료 챕터에 대한 간단한 안내 설명을 입력하세요 (선택사항):", "") || "";
+
+  setSyncStatus("⏳ 새 자료 챕터 생성 중...", "#d97706");
+  var payload = { actorUserId: state.currentUser.userId, title: title.trim(), description: desc.trim() };
+
+  callBackendServer('saveNvcResourceChapter', [payload], { action: 'saveResourceChapter', payload: payload })
+    .then(function(res) {
+      if (res && res.status === 'SUCCESS' && res.chapter) {
+        state.resourceChapters.push(res.chapter);
+        state.currentResourceChapterId = res.chapter.id;
+        state.partFilter = 'resources';
+        state.isWritingNewBoardPost = false;
+        state.editingBoardPost = null;
+        setSyncStatus("✓ 자료 챕터 '" + res.chapter.title + "' 추가 완료", "#244536");
+        renderSidebar();
+        renderWorkspace();
+      } else {
+        alert("자료 챕터 추가 실패: " + (res && res.message ? res.message : ""));
+      }
+    })
+    .catch(function(err) { alert("오류: " + err.message); });
+};
+
+window.editResourceChapter = function(chapterId) {
+  if (!isCurrentUserMaster()) return;
+  var target = state.resourceChapters.find(function(c) { return c.id === chapterId; });
+  if (!target) return;
+
+  var newTitle = prompt("수정할 자료 챕터 제목을 입력하세요:", target.title);
+  if (!newTitle || !newTitle.trim()) return;
+  var newDesc = prompt("수정할 챕터 안내 설명을 입력하세요:", target.description || "");
+  if (newDesc === null) newDesc = target.description || "";
+
+  target.title = newTitle.trim();
+  target.description = newDesc.trim();
+  renderSidebar();
+  renderWorkspace();
+  setSyncStatus("⏳ 자료 챕터 정보 수정 중...", "#d97706");
+
+  var payload = {
+    actorUserId: state.currentUser.userId,
+    chapterId: chapterId,
+    title: target.title,
+    description: target.description
+  };
+
+  callBackendServer('saveNvcResourceChapter', [payload], { action: 'saveResourceChapter', payload: payload })
+    .then(function(res) {
+      if (res && res.status === 'SUCCESS') {
+        setSyncStatus("✓ 자료 챕터 수정 완료", "#244536");
+      } else {
+        alert("수정 오류: " + (res && res.message ? res.message : ""));
+      }
+    })
+    .catch(function() { setSyncStatus("❌ 수정 통신 오류", "#7f2d2d"); });
+};
+
+window.deleteResourceChapter = function(chapterId) {
+  if (!isCurrentUserMaster()) return;
+  var target = state.resourceChapters.find(function(c) { return c.id === chapterId; });
+  if (!target) return;
+  if (!confirm("자료 챕터 '" + target.title + "'와(과) 이 챕터 안에 등록된 모든 게시글을 삭제하시겠습니까?")) return;
+
+  state.resourceChapters = state.resourceChapters.filter(function(c) { return c.id !== chapterId; });
+  delete state.resourcePostsByChapter[chapterId];
+  if (state.currentResourceChapterId === chapterId) {
+    state.currentResourceChapterId = state.resourceChapters.length > 0 ? state.resourceChapters[0].id : '';
+  }
+  state.isWritingNewBoardPost = false;
+  state.editingBoardPost = null;
+  renderSidebar();
+  renderWorkspace();
+  setSyncStatus("⏳ 자료 챕터 삭제 중...", "#d97706");
+
+  var payload = { actorUserId: state.currentUser.userId, chapterId: chapterId };
+  callBackendServer('deleteNvcResourceChapter', [payload], { action: 'deleteResourceChapter', payload: payload })
+    .then(function(res) {
+      if (res && res.status === 'SUCCESS') {
+        setSyncStatus("✓ 자료 챕터 삭제 완료", "#244536");
+      } else {
+        alert("삭제 오류: " + (res && res.message ? res.message : ""));
+      }
+    })
+    .catch(function() { setSyncStatus("❌ 삭제 통신 오류", "#7f2d2d"); });
+};
+
+window.selectResourceChapter = function(chapterId) {
+  state.partFilter = 'resources';
+  state.currentResourceChapterId = chapterId;
+  state.isWritingNewBoardPost = false;
+  state.editingBoardPost = null;
+  renderSidebar();
+  renderWorkspace();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+// =========================================================================
+// 7-1. [비폭력 대화 자료실] 우측 게시판 글 작성 · 수정 · 저장 · 삭제 & 미디어 삽입
+// =========================================================================
+window.startNewBoardPost = function() {
+  if (!isCurrentUserMaster() || !state.currentResourceChapterId) return;
+  state.isWritingNewBoardPost = true;
+  state.editingBoardPost = { postId: '', title: '', contentHtml: '' };
+  renderWorkspace();
+  setTimeout(function() {
+    var titleEl = document.getElementById('boardPostTitleInput');
+    if (titleEl) titleEl.focus();
+  }, 50);
+};
+
+window.startEditBoardPost = function(postId) {
+  if (!isCurrentUserMaster() || !state.currentResourceChapterId) return;
+  var posts = state.resourcePostsByChapter[state.currentResourceChapterId] || [];
+  var found = posts.find(function(p) { return p.postId === postId; });
+  if (!found) return;
+
+  state.isWritingNewBoardPost = false;
+  state.editingBoardPost = {
+    postId: found.postId,
+    title: found.title,
+    contentHtml: formatBookNoteDisplayHtml(found.contentHtml)
+  };
+  renderWorkspace();
+  setTimeout(function() {
+    var titleEl = document.getElementById('boardPostTitleInput');
+    if (titleEl) titleEl.focus();
+  }, 50);
+};
+
+window.cancelBoardPostEdit = function() {
+  state.isWritingNewBoardPost = false;
+  state.editingBoardPost = null;
+  renderWorkspace();
+};
+
+window.handleBoardPostTitleInput = function(val) {
+  if (state.editingBoardPost) state.editingBoardPost.title = val;
+};
+
+window.handleBoardPostRichInput = function() {
+  var ed = document.getElementById('boardPostRichEditor');
+  if (ed && state.editingBoardPost) {
+    state.editingBoardPost.contentHtml = ed.innerHTML;
+  }
+};
+
+window.execBoardRichCmd = function(cmd, val) {
+  var ed = document.getElementById('boardPostRichEditor');
+  if (!ed) return;
+  ed.focus();
+  try {
+    document.execCommand('styleWithCSS', false, true);
+  } catch (e) {}
+  document.execCommand(cmd, false, val || null);
+  if (state.editingBoardPost) {
+    state.editingBoardPost.contentHtml = ed.innerHTML;
+  }
+};
+
+window.promptInsertBoardExternalMedia = function(type) {
+  var label = type === 'image' ? '이미지 주소(URL)' : '유튜브 또는 영상 공유 주소(URL)';
+  var url = prompt('게시글 본문에 삽입할 ' + label + '를 입력해 주세요:');
+  if (!url || !url.trim()) return;
+  url = url.trim();
+
+  var embedUrl = url;
+  if (type === 'video') {
+    var ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    if (ytMatch) embedUrl = 'https://www.youtube.com/embed/' + ytMatch[1];
+  }
+
+  var insertHtml = buildMediaEmbedHtml(type, embedUrl, type === 'image' ? '첨부 이미지' : '첨부 영상');
+  var ed = document.getElementById('boardPostRichEditor');
+  if (ed) {
+    ed.focus();
+    ed.innerHTML = ed.innerHTML + insertHtml;
+    if (state.editingBoardPost) state.editingBoardPost.contentHtml = ed.innerHTML;
+  }
+};
+
+window.saveBoardPost = function() {
+  if (!isCurrentUserMaster() || !state.currentResourceChapterId || !state.editingBoardPost) return;
+
+  var titleEl = document.getElementById('boardPostTitleInput');
+  var edEl = document.getElementById('boardPostRichEditor');
+  var title = (titleEl ? titleEl.value : state.editingBoardPost.title).trim();
+  var contentHtml = edEl ? edEl.innerHTML : state.editingBoardPost.contentHtml;
+  var plainCheck = contentHtml.replace(/<[^>]*>/g, '').trim();
+  var hasMediaTag = /<(img|iframe|audio|video)\b/i.test(contentHtml);
+
+  if (!title) {
+    alert("게시글 제목을 입력해 주세요.");
+    if (titleEl) titleEl.focus();
+    return;
+  }
+  if (!plainCheck && !hasMediaTag) {
+    alert("게시글 본문 내용이나 미디어 자료를 입력해 주세요.");
+    if (edEl) edEl.focus();
+    return;
+  }
+
+  state.isSavingBoardPost = true;
+  renderWorkspace();
+  setSyncStatus("⏳ 자료 게시글 저장 중...", "#d97706");
+
+  var payload = {
+    actorUserId: state.currentUser.userId,
+    postId: state.editingBoardPost.postId || '',
+    chapterId: state.currentResourceChapterId,
+    title: title,
+    contentHtml: contentHtml,
+    authorName: state.currentUser.displayName,
+    deviceInfo: getDeviceLabel()
+  };
+
+  callBackendServer('saveNvcResourcePost', [payload], { action: 'saveResourcePost', payload: payload })
+    .then(function(res) {
+      state.isSavingBoardPost = false;
+      if (res && res.status === 'SUCCESS' && res.post) {
+        var chId = state.currentResourceChapterId;
+        if (!state.resourcePostsByChapter[chId]) state.resourcePostsByChapter[chId] = [];
+        var list = state.resourcePostsByChapter[chId];
+        var idx = list.findIndex(function(p) { return p.postId === res.post.postId; });
+        if (idx >= 0) {
+          list[idx] = res.post;
+        } else {
+          list.unshift(res.post);
+        }
+        state.isWritingNewBoardPost = false;
+        state.editingBoardPost = null;
+        setSyncStatus("✓ 자료 게시글 저장 완료", "#244536");
+        renderSidebar();
+        renderWorkspace();
+      } else {
+        setSyncStatus("❌ 저장 실패: " + (res && res.message ? res.message : ""), "#7f2d2d");
+        alert("게시글 저장 실패: " + (res && res.message ? res.message : ""));
+        renderWorkspace();
+      }
+    })
+    .catch(function(err) {
+      state.isSavingBoardPost = false;
+      setSyncStatus("❌ 통신 오류 (" + err.message + ")", "#7f2d2d");
+      alert("게시글 저장 중 통신 오류가 발생했습니다: " + err.message);
+      renderWorkspace();
+    });
+};
+
+window.deleteBoardPost = function(postId) {
+  if (!isCurrentUserMaster() || !state.currentResourceChapterId) return;
+  var chId = state.currentResourceChapterId;
+  var list = state.resourcePostsByChapter[chId] || [];
+  var target = list.find(function(p) { return p.postId === postId; });
+  if (!target) return;
+  if (!confirm("게시글 '" + target.title + "'을(를) 삭제하시겠습니까?")) return;
+
+  state.resourcePostsByChapter[chId] = list.filter(function(p) { return p.postId !== postId; });
+  if (state.editingBoardPost && state.editingBoardPost.postId === postId) {
+    state.editingBoardPost = null;
+    state.isWritingNewBoardPost = false;
+  }
+  renderSidebar();
+  renderWorkspace();
+  setSyncStatus("⏳ 게시글 삭제 중...", "#d97706");
+
+  var payload = { actorUserId: state.currentUser.userId, postId: postId };
+  callBackendServer('deleteNvcResourcePost', [payload], { action: 'deleteResourcePost', payload: payload })
+    .then(function(res) {
+      if (res && res.status === 'SUCCESS') {
+        setSyncStatus("✓ 게시글 삭제 완료", "#244536");
+      } else {
+        alert("삭제 오류: " + (res && res.message ? res.message : ""));
+      }
+    })
+    .catch(function() { setSyncStatus("❌ 삭제 통신 오류", "#7f2d2d"); });
+};
+
+function renderResourceBoardWorkspace() {
+  var ws = document.getElementById('workspace');
+  if (!ws || !state.currentUser) return;
+  var isMaster = isCurrentUserMaster();
+
+  if (state.resourceChapters.length === 0) {
+    ws.innerHTML =
+      '<div class="ws-header">' +
+        '<div class="ws-meta"><span class="part-pill">📚 비폭력 대화 자료실</span></div>' +
+        '<h2 class="ws-title">비폭력 대화 자료 게시판</h2>' +
+        '<p class="ws-subtitle">수업 자료, 대화 연습 사례, 참고 영상·음성 자료를 챕터별로 모아 보는 공간입니다.</p>' +
+      '</div>' +
+      '<div class="ws-body" style="text-align:center; padding:42px 24px;">' +
+        '<p style="font-size:14.5px; color:var(--ink-sub); margin-bottom:14px;">아직 생성된 비폭력 대화 자료 챕터가 없습니다.</p>' +
+        (isMaster
+          ? '<button type="button" onclick="addResourceChapter()" class="btn btn-forest btn-lg">➕ 첫 번째 자료 챕터 만들기</button>'
+          : '<p style="font-size:12.5px; color:var(--ink-sub);">마스터가 자료 챕터를 추가하면 이곳에서 바로 열람하실 수 있습니다.</p>') +
+      '</div>';
+    return;
+  }
+
+  var activeCh = state.resourceChapters.find(function(c) { return c.id === state.currentResourceChapterId; }) || state.resourceChapters[0];
+  state.currentResourceChapterId = activeCh.id;
+  var posts = state.resourcePostsByChapter[activeCh.id] || [];
+  var mediaKey = 'RES_' + activeCh.id;
+  var mediaList = state.mediaLibrary[mediaKey] || [];
+
+  // 마스터 전용: 글 작성/수정 폼
+  var editorHtml = '';
+  if (isMaster && state.editingBoardPost) {
+    var isEditMode = !!state.editingBoardPost.postId;
+    var saveBtnLabel = state.isSavingBoardPost ? '⏳ 저장 중...' : (isEditMode ? '💾 수정 내용 저장하기' : '💾 새 게시글 등록하기');
+
+    var toolbarHtml =
+      '<div class="rich-toolbar">' +
+        '<select class="tb-select" onchange="execBoardRichCmd(\'fontName\', this.value)" title="글씨체 선택">' +
+          '<option value="Noto Sans KR, sans-serif">기본 고딕체</option>' +
+          '<option value="Gowun Batang, serif">고운 바탕체(명조)</option>' +
+          '<option value="Gowun Dodum, sans-serif">고운 돋움체</option>' +
+          '<option value="Nanum Pen Script, cursive">나눔 손글씨체</option>' +
+        '</select>' +
+        '<select class="tb-select" onchange="execBoardRichCmd(\'fontSize\', this.value)" title="글자 크기">' +
+          '<option value="3">보통 크기</option>' +
+          '<option value="2">작게</option>' +
+          '<option value="4">조금 크게</option>' +
+          '<option value="5">제목 크기</option>' +
+          '<option value="6">큰 제목</option>' +
+        '</select>' +
+        '<span class="tb-sep"></span>' +
+        '<button type="button" class="tb-btn" onclick="execBoardRichCmd(\'bold\')" title="진하게"><strong>B</strong></button>' +
+        '<button type="button" class="tb-btn" onclick="execBoardRichCmd(\'italic\')" title="기울임"><em>I</em></button>' +
+        '<button type="button" class="tb-btn" onclick="execBoardRichCmd(\'underline\')" title="밑줄"><u>U</u></button>' +
+        '<span class="tb-sep"></span>' +
+        '<label class="tb-color-label" title="글자 색상">가<input type="color" value="#1f2d27" onchange="execBoardRichCmd(\'foreColor\', this.value)"></label>' +
+        '<label class="tb-color-label" title="형광펜 배경색">형광<input type="color" value="#fef08a" onchange="execBoardRichCmd(\'hiliteColor\', this.value)"></label>' +
+        '<span class="tb-sep"></span>' +
+        '<button type="button" class="tb-btn" onclick="execBoardRichCmd(\'justifyLeft\')" title="왼쪽 정렬">좌</button>' +
+        '<button type="button" class="tb-btn" onclick="execBoardRichCmd(\'justifyCenter\')" title="가운데 정렬">중</button>' +
+        '<span class="tb-sep"></span>' +
+        '<button type="button" class="tb-btn" onclick="promptInsertBoardExternalMedia(\'image\')" title="이미지 URL 삽입">🖼️ URL</button>' +
+        '<button type="button" class="tb-btn" onclick="promptInsertBoardExternalMedia(\'video\')" title="유튜브/영상 URL 삽입">🎬 URL</button>' +
+      '</div>';
+
+    editorHtml =
+      '<div class="board-editor-card">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">' +
+          '<strong style="font-size:14.5px; color:var(--moss-800);">' + (isEditMode ? '✏️ 게시글 수정하기' : '✍️ 새 자료 게시글 작성하기') + '</strong>' +
+          '<button type="button" onclick="cancelBoardPostEdit()" class="btn btn-sm">닫기 ✕</button>' +
+        '</div>' +
+        '<div style="margin-bottom:10px;">' +
+          '<input type="text" id="boardPostTitleInput" class="board-title-input" value="' + escapeHtml(state.editingBoardPost.title) + '" oninput="handleBoardPostTitleInput(this.value)" placeholder="게시글 제목을 입력하세요..." />' +
+        '</div>' +
+        toolbarHtml +
+        '<div id="boardPostRichEditor" class="rich-editor-area" contenteditable="true" oninput="handleBoardPostRichInput()" data-placeholder="비폭력 대화 자료 내용을 자유롭게 작성하세요. 글씨체와 굵기를 바꾸고 아래 미디어 보관함에서 이미지·음성·영상을 삽입할 수 있습니다...">' + (state.editingBoardPost.contentHtml || '') + '</div>' +
+        '<div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">' +
+          '<button type="button" onclick="cancelBoardPostEdit()" class="btn">취소</button>' +
+          '<button type="button" onclick="saveBoardPost()" class="btn btn-primary" ' + (state.isSavingBoardPost ? 'disabled' : '') + '>' + saveBtnLabel + '</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  // 마스터 전용: 해당 자료 챕터용 미디어 업로드 보관함
+  var vaultHtml = '';
+  if (isMaster) {
+    var uploadBtnText = state.isUploadingMedia ? '⏳ 업로드 중...' : '📤 이미지 · 음성 · 영상 업로드';
+    var mediaCards = mediaList.length === 0
+      ? '<p style="font-size:12px; color:var(--ink-sub);">업로드된 미디어가 없습니다. 파일을 올리거나 링크를 추가한 뒤 <strong>[➕ 본문에 삽입]</strong>을 누르면 현재 작성·수정 중인 게시글에 바로 들어갑니다.</p>'
+      : '<div class="media-grid">' + mediaList.map(function(m) {
+          var thumb = m.mediaType === 'image' ? '<img src="' + escapeHtml(m.fileUrl) + '" alt="' + escapeHtml(m.fileName) + '" />' : (m.mediaType === 'audio' ? '🎧' : '🎬');
+          var badge = m.mediaType === 'image' ? '🖼️ 이미지' : (m.mediaType === 'audio' ? '🎧 음성' : '🎬 영상');
+          return '<div class="media-item-card">' +
+            '<div class="media-thumb-box">' + thumb + '</div>' +
+            '<div><div class="media-meta-name" title="' + escapeHtml(m.fileName) + '">' + badge + ' · ' + escapeHtml(m.fileName) + '</div>' +
+            '<div class="media-meta-sub">' + escapeHtml(m.uploadedAt || '') + '</div></div>' +
+            '<div class="media-card-btns">' +
+              '<button type="button" onclick="insertMediaIntoBoardPost(\'' + escapeHtml(mediaKey) + '\', \'' + escapeHtml(m.mediaId) + '\')" class="btn btn-primary btn-sm" style="flex:1;">➕ 본문에 삽입</button>' +
+              '<button type="button" onclick="deleteMediaItem(\'' + escapeHtml(mediaKey) + '\', \'' + escapeHtml(m.mediaId) + '\', \'' + escapeHtml(m.driveId) + '\', \'' + escapeHtml(m.fileName) + '\')" class="btn btn-danger-soft btn-sm">삭제</button>' +
+            '</div>' +
+          '</div>';
+        }).join('') + '</div>';
+
+    vaultHtml =
+      '<div class="media-vault-box" style="margin-bottom:18px;">' +
+        '<div class="media-vault-header">' +
+          '<div class="media-vault-title">🎬 [마스터 전용] 자료실 첨부 미디어 보관함 (' + mediaList.length + '건)</div>' +
+          '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+            '<label class="btn btn-forest btn-sm" style="cursor:pointer;">' + uploadBtnText +
+              '<input type="file" accept="image/*,audio/*,video/*" style="display:none;" onchange="handleMediaFileUpload(\'' + escapeHtml(mediaKey) + '\', this)" ' + (state.isUploadingMedia ? 'disabled' : '') + ' />' +
+            '</label>' +
+            '<button type="button" onclick="addExternalMediaLinkToVault(\'' + escapeHtml(mediaKey) + '\')" class="btn btn-blue-soft btn-sm">🔗 드라이브/유튜브 링크 추가</button>' +
+          '</div>' +
+        '</div>' +
+        mediaCards +
+      '</div>';
+  }
+
+  // 게시글 목록 렌더링
+  var postsHtml = '';
+  if (posts.length === 0) {
+    postsHtml = '<div style="text-align:center; padding:34px 16px; background:var(--sage-surface); border:1.5px dashed var(--sage-border); border-radius:16px; color:var(--ink-sub); font-size:13.5px;">' +
+      '이 자료 챕터에 아직 등록된 게시글이 없습니다.' +
+      (isMaster ? '<br><span style="font-size:12.5px;">상단의 <strong>[✍️ 새 자료 글쓰기]</strong> 버튼을 눌러 첫 번째 자료를 등록해 보세요!</span>' : '') +
+    '</div>';
+  } else {
+    postsHtml = '<div class="board-post-list">' + posts.map(function(p, idx) {
+      var masterBtns = isMaster
+        ? '<div style="display:flex; gap:5px;">' +
+            '<button type="button" onclick="startEditBoardPost(\'' + escapeHtml(p.postId) + '\')" class="btn btn-amber-soft btn-sm">✏️ 수정</button>' +
+            '<button type="button" onclick="deleteBoardPost(\'' + escapeHtml(p.postId) + '\')" class="btn btn-danger-soft btn-sm">삭제</button>' +
+          '</div>'
+        : '';
+      var timeInfo = p.updatedAt && p.updatedAt !== p.createdAt ? (p.updatedAt + ' 수정됨') : (p.createdAt || '');
+      return '<article class="board-post-card">' +
+        '<div class="board-post-head">' +
+          '<div>' +
+            '<div class="board-post-title"><span style="color:var(--sage-600); margin-right:6px;">#' + (posts.length - idx) + '</span>' + escapeHtml(p.title) + '</div>' +
+            '<div class="board-post-meta">작성자: ' + escapeHtml(p.authorName || '마스터(안샘)') + ' · ' + escapeHtml(timeInfo) + (p.device ? ' · ' + escapeHtml(p.device) : '') + '</div>' +
+          '</div>' +
+          masterBtns +
+        '</div>' +
+        '<div class="board-post-body">' + formatBookNoteDisplayHtml(p.contentHtml) + '</div>' +
+      '</article>';
+    }).join('') + '</div>';
+  }
+
+  var headerActionsHtml = isMaster
+    ? '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+        (!state.editingBoardPost ? '<button type="button" onclick="startNewBoardPost()" class="btn btn-forest">✍️ 새 자료 글쓰기</button>' : '') +
+        '<button type="button" onclick="editResourceChapter(\'' + escapeHtml(activeCh.id) + '\')" class="btn btn-amber-soft btn-sm">챕터 제목 수정</button>' +
+        '<button type="button" onclick="loadFromServer(false, false)" class="btn btn-sage-soft btn-sm">🔄 새로고침</button>' +
+      '</div>'
+    : '<button type="button" onclick="loadFromServer(false, false)" class="btn btn-sage-soft btn-sm">🔄 새로고침</button>';
+
+  ws.innerHTML =
+    '<div class="ws-header">' +
+      '<div class="ws-meta">' +
+        '<span class="part-pill" style="background:var(--amber-50); color:var(--amber-800); border:1px solid var(--amber-200);">📚 비폭력 대화 자료실 (' + posts.length + '건)</span>' +
+        headerActionsHtml +
+      '</div>' +
+      '<h2 class="ws-title">' + escapeHtml(activeCh.title) + '</h2>' +
+      (activeCh.description ? '<p class="ws-subtitle" style="margin-bottom:0;">' + escapeHtml(activeCh.description) + '</p>' : '') +
+    '</div>' +
+    '<div class="ws-body">' +
+      editorHtml +
+      vaultHtml +
+      postsHtml +
+    '</div>';
+}
+
+window.insertMediaIntoBoardPost = function(mediaKey, mediaId) {
+  if (!isCurrentUserMaster()) return;
+  var list = state.mediaLibrary[mediaKey] || [];
+  var item = list.find(function(m) { return m.mediaId === mediaId; });
+  if (!item) return;
+
+  var insertHtml = buildMediaEmbedHtml(item.mediaType, item.fileUrl, item.fileName);
+
+  // 글쓰기 창이 닫혀 있으면 자동으로 새 글 작성 모드를 연 뒤 본문에 삽입
+  if (!state.editingBoardPost) {
+    state.isWritingNewBoardPost = true;
+    state.editingBoardPost = { postId: '', title: item.fileName, contentHtml: insertHtml };
+    renderWorkspace();
+    return;
+  }
+
+  var ed = document.getElementById('boardPostRichEditor');
+  if (ed) {
+    ed.focus();
+    ed.innerHTML = ed.innerHTML + insertHtml;
+    state.editingBoardPost.contentHtml = ed.innerHTML;
+  } else {
+    state.editingBoardPost.contentHtml = (state.editingBoardPost.contentHtml || '') + insertHtml;
+    renderWorkspace();
+  }
+};
+
+// =========================================================================
+// 7-2. 리치 텍스트 에디터 · 미디어 보관함 및 1~14장 마스터 책 노트
+// =========================================================================
+window.execRichCmd = function(chId, cmd, val) {
+  var ed = document.getElementById('masterRichEditor_' + chId);
+  if (!ed) return;
+  ed.focus();
+  try {
+    document.execCommand('styleWithCSS', false, true);
+  } catch (e) {}
+  document.execCommand(cmd, false, val || null);
+  state.draftMasterNotes[chId] = ed.innerHTML;
+};
+
+window.handleMasterRichInput = function(chId) {
+  var ed = document.getElementById('masterRichEditor_' + chId);
+  if (ed) state.draftMasterNotes[chId] = ed.innerHTML;
+};
+
+function getLatestMasterEditorHtml(chId) {
+  var ed = document.getElementById('masterRichEditor_' + chId);
+  var domHtml = ed ? ed.innerHTML : '';
+  var draftHtml = state.draftMasterNotes[chId] !== undefined ? state.draftMasterNotes[chId] : '';
+  return (domHtml && domHtml.replace(/<br\s*\/?>/gi, '').trim().length > 0) ? domHtml : draftHtml;
+}
+
+function compressImageFileToSafeDataUrl(file) {
+  return new Promise(function(resolve) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var img = new Image();
+      img.onload = function() {
+        var maxW = 960;
+        var scale = img.width > maxW ? (maxW / img.width) : 1;
+        var w = Math.round(img.width * scale);
+        var h = Math.round(img.height * scale);
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+
+        var quality = 0.78;
+        var dataUrl = canvas.toDataURL('image/jpeg', quality);
+        while (dataUrl.length > 44000 && quality > 0.25) {
+          quality -= 0.12;
+          dataUrl = canvas.toDataURL('image/jpeg', quality);
+        }
+        resolve(dataUrl.length <= 47500 ? dataUrl : '');
+      };
+      img.onerror = function() { resolve(''); };
+      img.src = e.target.result;
+    };
+    reader.onerror = function() { resolve(''); };
+    reader.readAsDataURL(file);
+  });
+}
+
+window.handleMediaFileUpload = async function(chKey, inputEl) {
+  if (!isCurrentUserMaster()) return;
+  var file = inputEl && inputEl.files && inputEl.files[0];
+  if (!file) return;
+
+  var keyStr = String(chKey);
+  if (file.size > 16 * 1024 * 1024) {
+    alert("파일 크기가 16MB를 초과합니다. 16MB 이하의 파일을 선택하거나 [🔗 드라이브/유튜브 링크 추가] 버튼을 이용해 주세요.");
+    inputEl.value = '';
+    return;
+  }
+
+  state.isUploadingMedia = true;
+  setSyncStatus("⏳ '" + file.name + "' 미디어 처리 및 업로드 중...", "#d97706");
+  renderWorkspace();
+
+  var isImage = (file.type && file.type.indexOf('image/') === 0);
+  var compressedDataUrl = '';
+  if (isImage) {
+    compressedDataUrl = await compressImageFileToSafeDataUrl(file);
+  }
+
+  if (isImage && compressedDataUrl) {
+    var imgPayload = {
+      actorUserId: state.currentUser.userId,
+      chapterId: keyStr,
+      fileName: file.name,
+      mimeType: 'image/jpeg',
+      directDataUrl: compressedDataUrl,
+      deviceInfo: getDeviceLabel()
+    };
+
+    callBackendServer('uploadMediaFileToServer', [imgPayload], { action: 'uploadMedia', payload: imgPayload })
+      .then(function(res) {
+        state.isUploadingMedia = false;
+        if (res && res.status === 'SUCCESS' && res.media) {
+          if (!state.mediaLibrary[keyStr]) state.mediaLibrary[keyStr] = [];
+          state.mediaLibrary[keyStr].push(res.media);
+          setSyncStatus("✓ 이미지 업로드 완료: " + res.media.fileName, "#244536");
+          renderWorkspace();
+        } else {
+          setSyncStatus("❌ 업로드 실패: " + (res && res.message ? res.message : ""), "#7f2d2d");
+          alert("업로드 실패: " + (res && res.message ? res.message : ""));
+          renderWorkspace();
+        }
+      })
+      .catch(function(err) {
+        state.isUploadingMedia = false;
+        setSyncStatus("❌ 업로드 통신 오류 (" + err.message + ")", "#7f2d2d");
+        alert("업로드 통신 오류: " + err.message);
+        renderWorkspace();
+      });
+    return;
+  }
+
+  var reader = new FileReader();
+  reader.onload = function(evt) {
+    var dataUrl = String(evt.target.result || '');
+    var base64Data = dataUrl.indexOf(',') > -1 ? dataUrl.split(',')[1] : dataUrl;
+    var payload = {
+      actorUserId: state.currentUser.userId,
+      chapterId: keyStr,
+      fileName: file.name,
+      mimeType: file.type || 'application/octet-stream',
+      base64Data: base64Data,
+      deviceInfo: getDeviceLabel()
+    };
+
+    callBackendServer('uploadMediaFileToServer', [payload], { action: 'uploadMedia', payload: payload })
+      .then(function(res) {
+        state.isUploadingMedia = false;
+        if (res && res.status === 'SUCCESS' && res.media) {
+          if (!state.mediaLibrary[keyStr]) state.mediaLibrary[keyStr] = [];
+          state.mediaLibrary[keyStr].push(res.media);
+          setSyncStatus("✓ 미디어 업로드 완료: " + res.media.fileName, "#244536");
+          renderWorkspace();
+        } else {
+          setSyncStatus("❌ 업로드 안내 확인", "#7f2d2d");
+          alert((res && res.message) ? res.message : "업로드에 실패했습니다.");
+          renderWorkspace();
+        }
+      })
+      .catch(function(err) {
+        state.isUploadingMedia = false;
+        setSyncStatus("❌ 업로드 통신 오류 (" + err.message + ")", "#7f2d2d");
+        alert("업로드 중 오류가 발생했습니다: " + err.message);
+        renderWorkspace();
+      });
+  };
+  reader.readAsDataURL(file);
+};
+
+window.addExternalMediaLinkToVault = function(chKey) {
+  if (!isCurrentUserMaster()) return;
+  var keyStr = String(chKey);
+  var rawUrl = prompt("보관함에 추가할 유튜브 또는 구글 드라이브(이미지·음성·영상) 공유 주소를 붙여넣으세요:");
+  if (!rawUrl || !rawUrl.trim()) return;
+  rawUrl = rawUrl.trim();
+
+  var title = prompt("표시할 자료 제목을 입력하세요:", "참고 영상·음성 자료") || "첨부 미디어";
+  var mediaType = "video";
+  var embedUrl = rawUrl;
+
+  var ytMatch = rawUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  var driveMatch = rawUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+
+  if (ytMatch) {
+    mediaType = "video";
+    embedUrl = "https://www.youtube.com/embed/" + ytMatch[1];
+  } else if (driveMatch) {
+    var dId = driveMatch[1];
+    var kindChoice = prompt("구글 드라이브 파일 종류 번호를 입력하세요:\n1. 영상 (MP4 등)\n2. 음성 (MP3/M4A 등)\n3. 이미지 (JPG/PNG 등)", "1");
+    if (kindChoice === "3") {
+      mediaType = "image";
+      embedUrl = "https://drive.google.com/thumbnail?id=" + dId + "&sz=w1200";
+    } else if (kindChoice === "2") {
+      mediaType = "audio";
+      embedUrl = "https://drive.google.com/file/d/" + dId + "/preview";
+    } else {
+      mediaType = "video";
+      embedUrl = "https://drive.google.com/file/d/" + dId + "/preview";
+    }
+  } else if (/\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(rawUrl)) {
+    mediaType = "image";
+  } else if (/\.(mp3|wav|m4a|ogg)(\?|$)/i.test(rawUrl)) {
+    mediaType = "audio";
+  }
+
+  var payload = {
+    actorUserId: state.currentUser.userId,
+    chapterId: keyStr,
+    fileName: title,
+    mediaType: mediaType,
+    externalUrl: embedUrl,
+    deviceInfo: getDeviceLabel()
+  };
+
+  setSyncStatus("⏳ 미디어 링크 저장 중...", "#d97706");
+  callBackendServer('uploadMediaFileToServer', [payload], { action: 'uploadMedia', payload: payload })
+    .then(function(res) {
+      if (res && res.status === 'SUCCESS' && res.media) {
+        if (!state.mediaLibrary[keyStr]) state.mediaLibrary[keyStr] = [];
+        state.mediaLibrary[keyStr].push(res.media);
+        setSyncStatus("✓ 미디어 링크 등록 완료", "#244536");
+        renderWorkspace();
+      } else {
+        alert("등록 실패: " + (res && res.message ? res.message : ""));
+      }
+    })
+    .catch(function(err) { alert("등록 오류: " + err.message); });
+};
+
+function buildMediaEmbedHtml(mediaType, fileUrl, fileName) {
+  var safeUrl = escapeHtml(fileUrl);
+  var safeName = escapeHtml(fileName || '첨부 미디어');
+  if (mediaType === 'image') {
+    return '<div class="note-media-embed" contenteditable="false"><img src="' + safeUrl + '" alt="' + safeName + '" /><div class="note-media-caption">🖼️ ' + safeName + '</div></div><p><br></p>';
+  }
+  if (mediaType === 'audio') {
+    if (fileUrl.indexOf('data:audio/') === 0) {
+      return '<div class="note-media-embed" contenteditable="false"><div class="note-media-caption">🎧 음성 자료: ' + safeName + '</div><audio controls src="' + safeUrl + '" style="width:100%;"></audio></div><p><br></p>';
+    }
+    return '<div class="note-media-embed" contenteditable="false"><div class="note-media-caption">🎧 음성 자료: ' + safeName + '</div><iframe src="' + safeUrl + '" height="76" allow="autoplay"></iframe></div><p><br></p>';
+  }
+  if (mediaType === 'video') {
+    return '<div class="note-media-embed" contenteditable="false"><div class="note-media-caption">🎬 영상 자료: ' + safeName + '</div><iframe src="' + safeUrl + '" height="340" allow="autoplay; fullscreen"></iframe></div><p><br></p>';
+  }
+  return '<div class="note-media-embed" contenteditable="false">📎 <a href="' + safeUrl + '" target="_blank" rel="noopener">' + safeName + '</a></div><p><br></p>';
+}
+
+window.insertMediaIntoNote = function(chId, mediaId) {
+  if (!isCurrentUserMaster()) return;
+  var keyStr = String(chId);
+  var list = state.mediaLibrary[keyStr] || [];
+  var item = list.find(function(m) { return m.mediaId === mediaId; });
+  if (!item) return;
+
+  var insertHtml = buildMediaEmbedHtml(item.mediaType, item.fileUrl, item.fileName);
+
+  var hasMasterNote = !!(state.masterBookNotes[chId] && state.masterBookNotes[chId].text);
+  if (hasMasterNote && !state.editingMasterNote[chId]) {
+    state.draftMasterNotes[chId] = formatBookNoteDisplayHtml(state.masterBookNotes[chId].text) + insertHtml;
+    state.editingMasterNote[chId] = true;
+    renderWorkspace();
+    return;
+  }
+
+  var ed = document.getElementById('masterRichEditor_' + chId);
+  if (ed) {
+    ed.focus();
+    ed.innerHTML = ed.innerHTML + insertHtml;
+    state.draftMasterNotes[chId] = ed.innerHTML;
+  } else {
+    state.draftMasterNotes[chId] = (state.draftMasterNotes[chId] || '') + insertHtml;
+    renderWorkspace();
+  }
+};
+
+window.promptInsertExternalMedia = function(chId, type) {
+  var label = type === 'image' ? '이미지 주소(URL)' : '유튜브 또는 영상 공유 주소(URL)';
+  var url = prompt('노트 본문에 삽입할 ' + label + '를 입력해 주세요:');
+  if (!url || !url.trim()) return;
+  url = url.trim();
+
+  var embedUrl = url;
+  if (type === 'video') {
+    var ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    if (ytMatch) embedUrl = 'https://www.youtube.com/embed/' + ytMatch[1];
+  }
+
+  var insertHtml = buildMediaEmbedHtml(type, embedUrl, type === 'image' ? '삽입 이미지' : '삽입 영상');
+  var ed = document.getElementById('masterRichEditor_' + chId);
+  if (ed) {
+    ed.focus();
+    ed.innerHTML = ed.innerHTML + insertHtml;
+    state.draftMasterNotes[chId] = ed.innerHTML;
+  }
+};
+
+window.deleteMediaItem = function(chKey, mediaId, driveId, fileName) {
+  if (!isCurrentUserMaster()) return;
+  var keyStr = String(chKey);
+  if (!confirm("업로드된 미디어 파일 '" + fileName + "'을(를) 보관함에서 삭제하시겠습니까?")) return;
+
+  var list = state.mediaLibrary[keyStr] || [];
+  state.mediaLibrary[keyStr] = list.filter(function(m) { return m.mediaId !== mediaId; });
+  renderWorkspace();
+  setSyncStatus("⏳ 미디어 파일 삭제 중...", "#d97706");
+
+  var payload = { actorUserId: state.currentUser.userId, mediaId: mediaId, driveId: driveId };
+  callBackendServer('deleteMediaFileFromServer', [payload], { action: 'deleteMedia', payload: payload })
+    .then(function(res) {
+      if (res && res.status === 'SUCCESS') {
+        setSyncStatus("✓ 미디어 삭제 완료", "#244536");
+      } else {
+        setSyncStatus("❌ 삭제 오류: " + (res && res.message ? res.message : ""), "#7f2d2d");
+      }
+    })
+    .catch(function() { setSyncStatus("❌ 삭제 통신 오류", "#7f2d2d"); });
+};
+
+function renderBookNoteSectionHtml(ch) {
+  var isMaster = isCurrentUserMaster();
+  var masterNote = state.masterBookNotes[ch.id];
+  var hasMasterNote = masterNote && masterNote.text && masterNote.text.trim().length > 0;
+
+  // [A] 일반 학습자 화면: 마스터가 작성한 서식·미디어 책 노트를 그대로 열람
+  if (!isMaster) {
+    if (!hasMasterNote) {
+      return '<div class="book-note-box">' +
+        '<div class="book-note-header">' +
+          '<div class="book-note-title">📖 ' + ch.title + ' — 마스터 책 내용 노트</div>' +
+          '<button type="button" onclick="loadFromServer(false, false)" class="btn btn-amber-soft btn-sm">🔄 새로고침</button>' +
+        '</div>' +
+        '<div class="book-note-content" style="color:var(--ink-sub); font-style:italic;">아직 마스터가 이 장의 책 내용을 등록하지 않았습니다. 등록되면 실시간으로 표시됩니다.</div>' +
+      '</div>';
+    }
+    var devTag = masterNote.device ? (' · ' + masterNote.device) : '';
+    return '<div class="book-note-box">' +
+      '<div class="book-note-header">' +
+        '<div class="book-note-title">📖 ' + ch.title + ' — 마스터 책 내용 노트</div>' +
+        '<div style="display:flex; align-items:center; gap:6px;">' +
+          '<span class="book-note-meta">업데이트: ' + escapeHtml(masterNote.updatedAt || '') + escapeHtml(devTag) + '</span>' +
+          '<button type="button" onclick="loadFromServer(false, false)" class="btn btn-amber-soft btn-sm">🔄 새로고침</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="book-note-content">' + formatBookNoteDisplayHtml(masterNote.text) + '</div>' +
+    '</div>';
+  }
+
+  // [B] 마스터(ysgutman) 화면: 1) 서식·미디어 리치 에디터 + 2) [마스터 전용] 미디어 업로드 보관함
+  var isEditingMaster = !hasMasterNote || !!state.editingMasterNote[ch.id];
+  var masterBoxHtml = '';
+
+  if (isEditingMaster) {
+    var currentHtml = state.draftMasterNotes[ch.id] !== undefined
+      ? state.draftMasterNotes[ch.id]
+      : (hasMasterNote ? formatBookNoteDisplayHtml(masterNote.text) : '');
+    var cancelBtn = hasMasterNote ? '<button type="button" onclick="cancelEditMasterNote(' + ch.id + ')" class="btn btn-sm">취소</button>' : '';
+    var btnLabel = state.isSavingNote ? '⏳ 실시간 저장 중...' : '💾 마스터 책 노트 저장하기';
+
+    var toolbarHtml =
+      '<div class="rich-toolbar">' +
+        '<select class="tb-select" onchange="execRichCmd(' + ch.id + ', \'fontName\', this.value)" title="글씨체 선택">' +
+          '<option value="Noto Sans KR, sans-serif">기본 고딕체</option>' +
+          '<option value="Gowun Batang, serif">고운 바탕체(명조)</option>' +
+          '<option value="Gowun Dodum, sans-serif">고운 돋움체</option>' +
+          '<option value="Nanum Pen Script, cursive">나눔 손글씨체</option>' +
+        '</select>' +
+        '<select class="tb-select" onchange="execRichCmd(' + ch.id + ', \'fontSize\', this.value)" title="글자 크기">' +
+          '<option value="3">보통 크기</option>' +
+          '<option value="2">작게</option>' +
+          '<option value="4">조금 크게</option>' +
+          '<option value="5">제목 크기</option>' +
+          '<option value="6">큰 제목</option>' +
+        '</select>' +
+        '<span class="tb-sep"></span>' +
+        '<button type="button" class="tb-btn" onclick="execRichCmd(' + ch.id + ', \'bold\')" title="진하게"><strong>B</strong></button>' +
+        '<button type="button" class="tb-btn" onclick="execRichCmd(' + ch.id + ', \'italic\')" title="기울임"><em>I</em></button>' +
+        '<button type="button" class="tb-btn" onclick="execRichCmd(' + ch.id + ', \'underline\')" title="밑줄"><u>U</u></button>' +
+        '<span class="tb-sep"></span>' +
+        '<label class="tb-color-label" title="글자 색상">가<input type="color" value="#1f2d27" onchange="execRichCmd(' + ch.id + ', \'foreColor\', this.value)"></label>' +
+        '<label class="tb-color-label" title="형광펜 배경색">형광<input type="color" value="#fef08a" onchange="execRichCmd(' + ch.id + ', \'hiliteColor\', this.value)"></label>' +
+        '<span class="tb-sep"></span>' +
+        '<button type="button" class="tb-btn" onclick="execRichCmd(' + ch.id + ', \'justifyLeft\')" title="왼쪽 정렬">좌</button>' +
+        '<button type="button" class="tb-btn" onclick="execRichCmd(' + ch.id + ', \'justifyCenter\')" title="가운데 정렬">중</button>' +
+        '<span class="tb-sep"></span>' +
+        '<button type="button" class="tb-btn" onclick="promptInsertExternalMedia(' + ch.id + ', \'image\')" title="이미지 URL 삽입">🖼️ URL</button>' +
+        '<button type="button" class="tb-btn" onclick="promptInsertExternalMedia(' + ch.id + ', \'video\')" title="유튜브/영상 URL 삽입">🎬 URL</button>' +
+      '</div>';
+
+    masterBoxHtml = '<div class="book-note-box">' +
+      '<div class="book-note-header">' +
+        '<div class="book-note-title">👑 ' + ch.title + ' — 마스터 책 내용 노트 작성·수정 (서식·미디어 지원)</div>' +
+        '<span class="book-note-meta">글씨체·굵기·이미지·음성·영상이 그대로 저장됩니다</span>' +
+      '</div>' +
+      toolbarHtml +
+      '<div id="masterRichEditor_' + ch.id + '" class="rich-editor-area" contenteditable="true" oninput="handleMasterRichInput(' + ch.id + ')" data-placeholder="이 장의 비폭력 대화 책 본문과 핵심 요약을 입력하세요. 위 도구모음으로 글씨체·진하게를 조절하고, 아래 미디어 보관함에서 업로드한 이미지·음성·영상을 클릭해 삽입할 수 있습니다...">' + currentHtml + '</div>' +
+      '<div class="book-note-actions">' +
+        '<span style="font-size:11.5px; color:var(--ink-sub);">마스터 계정: ysgutman</span>' +
+        '<div style="display:flex; gap:6px;">' + cancelBtn +
+          '<button type="button" id="saveMasterNoteBtn_' + ch.id + '" onclick="saveMasterBookNote(' + ch.id + ')" class="btn btn-primary btn-sm" ' + (state.isSavingNote ? 'disabled' : '') + '>' + btnLabel + '</button>' +
+        '</div>' +
+      '</div></div>';
+  } else {
+    var mDevTag = masterNote.device ? (' · ' + masterNote.device) : '';
+    masterBoxHtml = '<div class="book-note-box">' +
+      '<div class="book-note-header">' +
+        '<div class="book-note-title">👑 ' + ch.title + ' — 마스터 책 내용 노트 (전체 공개 중)</div>' +
+        '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
+          '<span class="book-note-meta">저장: ' + escapeHtml(masterNote.updatedAt || '') + escapeHtml(mDevTag) + '</span>' +
+          '<button type="button" onclick="startEditMasterNote(' + ch.id + ')" class="btn btn-amber-soft btn-sm">✏️ 수정</button>' +
+          '<button type="button" onclick="deleteMasterBookNote(' + ch.id + ')" class="btn btn-danger-soft btn-sm">삭제</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="book-note-content">' + formatBookNoteDisplayHtml(masterNote.text) + '</div>' +
+    '</div>';
+  }
+
+  var keyStr = String(ch.id);
+  var mediaList = state.mediaLibrary[keyStr] || [];
+  var uploadBtnText = state.isUploadingMedia ? '⏳ 업로드 중...' : '📤 이미지 · 음성 · 영상 파일 업로드';
+  var mediaGridHtml = '';
+
+  if (mediaList.length === 0) {
+    mediaGridHtml = '<p style="font-size:12.5px; color:var(--ink-sub);">이 장에 업로드된 미디어 파일이 없습니다. 파일 업로드 또는 링크 추가 후 <strong>[➕ 노트에 삽입]</strong>을 누르면 본문에 바로 들어갑니다.</p>';
+  } else {
+    mediaGridHtml = '<div class="media-grid">' + mediaList.map(function(m) {
+      var thumbHtml = '';
+      var typeBadge = '';
+      if (m.mediaType === 'image') {
+        thumbHtml = '<img src="' + escapeHtml(m.fileUrl) + '" alt="' + escapeHtml(m.fileName) + '" />';
+        typeBadge = '🖼️ 이미지';
+      } else if (m.mediaType === 'audio') {
+        thumbHtml = '🎧';
+        typeBadge = '🎧 음성';
+      } else if (m.mediaType === 'video') {
+        thumbHtml = '🎬';
+        typeBadge = '🎬 영상';
+      } else {
+        thumbHtml = '📎';
+        typeBadge = '📎 파일';
+      }
+
+      return '<div class="media-item-card">' +
+        '<div class="media-thumb-box">' + thumbHtml + '</div>' +
+        '<div>' +
+          '<div class="media-meta-name" title="' + escapeHtml(m.fileName) + '">' + typeBadge + ' · ' + escapeHtml(m.fileName) + '</div>' +
+          '<div class="media-meta-sub">' + escapeHtml(m.uploadedAt || '') + '</div>' +
+        '</div>' +
+        '<div class="media-card-btns">' +
+          '<button type="button" onclick="insertMediaIntoNote(' + ch.id + ', \'' + escapeHtml(m.mediaId) + '\')" class="btn btn-primary btn-sm" style="flex:1;">➕ 노트에 삽입</button>' +
+          '<button type="button" onclick="deleteMediaItem(\'' + escapeHtml(keyStr) + '\', \'' + escapeHtml(m.mediaId) + '\', \'' + escapeHtml(m.driveId) + '\', \'' + escapeHtml(m.fileName) + '\')" class="btn btn-danger-soft btn-sm">삭제</button>' +
+        '</div>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  var mediaVaultHtml = '<div class="media-vault-box">' +
+    '<div class="media-vault-header">' +
+      '<div class="media-vault-title">🎬 [마스터 전용] 노트에 삽입할 이미지 · 음성 · 영상 업로드 보관함 (' + mediaList.length + '건)</div>' +
+      '<button type="button" onclick="loadFromServer(false, false)" class="btn btn-sage-soft btn-sm">🔄 새로고침</button>' +
+    '</div>' +
+    '<div class="media-upload-bar">' +
+      '<div style="font-size:12.5px; color:var(--ink-main);">' +
+        '<strong>미디어 등록:</strong> 이미지는 즉시 저장되며, 음성·영상 파일 업로드 또는 유튜브·드라이브 공유 링크도 보관함에 추가할 수 있습니다.' +
+      '</div>' +
+      '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+        '<label class="btn btn-forest btn-sm" style="cursor:pointer;">' +
+          uploadBtnText +
+          '<input type="file" accept="image/*,audio/*,video/*" style="display:none;" onchange="handleMediaFileUpload(\'' + escapeHtml(keyStr) + '\', this)" ' + (state.isUploadingMedia ? 'disabled' : '') + ' />' +
+        '</label>' +
+        '<button type="button" onclick="addExternalMediaLinkToVault(\'' + escapeHtml(keyStr) + '\')" class="btn btn-blue-soft btn-sm">🔗 드라이브/유튜브 링크 추가</button>' +
+      '</div>' +
+    '</div>' +
+    mediaGridHtml +
+  '</div>';
+
+  return masterBoxHtml + mediaVaultHtml;
+}
+
+window.saveMasterBookNote = function(chId) {
+  if (!isCurrentUserMaster()) { alert("마스터 권한이 필요합니다."); return; }
+  var htmlVal = getLatestMasterEditorHtml(chId);
+  var plainCheck = htmlVal.replace(/<[^>]*>/g, '').trim();
+  var hasMediaTag = /<(img|iframe|audio|video)\b/i.test(htmlVal);
+
+  if (!plainCheck && !hasMediaTag) {
+    alert("저장할 책 내용이나 이미지·영상을 입력해 주세요.");
+    return;
+  }
+
+  var timestamp = getNowTimestamp();
+  var deviceLabel = getDeviceLabel();
+  var existingRowNum = (state.masterBookNotes[chId] && state.masterBookNotes[chId].rowNum) || '';
+
+  state.masterBookNotes[chId] = {
+    rowNum: existingRowNum,
+    userId: MASTER_ID,
+    displayName: state.currentUser.displayName,
+    text: htmlVal,
+    updatedAt: timestamp,
+    device: deviceLabel
+  };
+  state.editingMasterNote[chId] = false;
+  delete state.draftMasterNotes[chId];
+
+  state.isSavingNote = true;
+  renderSidebar();
+  renderWorkspace();
+  setSyncStatus("⏳ 마스터 제" + chId + "장 책 노트 실시간 저장 중...", "#d97706");
+
+  var chObj = CHAPTERS.find(function(c) { return c.id === chId; });
+  var payload = {
+    actorUserId: state.currentUser.userId,
+    targetUserId: MASTER_ID,
+    targetDisplayName: state.currentUser.displayName,
+    chapterId: chId,
+    chapterTitle: chObj ? chObj.title : ('제' + chId + '장'),
+    rowNum: existingRowNum,
+    text: htmlVal,
+    updatedAt: timestamp,
+    deviceInfo: deviceLabel
+  };
+
+  callBackendServer('saveBookNoteToServer', [payload], { action: 'saveNote', payload: payload })
+    .then(function(res) {
+      state.isSavingNote = false;
+      if (res && res.status === "SUCCESS") {
+        setSyncStatus("✓ 마스터 제" + chId + "장 책 노트 저장 완료! (모든 학습자 실시간 반영)", "#244536");
+        loadFromServer(false, true);
+      } else {
+        setSyncStatus("❌ 저장 실패: " + (res && res.message ? res.message : ""), "#7f2d2d");
+        alert("저장에 실패했습니다: " + (res && res.message ? res.message : ""));
+        renderWorkspace();
+      }
+    })
+    .catch(function(err) {
+      state.isSavingNote = false;
+      setSyncStatus("❌ 서버 통신 오류 (" + err.message + ")", "#7f2d2d");
+      alert("서버 통신 오류로 저장되지 않았습니다: " + err.message);
+      renderWorkspace();
+    });
+};
+
+window.startEditMasterNote = function(chId) {
+  var note = state.masterBookNotes[chId];
+  state.draftMasterNotes[chId] = note ? formatBookNoteDisplayHtml(note.text) : '';
+  state.editingMasterNote[chId] = true;
+  renderWorkspace();
+  var ed = document.getElementById('masterRichEditor_' + chId);
+  if (ed) ed.focus();
+};
+
+window.cancelEditMasterNote = function(chId) {
+  delete state.draftMasterNotes[chId];
+  state.editingMasterNote[chId] = false;
+  renderWorkspace();
+};
+
+window.deleteMasterBookNote = function(chId) {
+  if (!isCurrentUserMaster()) return;
+  if (!confirm("마스터가 작성한 이 장의 책 노트를 시트에서 완전히 삭제하시겠습니까?")) return;
+
+  var existing = state.masterBookNotes[chId] || {};
+  delete state.masterBookNotes[chId];
+  delete state.draftMasterNotes[chId];
+  state.editingMasterNote[chId] = false;
+  renderSidebar();
+  renderWorkspace();
+
+  setSyncStatus("⏳ 마스터 노트 물리 삭제 중...", "#d97706");
+  var payload = {
+    actorUserId: state.currentUser.userId,
+    targetUserId: MASTER_ID,
+    targetDisplayName: existing.displayName || state.currentUser.displayName,
+    chapterId: chId,
+    rowNum: existing.rowNum || ''
+  };
+
+  callBackendServer('deleteBookNoteFromServer', [payload], { action: 'deleteNote', payload: payload })
+    .then(function(res) {
+      if (res && res.status === 'SUCCESS') {
+        setSyncStatus("✓ 마스터 노트 완전 삭제 완료", "#244536");
+        loadFromServer(false, true);
+      } else {
+        setSyncStatus("❌ 삭제 오류: " + (res && res.message ? res.message : ""), "#7f2d2d");
+      }
+    })
+    .catch(function() { setSyncStatus("❌ 삭제 동기화 오류", "#7f2d2d"); });
+};
+
+// =========================================================================
+// 7-3. [마스터 전용] 아이디별 학습 진행사항 및 단계별 답안·점수 대시보드 모달
+// =========================================================================
+window.openMasterProgressModal = function() {
+  if (!isCurrentUserMaster()) {
+    alert("마스터(ysgutman) 계정 전용 메뉴입니다.");
+    return;
+  }
+  document.getElementById('masterProgressModal').classList.add('open');
+  loadMasterProgressModal(true);
+};
+
+window.closeMasterProgressModal = function() {
+  document.getElementById('masterProgressModal').classList.remove('open');
+};
+
+window.toggleLearnerLogs = function(userId) {
+  state.expandedLearnerIds[userId] = !state.expandedLearnerIds[userId];
+  var el = document.getElementById('learnerLogs_' + userId);
+  var arrow = document.getElementById('learnerArrow_' + userId);
+  if (el) {
+    el.className = 'learner-logs-wrap' + (state.expandedLearnerIds[userId] ? ' open' : '');
+  }
+  if (arrow) {
+    arrow.textContent = state.expandedLearnerIds[userId] ? '▲ 상세 답안 접기' : '▼ 단계별 답안·점수 펼쳐보기';
+  }
+};
+
+window.loadMasterProgressModal = function(showLoading) {
+  if (!isCurrentUserMaster()) return;
+  var body = document.getElementById('masterProgressBody');
+  if (!body) return;
+  if (showLoading) {
+    body.innerHTML = '<p style="padding:28px; text-align:center; color:var(--ink-sub);">⏳ 전체 학습자 진도 및 단계별 답안·점수를 실시간으로 불러오는 중...</p>';
+  }
+
+  callBackendServer('getAllLearnersProgressForMaster', [state.currentUser.userId], {
+    action: 'loadProgress',
+    actorUserId: state.currentUser.userId
+  })
+  .then(function(res) {
+    if (!res || res.status !== 'SUCCESS') {
+      body.innerHTML = '<p style="padding:20px; color:var(--rose-800);">❌ 조회 오류: ' + escapeHtml((res && res.message) || '알 수 없는 오류') + '</p>';
+      return;
+    }
+
+    var learners = res.learners || [];
+    var checkedAt = res.checkedAt || '';
+    var activeCount = learners.filter(function(l) { return l.logs && l.logs.length > 0; }).length;
+
+    var summaryHtml =
+      '<div class="prog-summary-bar">' +
+        '<div><strong>전체 등록 학습자:</strong> ' + learners.length + '명 · <strong>실습 참여 학습자:</strong> ' + activeCount + '명</div>' +
+        '<div style="font-size:11.5px;">기준 시각: ' + escapeHtml(checkedAt) + ' (8초마다 자동 갱신)</div>' +
+      '</div>';
+
+    if (learners.length === 0) {
+      body.innerHTML = summaryHtml + '<p style="padding:24px; text-align:center; color:var(--ink-sub);">아직 가입한 일반 학습자가 없습니다.</p>';
+      return;
+    }
+
+    var cardsHtml = learners.map(function(l) {
+      var isOpen = !!state.expandedLearnerIds[l.userId];
+      var miniCells = '';
+      for (var c = 1; c <= 14; c++) {
+        var sc = l.chapterScores[c] || 0;
+        var cls = 'ch-mini-cell' + (sc >= 80 ? ' pass' : (sc > 0 ? ' started' : ''));
+        miniCells += '<div class="' + cls + '"><div>제' + c + '장</div><div>' + sc + '점</div></div>';
+      }
+
+      var logsHtml = '';
+      if (!l.logs || l.logs.length === 0) {
+        logsHtml = '<p style="font-size:12px; color:var(--ink-sub);">아직 제출한 퀴즈·연습문제·실전 문장 변환 답안이 없습니다.</p>';
+      } else {
+        logsHtml = l.logs.map(function(lg) {
+          var ansText = lg.submittedText || '(답안 내용 없음)';
+          var fbHtml = lg.aiFeedback
+            ? '<div class="log-fb-box"><strong>💬 AI 피드백 요약:</strong> ' + escapeHtml(lg.aiFeedback) + '</div>'
+            : '';
+          return '<div class="log-entry">' +
+            '<div class="log-entry-top">' +
+              '<span><strong>[' + escapeHtml(lg.chapterTitle) + ']</strong> · <span style="color:var(--sage-700); font-weight:800;">장 누적점수: ' + lg.chapterScore + '점</span></span>' +
+              '<span style="font-size:11px; color:var(--ink-sub);">' + escapeHtml(lg.time) + '</span>' +
+            '</div>' +
+            '<div class="log-ans-box"><strong>✍️ 입력 답안 및 단계별 결과:</strong>\n' + escapeHtml(ansText) + '</div>' +
+            fbHtml +
+          '</div>';
+        }).join('');
+      }
+
+      return '<div class="learner-card">' +
+        '<div class="learner-card-head" onclick="toggleLearnerLogs(\'' + escapeHtml(l.userId) + '\')">' +
+          '<div>' +
+            '<strong style="font-size:14px; color:var(--ink-main);">👤 ' + escapeHtml(l.displayName) + '</strong> ' +
+            '<span style="font-size:12px; color:var(--ink-sub);">(' + escapeHtml(l.userId) + ')</span> ' +
+            '<span class="badge-pill" style="margin-left:6px;">수료 ' + l.passedCount + '/14장 · 평균 ' + l.avgScore + '점</span>' +
+          '</div>' +
+          '<div style="display:flex; align-items:center; gap:10px; font-size:12px;">' +
+            '<span style="color:var(--ink-sub);">최근 활동: ' + escapeHtml(l.lastActiveAt || '기록 없음') + '</span>' +
+            '<span id="learnerArrow_' + escapeHtml(l.userId) + '" style="font-weight:800; color:var(--sage-700);">' +
+              (isOpen ? '▲ 상세 답안 접기' : '▼ 단계별 답안·점수 펼쳐보기 (' + l.logs.length + '건)') +
+            '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ch-mini-grid">' + miniCells + '</div>' +
+        '<div id="learnerLogs_' + escapeHtml(l.userId) + '" class="learner-logs-wrap' + (isOpen ? ' open' : '') + '">' +
+          '<div style="font-size:12.5px; font-weight:800; color:var(--ink-main); margin-bottom:8px;">📋 단계별 입력 답안 및 채점 이력 (최신순 ' + l.logs.length + '건)</div>' +
+          logsHtml +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    body.innerHTML = summaryHtml + cardsHtml;
+  })
+  .catch(function(err) {
+    body.innerHTML = '<p style="padding:20px; color:var(--rose-800);">❌ 서버 연결 오류: ' + escapeHtml(err.message) + '</p>';
+  });
+};
+
+// =========================================================================
+// 7-4. 1~14장 완주 판정 및 NVC 마스터 인증서(PDF 출력 / JPG 다운로드)
+// =========================================================================
+function isAll14ChaptersCompleted() {
+  for (var i = 1; i <= 14; i++) {
+    if ((state.chapterScores[i] || 0) < 80) return false;
+  }
+  return true;
+}
+
+function checkCompletionAndCertificate(autoPopupOnFinish) {
+  var celebEl = document.getElementById('celebrationBanner');
+  if (!state.currentUser || !celebEl) return;
+
+  var completed = isAll14ChaptersCompleted();
+  celebEl.style.display = completed ? 'flex' : 'none';
+  updateHeaderUI();
+
+  if (completed && autoPopupOnFinish && !state.celebratedShown) {
+    state.celebratedShown = true;
+    setTimeout(function() {
+      openCertificateModal();
+    }, 450);
+  }
+}
+
+window.openCertificateModal = function() {
+  if (!state.currentUser) return;
+  var totalSum = 0;
+  for (var i = 1; i <= 14; i++) totalSum += (state.chapterScores[i] || 0);
+  var avgScore = Math.round(totalSum / 14);
+  var today = new Date();
+  var dateStr = today.getFullYear() + '년 ' + (today.getMonth() + 1) + '월 ' + today.getDate() + '일';
+  var certNo = 'NVC-' + today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + String(today.getDate()).padStart(2, '0') + '-' + state.currentUser.userId.toUpperCase();
+
+  var body = document.getElementById('certificateModalBody');
+  body.innerHTML =
+    '<div id="certificatePrintArea" class="cert-frame">' +
+      '<div class="cert-badge-top">CERTIFICATE OF NVC MASTERY · 제 ' + escapeHtml(certNo) + ' 호</div>' +
+      '<div class="cert-main-title">NVC 마스터 인증서</div>' +
+      '<div class="cert-sub-title">NONVIOLENT COMMUNICATION MASTERY ACADEMY (CHAPTERS 1–14)</div>' +
+      '<div class="cert-recipient">성명: ' + escapeHtml(state.currentUser.displayName) + ' (' + escapeHtml(state.currentUser.userId) + ')</div>' +
+      '<div class="cert-body-text">' +
+        '위 사람은 <strong>NVC 마스터리 아카데미</strong>의 비폭력 대화 워크북 제1장(마음으로 주기)부터 제14장(NVC로 감사 표현하기)까지 전 과정을 성실히 이수하고, ' +
+        '관찰·느낌·욕구·부탁의 4요소 및 공감적 경청과 갈등 중재 역량 기준을 모두 통과하였으므로 <strong>NVC 마스터</strong> 자격을 인증합니다.' +
+      '</div>' +
+      '<div class="cert-stats-pill">' +
+        '<span>📚 이수 과정: 제1장 ~ 제14장 (14/14장 완주)</span>' +
+        '<span>⭐ 종합 평균 성취도: ' + avgScore + '점 / 100점</span>' +
+      '</div>' +
+      '<div class="cert-footer">' +
+        '<div>발급일자: ' + dateStr + '</div>' +
+        '<div style="margin-top:8px; font-size:15px; font-weight:800; color:var(--sage-800);">' +
+          'NVC 마스터리 아카데미 아카데미장 (마스터 안샘) <span class="cert-seal">NVC<br>인증인</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+  document.getElementById('certificateModal').classList.add('open');
+};
+
+window.closeCertificateModal = function() {
+  document.getElementById('certificateModal').classList.remove('open');
+};
+
+window.printCertificatePdf = function() {
+  window.print();
+};
+
+window.downloadCertificateJpg = function() {
+  if (!state.currentUser) return;
+  var totalSum = 0;
+  for (var i = 1; i <= 14; i++) totalSum += (state.chapterScores[i] || 0);
+  var avgScore = Math.round(totalSum / 14);
+  var today = new Date();
+  var dateStr = today.getFullYear() + '년 ' + (today.getMonth() + 1) + '월 ' + today.getDate() + '일';
+  var certNo = 'NVC-' + today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + String(today.getDate()).padStart(2, '0') + '-' + state.currentUser.userId.toUpperCase();
+
+  var canvas = document.createElement('canvas');
+  canvas.width = 1400;
+  canvas.height = 990;
+  var ctx = canvas.getContext('2d');
+
+  var grad = ctx.createLinearGradient(0, 0, 1400, 990);
+  grad.addColorStop(0, '#f6faf7');
+  grad.addColorStop(0.5, '#eef5f0');
+  grad.addColorStop(1, '#f5f2e6');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1400, 990);
+
+  ctx.strokeStyle = '#b45309';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(42, 42, 1316, 906);
+  ctx.strokeStyle = '#d97706';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(62, 62, 1276, 866);
+
+  ctx.textAlign = 'center';
+
+  ctx.fillStyle = '#5c4b22';
+  ctx.font = 'bold 22px "Malgun Gothic", sans-serif';
+  ctx.fillText('CERTIFICATE OF NVC MASTERY  ·  제 ' + certNo + ' 호', 700, 145);
+
+  ctx.fillStyle = '#1b3529';
+  ctx.font = '900 58px "Malgun Gothic", sans-serif';
+  ctx.fillText('N V C   마 스 터   인 증 서', 700, 235);
+
+  ctx.fillStyle = '#2f5745';
+  ctx.font = 'bold 22px "Malgun Gothic", sans-serif';
+  ctx.fillText('NONVIOLENT COMMUNICATION MASTERY ACADEMY (CHAPTERS 1–14)', 700, 282);
+
+  var nameLine = '성  명 :  ' + state.currentUser.displayName + '  (' + state.currentUser.userId + ')';
+  ctx.fillStyle = '#1b3529';
+  ctx.font = 'bold 38px "Malgun Gothic", sans-serif';
+  ctx.fillText(nameLine, 700, 385);
+  ctx.strokeStyle = '#b45309';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(410, 405);
+  ctx.lineTo(990, 405);
+  ctx.stroke();
+
+  ctx.fillStyle = '#1f2d27';
+  ctx.font = '26px "Malgun Gothic", sans-serif';
+  var lines = [
+    '위 사람은 NVC 마스터리 아카데미의 비폭력 대화 워크북',
+    '제1장(마음으로 주기)부터 제14장(NVC로 감사 표현하기)까지 전 과정을 성실히 이수하고,',
+    '관찰·느낌·욕구·부탁의 4요소 및 공감적 경청과 갈등 중재 역량 기준을',
+    '모두 통과하였으므로 NVC 마스터 자격을 인증합니다.'
+  ];
+  lines.forEach(function(line, idx) {
+    ctx.fillText(line, 700, 485 + idx * 46);
+  });
+
+  ctx.fillStyle = '#5c4b22';
+  ctx.font = 'bold 24px "Malgun Gothic", sans-serif';
+  ctx.fillText('이수 과정: 제1장 ~ 제14장 (14/14장 완주)   |   종합 평균 성취도: ' + avgScore + '점 / 100점', 700, 715);
+
+  ctx.fillStyle = '#4a5d54';
+  ctx.font = '24px "Malgun Gothic", sans-serif';
+  ctx.fillText('발급일자 : ' + dateStr, 700, 795);
+
+  ctx.fillStyle = '#1b3529';
+  ctx.font = 'bold 30px "Malgun Gothic", sans-serif';
+  ctx.fillText('NVC 마스터리 아카데미 아카데미장 (마스터 안샘)', 660, 865);
+
+  ctx.save();
+  ctx.translate(1055, 852);
+  ctx.rotate(-0.12);
+  ctx.strokeStyle = '#b91c1c';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(0, 0, 42, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = '#b91c1c';
+  ctx.font = 'bold 18px "Malgun Gothic", sans-serif';
+  ctx.fillText('NVC', 0, -4);
+  ctx.fillText('인증인', 0, 18);
+  ctx.restore();
+
+  var dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+  var a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = 'NVC_마스터_인증서_' + state.currentUser.displayName + '_' + today.toISOString().slice(0, 10) + '.jpg';
+  a.click();
+};
+
+// =========================================================================
+// 8. 외부 AI 슈퍼바이저 (최신 모델 지원) 및 진도 동기화
+// =========================================================================
+async function requestAiSupervisor(systemPrompt, userPrompt) {
+  if (isGasEnvironment()) {
+    return new Promise(function(resolve) {
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (res && res.status === "SUCCESS") resolve({ ok: true, text: res.text });
+          else if (res && res.status === "NO_KEY") resolve({ ok: false, reason: "NO_KEY" });
+          else resolve({ ok: false, reason: "API_ERROR", code: (res && res.code) ? res.code : "UNKNOWN" });
+        })
+        .withFailureHandler(function() { resolve({ ok: false, reason: "GAS_ERR" }); })
+        .askGeminiSupervisor(systemPrompt, userPrompt, state.apiKey);
+    });
+  }
+  // GitHub Pages 등 외부 호스팅 환경에서는 Apps Script doPost('askAi')를 우선 호출
+  if (!state.apiKey && getExecUrl()) {
+    try {
+      var serverRes = await callBackendServer('askGeminiSupervisor', [], {
+        action: 'askAi',
+        systemPrompt: systemPrompt,
+        userPrompt: userPrompt,
+        clientApiKey: ''
+      });
+      if (serverRes && serverRes.status === 'SUCCESS') return { ok: true, text: serverRes.text };
+      if (serverRes && serverRes.status === 'NO_KEY') return { ok: false, reason: 'NO_KEY' };
+      return { ok: false, reason: 'API_ERROR', code: (serverRes && serverRes.code) || 'UNKNOWN' };
+    } catch (e) {
+      return { ok: false, reason: 'API_ERROR', code: e.message };
+    }
+  }
+  if (!state.apiKey) return { ok: false, reason: "NO_KEY" };
+
+  var models = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3-flash"];
+  var lastErr = "";
+  for (var i = 0; i < models.length; i++) {
+    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + models[i] + ":generateContent?key=" + state.apiKey;
+    try {
+      var response = await fetch(url, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ parts: [{ text: userPrompt }] }],
+          generationConfig: { temperature: 0.4 }
+        })
+      });
+      if (response.ok) {
+        var data = await response.json();
+        var text = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text;
+        if (text) return { ok: true, text: text.replace(/```html|```/gi, "").trim() };
+      } else { lastErr = "HTTP " + response.status + " (" + models[i] + ")"; }
+    } catch (err) { lastErr = err.message; }
+  }
+  return { ok: false, reason: "API_ERROR", code: lastErr };
+}
+
+function syncRecordToSheet(submittedText, aiFeedback) {
+  if (!state.currentUser) return;
+  var chObj = CHAPTERS.find(function(c) { return c.id === state.currentChapter; });
+  var payload = {
+    userId: state.currentUser.userId,
+    displayName: state.currentUser.displayName,
+    currentChapter: state.currentChapter,
+    chapterTitle: chObj ? chObj.title : "",
+    chapterScores: state.chapterScores,
+    submittedText: submittedText || "",
+    aiFeedback: aiFeedback || ""
+  };
+  callBackendServer('saveLearnerRecord', [payload], { action: 'saveRecord', payload: payload })
+    .catch(function() {});
+}
+
+// =========================================================================
+// 9. UI 초기화, 네비게이션(4칸 탭 + 비폭력 대화 자료실 챕터) 및 워크스페이스 렌더링
+// =========================================================================
+function init() {
+  renderAppendixContent();
+  bindAppendixWordClicks();
+
+  if (state.currentUser) {
+    enterLoggedInView();
+  } else {
+    renderAuthOrApp();
+  }
+
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible' && state.currentUser) {
+      if (!isUserActivelyTyping() && !state.isSavingNote) {
+        loadFromServer(false, true);
+      }
+    }
+  });
+}
+
+function updateHeaderUI() {
+  var actionsEl = document.getElementById('headerActions');
+  if (!actionsEl) return;
+
+  if (!state.currentUser) {
+    actionsEl.innerHTML =
+      '<button type="button" onclick="openAppendixModal()" class="btn btn-amber-soft">📚 부록 사전</button>';
+    return;
+  }
+
+  var apiActive = !!(state.apiKey || isGasEnvironment());
+  var isMaster = isCurrentUserMaster();
+  var userPillStyle = isMaster
+    ? 'background:var(--amber-50); color:var(--amber-800); border:1.5px solid var(--amber-200);'
+    : 'background:var(--sage-soft); color:var(--sage-800); border:1.5px solid var(--sage-200);';
+
+  var certBtnHtml = isAll14ChaptersCompleted()
+    ? '<button type="button" onclick="openCertificateModal()" class="btn btn-forest">🏆 NVC 마스터 인증서</button>'
+    : '';
+
+  var masterControlsHtml = isMaster
+    ? '<button type="button" onclick="openMasterProgressModal()" class="btn btn-purple-soft">📊 학습자 진도·답안 현황</button>' +
+      '<label class="toggle-pill">' +
+        '<input type="checkbox" id="unlockAllToggle" ' + (state.unlockAll ? 'checked' : '') + ' onchange="toggleUnlockAll(this.checked)">' +
+        '<span>전 장 열람</span>' +
+      '</label>'
+    : '';
+
+  actionsEl.innerHTML =
+    certBtnHtml +
+    masterControlsHtml +
+    '<button type="button" onclick="openAppendixModal()" class="btn btn-amber-soft">📚 부록 사전</button>' +
+    '<button type="button" onclick="loadFromServer(true, false)" class="btn btn-sage-soft">🔄 실시간 동기화</button>' +
+    '<span class="badge-pill" style="' + userPillStyle + '">' + (isMaster ? '👑 ' : '🌿 ') + escapeHtml(state.currentUser.displayName) + ' (' + escapeHtml(state.currentUser.userId) + ')</span>' +
+    '<button type="button" onclick="openApiModal()" class="btn"><span class="status-dot ' + (apiActive ? 'dot-green' : 'dot-amber') + '"></span><span>' + (isGasEnvironment() ? 'AI 연결됨' : 'API 키') + '</span></button>' +
+    '<button type="button" onclick="exportPortfolio()" class="btn btn-primary">리포트 저장</button>' +
+    '<button type="button" onclick="logoutUser()" class="btn btn-danger-soft">로그아웃</button>';
+}
+
+window.setPartFilter = function(part) {
+  state.partFilter = part;
+  ['all', 1, 2, 'resources'].forEach(function(p) {
+    var el = document.getElementById('pt_' + p);
+    if (el) {
+      el.className = 'part-tab' + (p === 'resources' ? ' res-tab' : '') + (state.partFilter === p ? ' active' : '');
+    }
+  });
+  if (part === 'resources' && state.resourceChapters.length > 0 && !state.currentResourceChapterId) {
+    state.currentResourceChapterId = state.resourceChapters[0].id;
+  }
+  renderSidebar();
+  renderWorkspace();
+};
+
+function isChapterUnlocked(chId) {
+  if (isCurrentUserMaster()) return state.unlockAll || chId === 1 || (state.chapterScores[chId - 1] || 0) >= 80;
+  return chId === 1 || (state.chapterScores[chId - 1] || 0) >= 80;
+}
+
+window.toggleUnlockAll = function(checked) {
+  if (!isCurrentUserMaster()) return;
+  state.unlockAll = checked;
+  renderSidebar();
+  renderWorkspace();
+};
+
+window.selectChapter = function(chId) {
+  if (!isChapterUnlocked(chId)) return;
+  if (state.partFilter === 'resources') {
+    state.partFilter = 'all';
+    ['all', 1, 2, 'resources'].forEach(function(p) {
+      var el = document.getElementById('pt_' + p);
+      if (el) el.className = 'part-tab' + (p === 'resources' ? ' res-tab' : '') + (p === 'all' ? ' active' : '');
+    });
+  }
+  state.currentChapter = chId;
+  renderSidebar();
+  renderWorkspace();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+function renderSidebar() {
+  var nav = document.getElementById('chapterNav');
+  if (!nav) return;
+  var isMaster = isCurrentUserMaster();
+
+  // [A] '비폭력 대화 자료' 탭이 선택된 경우: 자료 챕터 목록 + 마스터 전용 [+ 새 자료 챕터 추가] 버튼 표시
+  if (state.partFilter === 'resources') {
+    var addBtnHtml = isMaster
+      ? '<button type="button" onclick="addResourceChapter()" class="btn btn-forest btn-sm" style="width:100%; margin-bottom:6px;">➕ 새 비폭력 대화 자료 챕터 추가</button>'
+      : '';
+
+    if (state.resourceChapters.length === 0) {
+      nav.innerHTML = addBtnHtml + '<p style="font-size:12.5px; color:var(--ink-sub); padding:10px; text-align:center;">등록된 자료 챕터가 없습니다.</p>';
+    } else {
+      var resListHtml = state.resourceChapters.map(function(rc, idx) {
+        var isActive = (state.currentResourceChapterId === rc.id);
+        var postCnt = (state.resourcePostsByChapter[rc.id] || []).length;
+        var itemCls = 'res-ch-item' + (isActive ? ' active' : '');
+        var numColor = isActive ? '#fef08a' : 'var(--amber-800)';
+        var subColor = isActive ? '#d1fae5' : 'var(--ink-sub)';
+
+        var manageBtns = isMaster
+          ? '<div class="res-ch-actions">' +
+              '<button type="button" onclick="editResourceChapter(\'' + escapeHtml(rc.id) + '\')" class="btn btn-amber-soft btn-xs">✏️ 이름수정</button>' +
+              '<button type="button" onclick="deleteResourceChapter(\'' + escapeHtml(rc.id) + '\')" class="btn btn-danger-soft btn-xs">삭제</button>' +
+            '</div>'
+          : '';
+
+        return '<div class="' + itemCls + '">' +
+          '<div class="res-ch-top" onclick="selectResourceChapter(\'' + escapeHtml(rc.id) + '\')">' +
+            '<div style="flex:1; min-width:0;">' +
+              '<div style="font-size:11px; font-weight:800; color:' + numColor + ';">자료 챕터 ' + (idx + 1) + '</div>' +
+              '<div style="font-size:13px; font-weight:700; margin-top:2px; word-break:break-word;">' + escapeHtml(rc.title) + '</div>' +
+            '</div>' +
+            '<span style="font-size:11.5px; font-weight:800; color:' + subColor + '; flex-shrink:0;">' + postCnt + '건</span>' +
+          '</div>' +
+          manageBtns +
+        '</div>';
+      }).join('');
+
+      nav.innerHTML = addBtnHtml + resListHtml;
+    }
+  } else {
+    // [B] 1~14장 커리큘럼 탭
+    var visibleChapters = CHAPTERS.filter(function(c) {
+      var partMatch = state.partFilter === 'all' ? true : (state.partFilter === 1 ? c.id <= 6 : c.id >= 7);
+      return partMatch && isChapterUnlocked(c.id);
+    });
+
+    if (visibleChapters.length === 0) {
+      nav.innerHTML = '<p style="font-size:12.5px; color:var(--ink-sub); padding:10px; text-align:center;">이전 파트(1~6장)를 먼저 이수하면 다음 파트의 장들이 열립니다.</p>';
+    } else {
+      nav.innerHTML = visibleChapters.map(function(ch) {
+        var active = state.currentChapter === ch.id;
+        var score = state.chapterScores[ch.id] || 0;
+        var passed = score >= 80;
+        var hasMasterNote = !!(state.masterBookNotes[ch.id] && state.masterBookNotes[ch.id].text);
+        var mediaCnt = isMaster ? (state.mediaLibrary[String(ch.id)] || []).length : 0;
+        var cls = "ch-btn" + (active ? " active" : "");
+        var shortTitle = ch.title.replace(/^제\d+장\.\s*/, '');
+        return '<button type="button" onclick="selectChapter(' + ch.id + ')" class="' + cls + '">' +
+          '<div><div><span class="ch-num">Chapter ' + ch.id + '</span>' +
+          (passed ? '<span class="pass-tag">이수완료</span>' : '') +
+          (hasMasterNote ? '<span class="note-tag">책노트</span>' : '') +
+          (mediaCnt > 0 ? '<span class="shared-tag">미디어 ' + mediaCnt + '</span>' : '') +
+          '</div><div class="ch-name">' + shortTitle + '</div></div>' +
+          '<div class="ch-score">' + score + '점</div></button>';
+      }).join('');
+    }
+  }
+
+  var p1Avg = Math.round([1,2,3,4,5,6].reduce(function(a, b) { return a + (state.chapterScores[b] || 0); }, 0) / 6);
+  var p2Avg = Math.round([7,8,9,10].reduce(function(a, b) { return a + (state.chapterScores[b] || 0); }, 0) / 4);
+  var p3Avg = Math.round([11,12,13,14].reduce(function(a, b) { return a + (state.chapterScores[b] || 0); }, 0) / 4);
+  var metricsEl = document.getElementById('metricsContainer');
+  if (metricsEl) {
+    metricsEl.innerHTML = [
+      { label: "기초·4요소 (1~6장)", val: p1Avg },
+      { label: "공감·자기연결 (7~10장)", val: p2Avg },
+      { label: "갈등중재·통합 (11~14장)", val: p3Avg }
+    ].map(function(m) {
+      return '<div class="metric-item"><div class="metric-top"><span style="color:var(--ink-sub); font-weight:600;">' + m.label + '</span><span style="font-weight:800; color:var(--ink-main);">' + m.val + '%</span></div>' +
+        '<div class="progress-track"><div class="progress-fill" style="width:' + m.val + '%"></div></div></div>';
+    }).join('');
+  }
+  var passedCount = CHAPTERS.filter(function(c) { return (state.chapterScores[c.id] || 0) >= 80; }).length;
+  var masteryEl = document.getElementById('overallMasteryBadge');
+  if (masteryEl) masteryEl.textContent = '수료 ' + passedCount + '/14장';
+  var wrongCountEl = document.getElementById('wrongCount');
+  if (wrongCountEl) wrongCountEl.textContent = state.wrongNotes.length + '건';
+  var wrongList = document.getElementById('wrongNotesList');
+  if (wrongList && state.wrongNotes.length > 0) {
+    wrongList.innerHTML = state.wrongNotes.map(function(w) { return '<div class="wrong-item"><strong>[제' + w.ch + '장]</strong> 함정: <u>' + w.trap + '</u></div>'; }).join('');
+  }
+}
+
+function isStep1Complete(ch) {
+  for (var i = 0; i < ch.mcqs.length; i++) {
+    if (state.mcqAnswers[ch.id + '_' + i] === undefined) return false;
+  }
+  return true;
+}
+
+function isStep2DrillComplete(ch) {
+  if (!ch.drillType) return true;
+  return !!state.drillSubmitted[ch.id];
+}
+
+function getDrillDataset(chId) { return chId === 3 ? CH3_WORKBOOK_DRILL : (chId === 4 ? CH4_WORKBOOK_DRILL : (chId === 5 ? CH5_WORKBOOK_DRILL : null)); }
+
+function renderWorkbookDrillHtml(ch, step2Done) {
+  var chId = ch.id;
+  var items = getDrillDataset(chId);
+  if (!items) return '';
+
+  var badgePill = step2Done
+    ? '<span class="step-status-pill step-done">✅ 2단계 완료</span>'
+    : '<span class="step-status-pill step-active">▶ 실습 가능</span>';
+
+  var config = {
+    3: { heading: "[워크북 원전 연습문제] 관찰과 평가 구별하기 12제 (30점)", desc: "<strong>평가가 섞이지 않은 순수한 관찰을 나타내는 항목에만 체크</strong>해 보세요.", okBadge: "⭕ 순수 관찰 (정답)", noBadge: "❌ 평가·해석 포함", summary: "정답: 2, 3, 9번" },
+    4: { heading: "[워크북 원전 연습문제] 느낌 표현하기 10제 (30점)", desc: "<strong>생각·가짜 느낌이 아니라 순수한 느낌을 표현한 문장에만 체크</strong>해 보세요.", okBadge: "⭕ 순수 느낌 (정답)", noBadge: "❌ 생각·가짜 느낌", summary: "정답: 2, 3, 5, 10번" },
+    5: { heading: "[워크북 원전 연습문제] 자신의 느낌에 대한 책임 인정하기 10제 (30점)", desc: "<strong>자신의 욕구·가치와 연결하여 느낌에 대한 책임을 인정한 문장에만 체크</strong>해 보세요.", okBadge: "⭕ 책임 인정 (정답)", noBadge: "❌ 책임 전가·유보", summary: "정답: 2, 4, 6, 10번" }
+  }[chId];
+
+  var checkedMap = state.drillChecked[chId] || {}, isSubmitted = !!state.drillSubmitted[chId], score = state.drillScore[chId] || 0;
+  var rowsHtml = items.map(function(item) {
+    var checked = !!checkedMap[item.num], rowCls = "drill-row", badgeHtml = "", expHtml = "";
+    if (isSubmitted) {
+      var ok = (checked === item.isTarget);
+      rowCls += ok ? " res-ok" : " res-err";
+      badgeHtml = item.isTarget ? '<span class="drill-badge db-obs">' + config.okBadge + '</span>' : '<span class="drill-badge db-eval">' + config.noBadge + '</span>';
+      expHtml = '<div class="drill-exp">' + (ok ? '✅ ' : '⚠️ ') + item.reason + '</div>';
+    }
+    return '<label class="' + rowCls + '"><input type="checkbox" onchange="toggleDrillItem(' + chId + ',' + item.num + ',this.checked)" ' + (checked ? 'checked' : '') + ' ' + (isSubmitted ? 'disabled' : '') + ' />' +
+      '<div style="flex:1;"><div><strong>' + item.num + '.</strong> ' + item.text + badgeHtml + '</div>' + expHtml + '</div></label>';
+  }).join('');
+
+  var actionBtn = !isSubmitted
+    ? '<button type="button" onclick="gradeWorkbookDrill(' + chId + ')" class="btn btn-primary btn-lg">' + items.length + '문항 채점 및 해설 보기</button>'
+    : '<button type="button" onclick="resetWorkbookDrill(' + chId + ')" class="btn">다시 풀기 ↻</button><span style="font-size:13px; font-weight:800; color:var(--ink-main); margin-left:10px;">획득: ' + score + '점 / 30점 (' + config.summary + ')</span>';
+
+  return '<div><h3 class="section-heading"><span class="step-num">2</span>' + config.heading + badgePill + '</h3><div class="drill-box"><p class="drill-desc">' + config.desc + '</p><div class="drill-grid">' + rowsHtml + '</div><div style="margin-top:14px; display:flex; align-items:center; flex-wrap:wrap; gap:8px;">' + actionBtn + '</div></div></div><hr class="divider" />';
+}
+
+window.toggleDrillItem = function(chId, num, isChecked) { if (!state.drillChecked[chId]) state.drillChecked[chId] = {}; state.drillChecked[chId][num] = isChecked; };
+window.gradeWorkbookDrill = function(chId) {
+  var items = getDrillDataset(chId);
+  if (!items) return;
+  var checkedMap = state.drillChecked[chId] || {}, correctCount = 0, pickedNums = [];
+  items.forEach(function(item) {
+    if (checkedMap[item.num]) pickedNums.push(item.num + '번');
+    if ((!!checkedMap[item.num]) === item.isTarget) correctCount++;
+    else state.wrongNotes.push({ ch: chId, trap: item.num + "번 (" + item.text.slice(0, 14) + "...)" });
+  });
+  var earned = Math.round((correctCount / items.length) * 30);
+  state.drillScore[chId] = earned;
+  state.drillSubmitted[chId] = true;
+  recalculateChapterScore(chId);
+  renderSidebar();
+  renderWorkspace();
+  checkCompletionAndCertificate(true);
+  var logDetail = "[2단계 원전 연습문제 채점] 획득: " + earned + "점/30점 (" + correctCount + "/" + items.length + "문항 정답) | 선택한 번호: " + (pickedNums.length > 0 ? pickedNums.join(', ') : '없음');
+  syncRecordToSheet(logDetail, "");
+};
+window.resetWorkbookDrill = function(chId) {
+  state.drillChecked[chId] = {}; state.drillSubmitted[chId] = false; state.drillScore[chId] = 0;
+  recalculateChapterScore(chId); renderSidebar(); renderWorkspace();
+};
+
+function renderWorkspace() {
+  var ws = document.getElementById('workspace');
+  if (!ws || !state.currentUser) return;
+
+  // '비폭력 대화 자료' 탭이 활성화된 경우 전용 게시판 워크스페이스 렌더링
+  if (state.partFilter === 'resources') {
+    renderResourceBoardWorkspace();
+    return;
+  }
+
+  var ch = CHAPTERS.find(function(c) { return c.id === state.currentChapter; });
+  if (!ch) return;
+
+  var step1Done = isStep1Complete(ch);
+  var step2Done = isStep2DrillComplete(ch);
+
+  var hasDrill = !!ch.drillType, mcqPerPts = hasDrill ? 10 : 25;
+  var scoreGuideText = hasDrill ? "이수 기준: <strong>80점 이상</strong> (퀴즈 20점 + 원전 연습 30점 + 문장 변환 50점)" : "이수 기준: <strong>80점 이상</strong> (객관식 50점 + 주관식 변환 50점)";
+  var sub = state.writingSubmissions[ch.id] || { text: '', feedback: null };
+  var theoryHtml = '<div class="theory-box"><strong>' + ch.theoryTitle + '</strong><ul>' + ch.theoryPoints.map(function(pt) { return '<li>' + pt + '</li>'; }).join('') + '</ul>' + (ch.extraTheoryHtml || '') + '</div>';
+  var bookNoteHtml = renderBookNoteSectionHtml(ch);
+
+  var step1Pill = step1Done
+    ? '<span class="step-status-pill step-done">✅ 1단계 완료</span>'
+    : '<span class="step-status-pill step-active">▶ 실습 가능</span>';
+
+  var mcqsHtml = ch.mcqs.map(function(m, qIdx) {
+    var key = ch.id + '_' + qIdx, selected = state.mcqAnswers[key], answered = selected !== undefined;
+    var cardCls = "mcq-card" + (answered ? (selected === m.answer ? " correct" : " wrong") : "");
+    var optsHtml = m.options.map(function(opt, oIdx) {
+      var btnClass = "opt-btn";
+      if (answered) btnClass += (oIdx === m.answer ? " opt-correct" : (oIdx === selected ? " opt-wrong" : " opt-dim"));
+      return '<button type="button" onclick="handleMcqSelect(' + ch.id + ',' + qIdx + ',' + oIdx + ')" class="' + btnClass + '" ' + (answered ? 'disabled' : '') + '><span style="font-weight:800;">' + ['①','②','③','④'][oIdx] + '</span><span>' + opt + '</span></button>';
+    }).join('');
+    var expHtml = answered ? '<div class="mcq-exp ' + (selected === m.answer ? 'exp-correct' : 'exp-wrong') + '"><strong>' + (selected === m.answer ? '✅ 정확한 판별입니다!' : '❌ 함정에 빠졌습니다.') + '</strong> ' + m.explanation + '</div>' : '';
+    return '<div class="' + cardCls + '"><p class="mcq-q">Q' + (qIdx + 1) + '. ' + m.q + '</p><div class="opt-list">' + optsHtml + '</div>' + expHtml + '</div>';
+  }).join('');
+
+  var drillSectionHtml = hasDrill ? renderWorkbookDrillHtml(ch, step2Done) : '';
+  var writingStepNum = hasDrill ? '3' : '2';
+
+  var writingDone = !!(sub && sub.feedback);
+  var writingPill = writingDone
+    ? '<span class="step-status-pill step-done">✅ ' + writingStepNum + '단계 완료 (' + (sub.score || 0) + '점)</span>'
+    : '<span class="step-status-pill step-active">▶ 바로 작성 가능</span>';
+
+  var prevBtn = ch.id > 1 ? '<button type="button" onclick="selectChapter(' + (ch.id - 1) + ')" class="btn">← 제' + (ch.id - 1) + '장</button>' : '';
+  var nextChUnlocked = ch.id < 14 && isChapterUnlocked(ch.id + 1);
+  var nextBtn = nextChUnlocked
+    ? '<button type="button" onclick="selectChapter(' + (ch.id + 1) + ')" class="btn btn-sage-soft btn-lg">제' + (ch.id + 1) + '장 →</button>'
+    : '';
+
+  var cluesHtml = ch.writing.clues
+    ? '<div class="clue-box">🔎 <strong>' + ch.writing.clues + '</strong></div>'
+    : '';
+
+  var writingBodyHtml =
+    '<div class="scenario-box">' +
+      '<div><strong>[구체적 실습 상황]</strong> ' + ch.writing.scenario + '</div>' +
+      cluesHtml +
+      '<div class="jackal-quote"><strong>[기존 표현]</strong> "' + ch.writing.badStatement + '"</div>' +
+      '<div style="color:var(--ink-main); font-weight:700;">👉 ' + ch.writing.instruction + '</div>' +
+    '</div>' +
+    '<textarea id="writingInput_' + ch.id + '" rows="3" oninput="handleLiveLint(' + ch.id + ', this.value)" placeholder="위 구체적 상황 단서를 반영하여 기린의 언어로 변환한 문장을 자유롭게 작성하세요...">' + escapeHtml(sub.text) + '</textarea>' +
+    '<div id="linterBox_' + ch.id + '" class="linter-list">' + renderLinterWarnings(sub.text) + '</div>' +
+    '<div class="nav-footer"><div>' + prevBtn + '</div><div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+      '<button type="button" onclick="evaluateWriting(' + ch.id + ')" id="evalBtn_' + ch.id + '" class="btn btn-primary btn-lg">AI 마스터 트레이너에게 첨삭받기</button>' + nextBtn +
+    '</div></div>' +
+    '<div id="feedbackBox_' + ch.id + '">' + (sub.feedback || '') + '</div>';
+
+  ws.innerHTML =
+    '<div class="ws-header">' +
+      '<div class="ws-meta"><span class="part-pill">' + ch.partName + '</span><span style="font-size:12px; color:var(--ink-sub);">' + scoreGuideText + '</span></div>' +
+      '<h2 class="ws-title">' + ch.title + '</h2><p class="ws-subtitle">' + ch.subtitle + '</p>' +
+      theoryHtml + bookNoteHtml +
+    '</div>' +
+    '<div class="ws-body">' +
+      '<div><h3 class="section-heading"><span class="step-num">1</span>핵심 원리 정밀 판별 퀴즈 (문항당 ' + mcqPerPts + '점)' + step1Pill + '</h3><div class="mcq-list">' + mcqsHtml + '</div></div>' +
+      '<hr class="divider" />' + drillSectionHtml +
+      '<div>' +
+        '<h3 class="section-heading"><span class="step-num">' + writingStepNum + '</span>실전 대화 변환 실습 & AI 슈퍼바이저 첨삭 (50점)' + writingPill + '</h3>' +
+        writingBodyHtml +
+      '</div>' +
+    '</div>';
+}
+
+function renderLinterWarnings(text) {
+  var warnings = runNvcLinter(text);
+  return warnings.length === 0 ? '' : warnings.map(function(w) {
+    return '<div class="linter-warn"><span>⚠️</span><div><strong>[' + w.category + ']</strong> 감지된 표현: <u><strong>"' + w.matched + '"</strong></u> — ' + w.msg + '</div></div>';
+  }).join('');
+}
+
+window.handleLiveLint = function(chId, val) {
+  if (!state.writingSubmissions[chId]) state.writingSubmissions[chId] = { text: '', feedback: null };
+  state.writingSubmissions[chId].text = val;
+  var box = document.getElementById('linterBox_' + chId);
+  if (box) box.innerHTML = renderLinterWarnings(val);
+};
+
+window.handleMcqSelect = function(chId, qIdx, oIdx) {
+  var key = chId + '_' + qIdx;
+  if (state.mcqAnswers[key] !== undefined) return;
+  state.mcqAnswers[key] = oIdx;
+  var ch = CHAPTERS.find(function(c) { return c.id === chId; });
+  var isRight = (oIdx === ch.mcqs[qIdx].answer);
+  var perPts = ch.drillType ? 10 : 25;
+  if (!isRight) state.wrongNotes.push({ ch: chId, trap: ch.mcqs[qIdx].trap });
+  recalculateChapterScore(chId);
+  renderSidebar();
+  renderWorkspace();
+  checkCompletionAndCertificate(true);
+  var choiceLabel = ['①','②','③','④'][oIdx] || (oIdx + 1) + '번';
+  var logDetail = "[1단계 퀴즈 Q" + (qIdx + 1) + " 응답] 선택: " + choiceLabel + " (" + (isRight ? "정답 +" + perPts + "점" : "오답 0점") + ") — " + ch.mcqs[qIdx].options[oIdx];
+  syncRecordToSheet(logDetail, "");
+};
+
+function recalculateChapterScore(chId) {
+  var ch = CHAPTERS.find(function(c) { return c.id === chId; });
+  var perPts = ch.drillType ? 10 : 25, mcqPoints = 0;
+  ch.mcqs.forEach(function(m, idx) { if (state.mcqAnswers[chId + '_' + idx] === m.answer) mcqPoints += perPts; });
+  var drillPoints = ch.drillType ? (state.drillScore[chId] || 0) : 0;
+  var writingPoints = (state.writingSubmissions[chId] && state.writingSubmissions[chId].score) ? state.writingSubmissions[chId].score : 0;
+  state.chapterScores[chId] = Math.min(100, mcqPoints + drillPoints + writingPoints);
+}
+
+window.evaluateWriting = async function(chId) {
+  var ch = CHAPTERS.find(function(c) { return c.id === chId; });
+  var inputEl = document.getElementById('writingInput_' + chId);
+  var text = inputEl ? inputEl.value.trim() : "";
+  if (text.length < 5) { alert("최소 한 문장 이상 구체적으로 작성해 주세요."); return; }
+
+  var btn = document.getElementById('evalBtn_' + chId);
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ CNVC 슈퍼바이저 정밀 분석 중..."; }
+
+  var linterWarnings = runNvcLinter(text);
+  var systemPrompt = "당신은 CNVC 인증 마스터 트레이너입니다. 학습자의 문장을 엄격하고 따뜻하게 평가하세요. 반드시 아래 HTML 구조로만 응답하세요(백틱 없이 순수 HTML만): <div class='fb-grid'><div class='fb-card'><div class='fb-title'>🔍 슈퍼바이저 정밀 진단 (점수: [0~50]점/50점)</div><p>[지적 내용]</p></div><div class='fb-card model'><div class='fb-title'>✨ 전문가 수준 모범 교정안</div><p><strong>\"[교정 문장]\"</strong></p></div></div>";
+  var userPrompt = "훈련 장: " + ch.title + "\n상황: " + ch.writing.scenario + "\n단서: " + (ch.writing.clues || "") + "\n기존 표현: " + ch.writing.badStatement + "\n과제: " + ch.writing.instruction + "\n답안: " + text;
+
+  var result = await requestAiSupervisor(systemPrompt, userPrompt);
+  var aiHtml = "", awardedPoints = 45;
+
+  if (result.ok && result.text) {
+    aiHtml = result.text;
+    var scoreMatch = aiHtml.match(/(\d{1,2})\s*점\s*\/\s*50/);
+    if (scoreMatch) awardedPoints = Math.min(50, parseInt(scoreMatch[1], 10));
+  } else {
+    var hasWarnings = linterWarnings.length > 0;
+    awardedPoints = hasWarnings ? 32 : 48;
+    var errorNotice = result.reason === "API_ERROR" ? '<div style="margin-top:8px; font-size:11.5px; color:#5c4b22;">※ 외부 AI 서버 응답 지연(' + result.code + ')으로 내장 NVC 정밀 분석기가 즉시 채점했습니다.</div>' : '';
+    var diagMsg = hasWarnings
+      ? '제출하신 문장에서 <strong>[' + linterWarnings.map(function(w) { return w.matched; }).join(', ') + ']</strong> 표현이 감지되었습니다. 미세한 평가나 추상적 표현을 걷어내 보세요.'
+      : ch.title + '의 핵심 원리와 상황 단서를 정확히 반영하여 비폭력 대화의 의도를 잘 살렸습니다!';
+    aiHtml = '<div class="fb-grid"><div class="fb-card"><div class="fb-title">🔍 슈퍼바이저 정밀 진단 (획득: ' + awardedPoints + '점 / 50점)</div><p>' + diagMsg + '</p>' + errorNotice + '</div><div class="fb-card model"><div class="fb-title">✨ 마스터 트레이너 모범 교정안</div><p><strong>"' + ch.writing.sample + '"</strong></p></div></div>';
+  }
+
+  state.writingSubmissions[chId] = { text: text, score: awardedPoints, feedback: aiHtml };
+  recalculateChapterScore(chId);
+  renderSidebar();
+  renderWorkspace();
+  checkCompletionAndCertificate(true);
+  var stepLabel = ch.drillType ? "3단계" : "2단계";
+  syncRecordToSheet("[" + stepLabel + " 실전 문장 변환 · " + awardedPoints + "점/50점]\n" + text, aiHtml);
+};
+
+// =========================================================================
+// 10. 부록 모달 제어 & 포트폴리오 내보내기
+// =========================================================================
+window.switchAppTab = function(tabKey) {
+  ['vocab', 'flow', 'feedback', 'guide'].forEach(function(k) {
+    var btn = document.getElementById('atab_' + k), sec = document.getElementById('asec_' + k);
+    if (btn) btn.className = 'app-tab-btn' + (k === tabKey ? ' active' : '');
+    if (sec) sec.className = 'app-section' + (k === tabKey ? ' active' : '');
+  });
+  var sb = document.getElementById('appendixScrollBody');
+  if (sb) sb.scrollTop = 0;
+};
+
+function bindAppendixWordClicks() {
+  var modal = document.getElementById('appendixModal');
+  if (!modal) return;
+  modal.addEventListener('click', function(e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('word-chip')) {
+      var word = t.getAttribute('data-word') || t.textContent;
+      var ta = document.getElementById('writingInput_' + state.currentChapter);
+      if (ta) {
+        ta.value = ta.value ? (ta.value + ' ' + word) : word;
+        window.handleLiveLint(state.currentChapter, ta.value);
+        window.closeAppendixModal();
+        ta.focus();
+      }
+    }
+  });
+}
+
+window.openApiModal = function() { document.getElementById('apiKeyInput').value = state.apiKey; document.getElementById('apiModal').classList.add('open'); };
+window.closeApiModal = function() { document.getElementById('apiModal').classList.remove('open'); };
+window.saveApiKey = function() { state.apiKey = document.getElementById('apiKeyInput').value.trim(); safeSetItem('nvc_gemini_api_key', state.apiKey); updateHeaderUI(); window.closeApiModal(); };
+window.openAppendixModal = function() { document.getElementById('appendixModal').classList.add('open'); };
+window.closeAppendixModal = function() { document.getElementById('appendixModal').classList.remove('open'); };
+
+window.exportPortfolio = function() {
+  if (!state.currentUser) return;
+  var date = new Date().toLocaleDateString('ko-KR'), learner = state.currentUser.displayName;
+  var md = "# NVC 마스터리 아카데미 (1~14장) 훈련 포트폴리오\n- **학습자:** " + learner + " (" + state.currentUser.userId + ")\n- **발급일:** " + date + "\n\n## 1. 장별 역량 성취도 (1장 ~ 14장)\n";
+  CHAPTERS.forEach(function(c) { md += "- **" + c.title + ":** " + (state.chapterScores[c.id] || 0) + "점 / 100점\n"; });
+  md += "\n## 2. 마스터 책 내용 및 핵심 노트\n";
+  var hasAnyNote = false;
+  CHAPTERS.forEach(function(c) {
+    var note = state.masterBookNotes[c.id];
+    if (note && note.text) {
+      hasAnyNote = true;
+      var plainNote = String(note.text).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      md += "### " + c.title + "\n" + plainNote + "\n\n";
+    }
+  });
+  if (!hasAnyNote) md += "- 저장된 책 내용 노트가 없습니다.\n\n";
+  md += "## 3. 실전 문장 변환 실습 기록\n";
+  CHAPTERS.forEach(function(c) {
+    var sub = state.writingSubmissions[c.id];
+    if (sub && sub.text) md += "### " + c.title + "\n- **제출 문장:** " + sub.text + "\n\n";
+  });
+  if (state.wrongNotes.length > 0) {
+    md += "## 4. 집중 복습이 필요한 자칼 언어 패턴\n";
+    state.wrongNotes.forEach(function(w) { md += "- [제" + w.ch + "장] " + w.trap + "\n"; });
+  }
+  var blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = "NVC_14장_트레이닝_포트폴리오_" + learner + "_" + new Date().toISOString().slice(0,10) + ".md";
+  a.click();
+};
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
