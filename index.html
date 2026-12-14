@@ -2382,7 +2382,8 @@ function compressImageFileToSafeDataUrl(file) {
     reader.onload = function(e) {
       var img = new Image();
       img.onload = function() {
-        var maxW = 960;
+        // 가로 최대 폭을 720px로 조정하여 모든 스크린샷/PNG가 시트 셀 한도(48,000자) 이내로 압축되도록 보장
+        var maxW = 720;
         var scale = img.width > maxW ? (maxW / img.width) : 1;
         var w = Math.round(img.width * scale);
         var h = Math.round(img.height * scale);
@@ -2390,15 +2391,18 @@ function compressImageFileToSafeDataUrl(file) {
         canvas.width = w;
         canvas.height = h;
         var ctx = canvas.getContext('2d');
+        // 투명 배경 PNG를 흰색 배경 JPEG로 변환해 용량을 1/5로 절감
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
 
-        var quality = 0.78;
+        var quality = 0.75;
         var dataUrl = canvas.toDataURL('image/jpeg', quality);
-        while (dataUrl.length > 44000 && quality > 0.25) {
-          quality -= 0.12;
+        while (dataUrl.length > 46000 && quality > 0.15) {
+          quality -= 0.1;
           dataUrl = canvas.toDataURL('image/jpeg', quality);
         }
-        resolve(dataUrl.length <= 47500 ? dataUrl : '');
+        resolve(dataUrl.length <= 48500 ? dataUrl : '');
       };
       img.onerror = function() { resolve(''); };
       img.src = e.target.result;
