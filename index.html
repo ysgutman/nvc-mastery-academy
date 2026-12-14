@@ -710,12 +710,12 @@
       <div class="modal-body-scroll" id="appendixScrollBody"></div>
     </div>
   </div>
-
-  <script>
+<script>
 // =========================================================================
 // 0. 안전 스토리지 및 기기/권한 판별 헬퍼
 // =========================================================================
 var MASTER_ID = 'ysgutman';
+var DEFAULT_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwpRCLyCWg3Aw9EeksthczNBSqujbrjcB-PJeuMudgEbb4t1DhUFYo_EOujxzBCfV65/exec';
 var memoryStore = {};
 function safeGetItem(k) { try { return window.localStorage.getItem(k) || memoryStore[k] || ''; } catch (e) { return memoryStore[k] || ''; } }
 function safeSetItem(k, v) { memoryStore[k] = v; try { window.localStorage.setItem(k, v); } catch (e) {} }
@@ -1495,14 +1495,14 @@ function renderAppendixContent() {
 }
 
 // =========================================================================
-// 4. 앱 전역 상태 (State)
+// 4. 앱 전역 상태 (State) — 중복 제거 및 실제 배포 URL(DEFAULT_WEBAPP_URL) 고정
 // =========================================================================
 var savedInitialUser = loadSavedUser();
 var state = {
   currentUser: savedInitialUser,
   authMode: 'login',
   apiKey: safeGetItem('nvc_gemini_api_key'),
-  webAppUrl: safeGetItem('nvc_webapp_url') || 'https://script.google.com/macros/s/AKfycbwpRCLyCWg3Aw9EeksthczNBSqujbrjcB-PJeuMudgEbb4t1DhUFYo_EOujxzBCfV65/exec',
+  webAppUrl: DEFAULT_WEBAPP_URL,
   currentChapter: 1,
   partFilter: 'all', // 'all' | 1 | 2 | 'resources'
   unlockAll: !!(savedInitialUser && savedInitialUser.isMaster),
@@ -1512,11 +1512,10 @@ var state = {
   mediaLibrary: {},
   draftMasterNotes: {},
   editingMasterNote: {},
-  // 비폭력 대화 자료실 (챕터 목록 + 챕터별 게시판 글 목록 + 편집 상태)
   resourceChapters: [],
   resourcePostsByChapter: {},
   currentResourceChapterId: '',
-  editingBoardPost: null, // { postId, title, contentHtml } | null (신규 글 작성 중일 땐 { postId: '', title: '', contentHtml: '' })
+  editingBoardPost: null,
   isWritingNewBoardPost: false,
   isSavingBoardPost: false,
   expandedLearnerIds: {},
@@ -1578,12 +1577,8 @@ function isGasEnvironment() {
 }
 
 function getExecUrl() {
-  if (state.webAppUrl && state.webAppUrl.indexOf('/exec') > -1) return state.webAppUrl;
-  try {
-    var loc = window.location.href.split('?')[0];
-    if (loc.indexOf('script.google.com') > -1 && loc.indexOf('/exec') > -1) return loc;
-  } catch (e) {}
-  return '';
+  if (state.webAppUrl && state.webAppUrl.indexOf('/macros/s/AKfycb') > -1) return state.webAppUrl;
+  return DEFAULT_WEBAPP_URL;
 }
 
 function setSyncStatus(msg, color) {
@@ -1691,7 +1686,7 @@ window.handleAuthSubmit = function(e) {
       btn.disabled = false;
       btn.textContent = (state.authMode === 'login') ? '로그인하기' : '회원가입 및 바로 시작하기';
       if (res && res.status === 'SUCCESS' && res.user) {
-        if (res.webAppUrl) {
+        if (res.webAppUrl && res.webAppUrl.indexOf('/macros/s/AKfycb') > -1) {
           state.webAppUrl = res.webAppUrl;
           safeSetItem('nvc_webapp_url', res.webAppUrl);
         }
@@ -1815,7 +1810,7 @@ window.loadFromServer = function(showAlert, isSilentBackground) {
   })
   .then(function(res) {
     if (res && res.status === 'SUCCESS') {
-      if (res.webAppUrl) {
+      if (res.webAppUrl && res.webAppUrl.indexOf('/macros/s/AKfycb') > -1) {
         state.webAppUrl = res.webAppUrl;
         safeSetItem('nvc_webapp_url', res.webAppUrl);
       }
@@ -1831,7 +1826,6 @@ window.loadFromServer = function(showAlert, isSilentBackground) {
       state.resourceChapters = res.resourceChapters || [];
       state.resourcePostsByChapter = res.resourcePostsByChapter || {};
 
-      // 선택된 자료 챕터가 삭제되었거나 미선택 상태면 첫 번째 챕터로 자동 지정
       if (state.resourceChapters.length > 0) {
         var exists = state.resourceChapters.some(function(c) { return c.id === state.currentResourceChapterId; });
         if (!exists) state.currentResourceChapterId = state.resourceChapters[0].id;
@@ -3228,7 +3222,6 @@ async function requestAiSupervisor(systemPrompt, userPrompt) {
         .askGeminiSupervisor(systemPrompt, userPrompt, state.apiKey);
     });
   }
-  // GitHub Pages 등 외부 호스팅 환경에서는 Apps Script doPost('askAi')를 우선 호출
   if (!state.apiKey && getExecUrl()) {
     try {
       var serverRes = await callBackendServer('askGeminiSupervisor', [], {
@@ -3393,7 +3386,6 @@ function renderSidebar() {
   if (!nav) return;
   var isMaster = isCurrentUserMaster();
 
-  // [A] '비폭력 대화 자료' 탭이 선택된 경우: 자료 챕터 목록 + 마스터 전용 [+ 새 자료 챕터 추가] 버튼 표시
   if (state.partFilter === 'resources') {
     var addBtnHtml = isMaster
       ? '<button type="button" onclick="addResourceChapter()" class="btn btn-forest btn-sm" style="width:100%; margin-bottom:6px;">➕ 새 비폭력 대화 자료 챕터 추가</button>'
@@ -3431,7 +3423,6 @@ function renderSidebar() {
       nav.innerHTML = addBtnHtml + resListHtml;
     }
   } else {
-    // [B] 1~14장 커리큘럼 탭
     var visibleChapters = CHAPTERS.filter(function(c) {
       var partMatch = state.partFilter === 'all' ? true : (state.partFilter === 1 ? c.id <= 6 : c.id >= 7);
       return partMatch && isChapterUnlocked(c.id);
@@ -3562,7 +3553,6 @@ function renderWorkspace() {
   var ws = document.getElementById('workspace');
   if (!ws || !state.currentUser) return;
 
-  // '비폭력 대화 자료' 탭이 활성화된 경우 전용 게시판 워크스페이스 렌더링
   if (state.partFilter === 'resources') {
     renderResourceBoardWorkspace();
     return;
