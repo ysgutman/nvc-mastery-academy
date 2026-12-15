@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NVC 마스터리 아카데미 | 1~14장 전문가 트레이닝</title>
+  <title>NVC 마스터리 아카데미 | 1~14장 전문가 트레이닝 & GROK 게임</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* 눈이 편안한 차분한 세이지 & 포레스트 그린 팔레트 */
       --sage-bg: #e7ede9;
       --sage-cream: #f2f6f3;
       --sage-card: #f8faf8;
@@ -42,7 +41,7 @@
       line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column;
     }
 
-    /* 헤더 & 버튼 가운데 정렬 */
+    /* 상단 헤더 */
     header {
       background: rgba(242, 246, 243, 0.96);
       backdrop-filter: blur(8px);
@@ -51,22 +50,22 @@
       box-shadow: 0 2px 10px rgba(27, 53, 41, 0.06);
     }
     .header-inner {
-      max-width: 1240px; margin: 0 auto; padding: 11px 20px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+      max-width: 1440px; margin: 0 auto; padding: 14px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+    .brand { display: flex; align-items: center; gap: 14px; }
     .brand-logo {
-      width: 40px; height: 40px; border-radius: 12px;
+      width: 50px; height: 50px; border-radius: 15px;
       background: linear-gradient(135deg, var(--sage-600) 0%, #467861 100%);
-      color: #fff; font-weight: 800; font-size: 20px;
+      color: #fff; font-weight: 900; font-size: 26px;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      box-shadow: 0 3px 8px rgba(47, 87, 69, 0.25);
+      box-shadow: 0 4px 12px rgba(47, 87, 69, 0.28);
     }
-    .brand-title { font-weight: 800; font-size: 18px; color: var(--ink-main); letter-spacing: -0.3px; }
-    .brand-sub { font-size: 11.5px; color: var(--ink-sub); }
+    .brand-title { font-weight: 900; font-size: 23px; color: var(--ink-main); letter-spacing: -0.5px; line-height: 1.2; }
+    .brand-sub { font-size: 12.5px; color: var(--ink-sub); margin-top: 2px; font-weight: 500; }
     .header-actions {
-      display: flex; align-items: center; justify-content: center;
-      gap: 7px; flex-wrap: wrap; width: 100%;
+      display: flex; align-items: center; justify-content: flex-end;
+      gap: 8px; flex-wrap: wrap;
     }
 
     .toggle-pill {
@@ -118,7 +117,7 @@
 
     /* 완주 축하 배너 */
     .celebration-banner {
-      max-width: 1240px; width: calc(100% - 40px); margin: 18px auto 0 auto;
+      max-width: 1440px; width: calc(100% - 40px); margin: 18px auto 0 auto;
       background: linear-gradient(135deg, #e4efe8 0%, #eef2ea 100%);
       border: 2px solid var(--sage-500); border-radius: 20px; padding: 18px 24px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
@@ -127,23 +126,29 @@
     .celebration-title { font-size: 17.5px; font-weight: 800; color: var(--sage-800); margin-bottom: 4px; }
     .celebration-desc { font-size: 13px; color: var(--ink-sub); }
 
-    /* 로그인 / 회원가입 화면 */
-    .auth-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+    /* 비로그인 분할 화면: 왼쪽 로그인 박스 + 오른쪽 부록 사전 느낌·욕구 추측 게임 */
+    .guest-split-wrapper {
+      flex: 1; max-width: 1440px; width: 100%; margin: 0 auto; padding: 24px 20px;
+      display: grid; grid-template-columns: 350px 1fr; gap: 22px; align-items: start;
+    }
+    @media (max-width: 960px) { .guest-split-wrapper { grid-template-columns: 1fr; } }
     .auth-card {
       background: var(--sage-card); border: 1.5px solid var(--sage-border); border-radius: 24px;
-      max-width: 440px; width: 100%; padding: 30px 26px;
-      box-shadow: 0 12px 28px rgba(27, 53, 41, 0.08);
+      width: 100%; padding: 26px 22px;
+      box-shadow: 0 10px 24px rgba(27, 53, 41, 0.07);
+      position: sticky; top: 96px;
     }
+    @media (max-width: 960px) { .auth-card { position: static; } }
     .auth-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--sage-soft);
-      padding: 5px; border-radius: 999px; border: 1.5px solid var(--sage-border); margin: 18px 0;
+      padding: 5px; border-radius: 999px; border: 1.5px solid var(--sage-border); margin: 16px 0;
     }
     .auth-tab {
       font-family: inherit; font-size: 13px; font-weight: 800; padding: 9px; border: none;
       border-radius: 999px; background: transparent; color: var(--ink-sub); cursor: pointer;
     }
     .auth-tab.active { background: var(--sage-600); color: #fff; }
-    .form-group { margin-bottom: 14px; }
+    .form-group { margin-bottom: 13px; }
     .form-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-main); margin-bottom: 5px; }
     .form-input {
       width: 100%; padding: 11px 14px; border: 1.5px solid var(--sage-border); border-radius: 12px;
@@ -151,13 +156,91 @@
     }
     .form-input:focus { border-color: var(--sage-600); background: #fff; }
 
-    /* 메인 레이아웃 */
-    main {
-      flex: 1; max-width: 1240px; width: 100%; margin: 0 auto; padding: 20px;
-      display: grid; grid-template-columns: 340px 1fr; gap: 22px; align-items: start;
+    /* 비로그인 오른쪽 부록 추측 게임 보드 */
+    .guest-game-card {
+      background: var(--sage-card); border: 1.5px solid var(--sage-border); border-radius: 24px;
+      padding: 24px; box-shadow: 0 10px 24px rgba(27, 53, 41, 0.06);
     }
-    @media (max-width: 920px) { main { grid-template-columns: 1fr; } }
-    .sidebar { display: flex; flex-direction: column; gap: 18px; }
+    .game-guide-steps {
+      background: var(--sage-soft); border: 1.5px solid var(--sage-200); border-radius: 16px;
+      padding: 15px 18px; margin-bottom: 18px; font-size: 13px; line-height: 1.65;
+    }
+    .game-guide-steps ol { padding-left: 20px; margin-top: 6px; }
+    .game-guide-steps li { margin-bottom: 4px; }
+    .guess-sentence-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px;
+    }
+    @media (max-width: 720px) { .guess-sentence-grid { grid-template-columns: 1fr; } }
+    .guess-sentence-box {
+      background: var(--sage-surface); border: 2px solid var(--sage-500); border-radius: 16px;
+      padding: 16px 18px; text-align: center;
+    }
+    .guess-sentence-box.need-box { border-color: #2b547e; background: #f2f7fa; }
+    .guess-blank {
+      display: inline-block; min-width: 140px; padding: 3px 14px; margin: 0 4px;
+      border-bottom: 2.5px solid var(--sage-700); font-size: 18px; font-weight: 900;
+      color: var(--sage-700); background: #e3f0e8; border-radius: 8px;
+    }
+    .guess-sentence-box.need-box .guess-blank {
+      border-bottom-color: #264859; color: #264859; background: #e3eef5;
+    }
+
+    /* 로그인 후 메인 레이아웃 (기본 2단 / GROK 게임 시 3단 레이아웃) */
+    main {
+      flex: 1; max-width: 1440px; width: 100%; margin: 0 auto; padding: 20px;
+      display: grid; grid-template-columns: 335px 1fr; gap: 20px; align-items: start;
+    }
+    main.grok-3col {
+      grid-template-columns: 325px 1fr 340px;
+    }
+    .sidebar {
+      display: flex; flex-direction: column; gap: 16px;
+      position: sticky;
+      top: 96px;
+      max-height: calc(100vh - 112px);
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--sage-200); border-radius: 999px; }
+
+    /* 오른쪽 별도 드롭 패널 (GROK 게임 전용, 화면 중앙 높이에 항상 고정) */
+    .grok-right-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 96px;
+      max-height: calc(100vh - 112px);
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    main.grok-3col .grok-right-panel {
+      display: flex;
+    }
+
+    @media (max-width: 1120px) {
+      main.grok-3col { grid-template-columns: 300px 1fr; }
+      main.grok-3col .grok-right-panel {
+        grid-column: 1 / -1;
+        position: sticky;
+        bottom: 10px;
+        top: auto;
+        z-index: 25;
+        max-height: none;
+        flex-direction: row;
+        background: rgba(242, 246, 243, 0.96);
+        padding: 10px;
+        border-radius: 18px;
+        box-shadow: 0 -4px 18px rgba(0,0,0,0.12);
+      }
+    }
+    @media (max-width: 820px) {
+      main, main.grok-3col { grid-template-columns: 1fr; }
+      .sidebar { position: static; max-height: none; overflow-y: visible; }
+      main.grok-3col .grok-right-panel { flex-direction: column; }
+    }
+
     .card {
       background: var(--sage-card); border: 1.5px solid var(--sage-border); border-radius: 20px;
       padding: 18px; box-shadow: 0 4px 16px rgba(27, 53, 41, 0.04);
@@ -169,19 +252,35 @@
       background: var(--sage-100); color: var(--sage-800);
     }
 
-    /* 좌측 4칸 탭 (전체 | 기초 | 심화 | 비폭력 대화 자료) */
-    .part-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-bottom: 12px; }
+    /* 좌측 8칸 그리드 메뉴 (4행 왼쪽: 감정과 욕구 익히기 | 오른쪽: GROK 게임) */
+    .part-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
     .part-tab {
-      font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 7px 6px; border-radius: 10px;
+      font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 8px 5px; border-radius: 10px;
       border: 1.5px solid var(--sage-border); background: var(--sage-cream); color: var(--ink-sub); cursor: pointer; text-align: center;
-      transition: all 0.14s ease;
+      transition: all 0.14s ease; word-break: keep-all;
     }
     .part-tab:hover:not(.active) { background: var(--sage-soft); }
     .part-tab.active { background: var(--sage-600); color: #fff; border-color: var(--sage-600); }
     .part-tab.res-tab { border-color: var(--amber-200); background: var(--amber-50); color: var(--amber-800); }
     .part-tab.res-tab.active { background: #6b5323; color: #fff; border-color: #6b5323; }
+    .part-tab.free-tab { border-color: var(--blue-200); background: var(--blue-50); color: var(--blue-800); }
+    .part-tab.free-tab.active { background: #264859; color: #fff; border-color: #264859; }
+    .part-tab.cert-tab { border-color: #c7d4be; background: #edf3ea; color: #2b4728; }
+    .part-tab.cert-tab.active { background: #2b4728; color: #fff; border-color: #2b4728; }
+    .part-tab.learn-tab {
+      border-color: #b7c9d4; background: #e4eef3; color: #1f3b4d; font-weight: 800;
+    }
+    .part-tab.learn-tab.active {
+      background: #264859; color: #fff; border-color: #264859;
+    }
+    .part-tab.grok-tab {
+      border-color: #9ec0ad; background: #e1efe7; color: #1b3529; font-weight: 800;
+    }
+    .part-tab.grok-tab.active {
+      background: #244536; color: #fff; border-color: #244536;
+    }
 
-    .chapter-list { display: flex; flex-direction: column; gap: 8px; max-height: 430px; overflow-y: auto; padding-right: 2px; }
+    .chapter-list { display: flex; flex-direction: column; gap: 8px; max-height: 340px; overflow-y: auto; padding-right: 2px; }
     .ch-btn {
       width: 100%; text-align: left; padding: 11px 13px; border-radius: 13px;
       border: 1.5px solid var(--sage-border); background: var(--sage-surface); color: var(--ink-main);
@@ -202,7 +301,7 @@
     .ch-score { font-size: 12px; font-weight: 800; color: var(--sage-700); flex-shrink: 0; }
     .ch-btn.active .ch-score { color: #fff; }
 
-    /* 비폭력 대화 자료 챕터 카드 (좌측 목록) */
+    /* 비폭력 대화 자료 챕터 카드 */
     .res-ch-item {
       border: 1.5px solid var(--sage-border); border-radius: 13px; background: var(--sage-surface);
       padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; transition: all 0.14s ease;
@@ -221,15 +320,22 @@
     .wrong-list { max-height: 110px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; }
     .wrong-item { padding: 7px 10px; border-radius: 9px; background: var(--rose-50); border: 1px solid var(--rose-200); color: var(--rose-800); }
 
-    /* 워크스페이스 카드 */
+    /* 가운데 워크스페이스 & 하단 도구바 */
+    .workspace-column { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
     .workspace-card {
       background: var(--sage-card); border: 1.5px solid var(--sage-border); border-radius: 22px;
       box-shadow: 0 6px 22px rgba(27, 53, 41, 0.05); overflow: hidden;
     }
-    .ws-header { padding: 24px; border-bottom: 1.5px solid var(--sage-border); background: var(--sage-cream); }
+    .bottom-tools-bar {
+      display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+      background: var(--sage-card); border: 1.5px solid var(--sage-border); border-radius: 16px;
+      padding: 12px 18px; box-shadow: 0 3px 12px rgba(27, 53, 41, 0.04);
+    }
+
+    .ws-header { padding: 20px 24px; border-bottom: 1.5px solid var(--sage-border); background: var(--sage-cream); }
     .ws-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
     .part-pill { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--sage-100); color: var(--sage-800); }
-    .ws-title { font-size: 22px; font-weight: 800; color: var(--ink-main); }
+    .ws-title { font-size: 21px; font-weight: 800; color: var(--ink-main); }
     .ws-subtitle { font-size: 13.5px; color: var(--ink-sub); margin-top: 4px; margin-bottom: 14px; }
     .theory-box {
       background: var(--sage-soft); border: 1.5px solid var(--sage-200); border-radius: 15px;
@@ -238,26 +344,176 @@
     .theory-box ul { margin-top: 6px; padding-left: 18px; color: var(--ink-main); }
     .theory-box li { margin-bottom: 5px; }
 
-    /* 비폭력 대화 자료실 우측 게시판 스타일 */
+    /* =====================================================================
+       [감정과 욕구 익히기] 6개 탭 학습 모듈 & 주관식 입력 카드 스타일
+       ===================================================================== */
+    .learn-nav-bar {
+      display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .learn-sub-btn {
+      font-family: inherit; font-size: 12px; font-weight: 800; padding: 8px 13px; border-radius: 999px;
+      border: 1.5px solid var(--sage-border); background: var(--sage-surface); color: var(--ink-main);
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .learn-sub-btn:hover { background: var(--sage-soft); }
+    .learn-sub-btn.active { background: var(--sage-600); color: #fff; border-color: var(--sage-600); }
+    .learn-sub-btn.subj-btn { border-color: #c7d4be; background: #eef3ea; color: #2b4728; }
+    .learn-sub-btn.subj-btn.active { background: #2b4728; color: #fff; border-color: #2b4728; }
+
+    .vocab-dict-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px;
+      padding: 4px;
+    }
+    .vocab-dict-card {
+      background: var(--sage-surface); border: 1.5px solid var(--sage-border); border-radius: 14px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .vocab-dict-card.need-dict { border-color: #c1d3dc; background: #f4f8fa; }
+    .vocab-dict-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      border-bottom: 1px dashed var(--sage-border); padding-bottom: 6px;
+    }
+    .vocab-dict-word { font-size: 15.5px; font-weight: 900; color: var(--sage-800); }
+    .vocab-dict-card.need-dict .vocab-dict-word { color: #1e3a5f; }
+    .vocab-dict-num {
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: var(--sage-100); color: var(--sage-800);
+    }
+    .vocab-dict-meaning { font-size: 13px; font-weight: 700; color: var(--ink-main); }
+    .vocab-dict-examples {
+      background: #ffffff; border: 1px solid #d5e0d9; border-radius: 10px;
+      padding: 8px 11px; font-size: 12.5px; color: var(--ink-sub); line-height: 1.55;
+    }
+    .vocab-dict-examples div { margin-bottom: 3px; }
+    .vocab-dict-examples div:last-child { margin-bottom: 0; }
+
+    /* 주관식 문제 입력 영역 */
+    .subj-input-row {
+      display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px;
+    }
+    .subj-answer-input {
+      flex: 1; min-width: 210px; padding: 10px 14px; border: 1.5px solid var(--sage-border);
+      border-radius: 11px; font-family: inherit; font-size: 13.5px; font-weight: 700;
+      background: #ffffff; color: var(--ink-main); outline: none;
+    }
+    .subj-answer-input:focus { border-color: var(--sage-600); box-shadow: 0 0 0 3px rgba(47, 87, 69, 0.12); }
+    .subj-answer-input:disabled { background: #eef3ef; color: var(--ink-sub); }
+
+    /* GROK 실물 카드 & 오른쪽 별도 드롭 칸 */
+    .grok-drop-zone {
+      background: var(--sage-card); border: 2.5px dashed var(--sage-500); border-radius: 18px;
+      padding: 14px 12px; min-height: 225px; flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      text-align: center; transition: all 0.16s ease;
+      box-shadow: 0 4px 14px rgba(27, 53, 41, 0.06);
+    }
+    .grok-drop-zone.need-zone { border-color: #2b547e; }
+    .grok-drop-zone.drag-over {
+      background: #dcf2e5; transform: scale(1.015); box-shadow: 0 8px 20px rgba(36, 69, 54, 0.18);
+    }
+    .grok-drop-zone.need-zone.drag-over { background: #dcebf5; }
+    .grok-zone-title { font-size: 13px; font-weight: 800; color: var(--sage-800); margin-bottom: 6px; }
+    .grok-drop-zone.need-zone .grok-zone-title { color: #264859; }
+    .grok-prompt-line {
+      font-size: 15px; font-weight: 800; color: var(--ink-main); margin-top: 8px;
+      background: var(--sage-soft); padding: 8px 10px; border-radius: 10px; width: 100%; line-height: 1.45;
+    }
+    .grok-drop-zone.need-zone .grok-prompt-line { background: var(--blue-50); }
+    .grok-prompt-line u { text-decoration: none; border-bottom: 2.5px solid var(--sage-600); padding: 0 6px; color: var(--sage-700); font-weight: 900; }
+    .grok-drop-zone.need-zone .grok-prompt-line u { border-bottom-color: #264859; color: #264859; }
+
+    .grok-deck-section { margin-top: 4px; }
+    .grok-deck-header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1.5px solid var(--sage-border);
+    }
+    .grok-deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+      padding: 8px;
+      background: #eef3ef;
+      border-radius: 14px;
+      border: 1.5px solid var(--sage-border);
+    }
+
+    .grok-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5cf;
+      border-radius: 11px;
+      padding: 7px 6px 6px 6px;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      position: relative;
+    }
+    .grok-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(27, 53, 41, 0.14);
+      border-color: var(--sage-600);
+    }
+    .grok-card:active { cursor: grabbing; }
+    .grok-card.selected-card {
+      border: 2.5px solid #d97706;
+      background: #fffdf5;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
+    }
+    .grok-card-num {
+      position: absolute; top: 3px; right: 5px;
+      font-size: 9px; font-weight: 800; color: #7a8c83;
+    }
+    .grok-card-word-top {
+      font-size: 13.5px; font-weight: 900; color: #16221c; line-height: 1.25;
+      word-break: keep-all; padding: 2px 10px 0 2px;
+    }
+    .grok-card-art {
+      width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; margin: 2px 0;
+    }
+    .grok-card-word-bottom {
+      font-size: 10.5px; font-weight: 700; color: #5b6e64; line-height: 1.15;
+      word-break: keep-all;
+    }
+    .grok-card.in-slot {
+      width: 104px; min-height: 104px; cursor: pointer; border-width: 2px;
+    }
+
+    /* 게시판 & 공지사항 · 비밀글 스타일 */
     .board-editor-card {
       background: var(--moss-50); border: 1.5px solid var(--moss-200);
       border-radius: 16px; padding: 18px; margin-bottom: 20px;
     }
-    .board-post-list { display: flex; flex-direction: column; gap: 16px; }
+    .board-post-list { display: flex; flex-direction: column; gap: 14px; }
     .board-post-card {
       background: var(--sage-surface); border: 1.5px solid var(--sage-border);
       border-radius: 16px; padding: 18px 20px; box-shadow: 0 2px 8px rgba(27, 53, 41, 0.03);
     }
+    .board-post-card.notice-card { background: #f5f2e6; border: 2px solid #d4b975; }
+    .board-post-card.secret-card { background: #f2f4f7; border: 1.5px dashed #9fb1be; }
     .board-post-head {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;
       padding-bottom: 10px; border-bottom: 1px dashed var(--sage-border); margin-bottom: 12px;
     }
-    .board-post-title { font-size: 16.5px; font-weight: 800; color: var(--ink-main); }
+    .board-post-title { font-size: 16.5px; font-weight: 800; color: var(--ink-main); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .board-post-meta { font-size: 11.5px; color: var(--ink-sub); margin-top: 3px; }
     .board-post-body { font-size: 14px; line-height: 1.75; color: var(--ink-main); word-break: break-word; }
     .board-post-body img { max-width: 100%; height: auto; border-radius: 10px; margin: 10px 0; border: 1px solid var(--sage-border); display: block; }
+    .notice-pill {
+      font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: #b45309; color: #fff;
+    }
+    .secret-pill {
+      font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: var(--blue-50); color: var(--blue-800); border: 1px solid var(--blue-200);
+    }
 
-    /* 마스터 책 내용 노트 박스 & 리치 에디터 */
+    /* 마스터 책 내용 노트 박스 & 리치 에디터 & 이미지 크기 조절 바 */
     .book-note-box {
       margin-top: 14px; background: var(--moss-50); border: 1.5px solid var(--moss-200);
       border-radius: 16px; padding: 16px 18px;
@@ -266,7 +522,6 @@
     .book-note-title { font-size: 14px; font-weight: 800; color: var(--moss-800); display: flex; align-items: center; gap: 6px; }
     .book-note-meta { font-size: 11px; color: var(--ink-sub); }
 
-    /* 서식 툴바 */
     .rich-toolbar {
       display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
       background: #e4ece6; border: 1.5px solid var(--sage-border); border-bottom: none;
@@ -289,7 +544,12 @@
     }
     .tb-color-label input[type="color"] { width: 18px; height: 18px; border: none; background: transparent; cursor: pointer; padding: 0; }
 
-    /* 리치 텍스트 편집 영역 & 조회 영역 */
+    .img-resize-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      background: var(--amber-50); border: 1.5px solid var(--amber-200);
+      border-radius: 10px; padding: 6px 12px; margin-bottom: 8px; font-size: 12px; color: var(--amber-800);
+    }
+
     .rich-editor-area {
       min-height: 180px; max-height: 460px; overflow-y: auto;
       background: var(--sage-surface); border: 1.5px solid var(--sage-border);
@@ -298,30 +558,25 @@
       word-break: break-word;
     }
     .rich-editor-area:focus { background: #fbfdfb; border-color: var(--sage-600); }
-    .rich-editor-area:empty:before {
-      content: attr(data-placeholder); color: #7a8c83; pointer-events: none;
-    }
+    .rich-editor-area:empty:before { content: attr(data-placeholder); color: #7a8c83; pointer-events: none; }
     .book-note-content {
       background: var(--sage-surface); border: 1.5px solid var(--moss-200); border-radius: 12px; padding: 15px 18px;
       font-size: 14px; line-height: 1.75; color: var(--ink-main); word-break: break-word;
     }
     .rich-editor-area img, .book-note-content img {
       max-width: 100%; height: auto; border-radius: 10px; margin: 10px 0;
-      border: 1px solid var(--sage-border); display: block;
+      border: 1px solid var(--sage-border); display: block; cursor: pointer;
     }
+    .rich-editor-area img.img-selected { outline: 3px solid #d97706; }
     .note-media-embed {
       margin: 12px 0; padding: 10px; background: #e8f0eb; border: 1px solid var(--sage-200);
       border-radius: 12px;
     }
-    .note-media-embed iframe {
-      width: 100%; border: none; border-radius: 8px; display: block;
-    }
-    .note-media-caption {
-      font-size: 11.5px; font-weight: 700; color: var(--sage-800); margin-bottom: 6px;
-    }
+    .note-media-embed iframe { width: 100%; border: none; border-radius: 8px; display: block; }
+    .note-media-caption { font-size: 11.5px; font-weight: 700; color: var(--sage-800); margin-top: 6px; }
     .book-note-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 
-    /* [마스터 전용] 미디어 업로드 & 보관함 영역 */
+    /* 미디어 업로드 & 보관함 */
     .media-vault-box {
       margin-top: 14px; background: #e9f1ec; border: 1.5px solid var(--sage-200);
       border-radius: 16px; padding: 16px 18px;
@@ -344,10 +599,7 @@
       font-size: 28px; color: var(--sage-700);
     }
     .media-thumb-box img { width: 100%; height: 100%; object-fit: cover; }
-    .media-meta-name {
-      font-size: 12px; font-weight: 700; color: var(--ink-main);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .media-meta-name { font-size: 12px; font-weight: 700; color: var(--ink-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .media-meta-sub { font-size: 10.5px; color: var(--ink-sub); }
     .media-card-btns { display: flex; gap: 5px; flex-wrap: wrap; }
 
@@ -358,7 +610,7 @@
     .s3-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; background: var(--sage-100); color: var(--sage-800); }
     .s3-card.highlight .s3-badge { background: var(--sage-600); color: #fff; }
 
-    .ws-body { padding: 24px; display: flex; flex-direction: column; gap: 26px; }
+    .ws-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 22px; }
     .section-heading { font-size: 15.5px; font-weight: 800; color: var(--ink-main); display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .step-num {
       width: 25px; height: 25px; border-radius: 50%; background: var(--sage-600);
@@ -543,7 +795,7 @@
         <div class="brand-logo">🌿</div>
         <div>
           <div class="brand-title">NVC 마스터리 아카데미</div>
-          <div class="brand-sub">비폭력 대화 워크북 제1장 ~ 제14장 전문가 트레이닝 & 자료실</div>
+          <div class="brand-sub">비폭력 대화 워크북 제1장 ~ 제14장 전문가 트레이닝 · 자료실 · GROK 게임</div>
         </div>
       </div>
       <div class="header-actions" id="headerActions"></div>
@@ -563,17 +815,17 @@
       <div class="celebration-title">🎉 축하합니다! NVC 마스터리 아카데미 1장~14장 전 과정을 수료하셨습니다!</div>
       <div class="celebration-desc">모든 장의 기준 점수를 달성하여 <strong>NVC 마스터 인증서</strong>가 발급되었습니다. PDF 출력 또는 JPG 이미지로 저장해 보세요.</div>
     </div>
-    <button type="button" onclick="openCertificateModal()" class="btn btn-forest btn-lg">🏆 NVC 마스터 인증서 보기 · 다운로드</button>
+    <button type="button" onclick="setPartFilter('certificate')" class="btn btn-forest btn-lg">🏆 NVC 마스터 인증서 조회 · 다운로드</button>
   </div>
 
-  <!-- 비로그인 시 표시되는 로그인/회원가입 화면 -->
-  <div id="authScreen" class="auth-wrapper">
+  <!-- 비로그인 분할 화면: 왼쪽 로그인/회원가입 + 오른쪽 부록 사전 느낌·욕구 추측 게임 -->
+  <div id="authScreen" class="guest-split-wrapper">
     <div class="auth-card">
       <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; margin-bottom:8px;">
         <div class="brand-logo" style="width:48px; height:48px; font-size:24px;">🌿</div>
         <div>
-          <h2 style="font-size:20px; font-weight:800; color:var(--ink-main);">NVC 마스터리 아카데미</h2>
-          <p style="font-size:12.5px; color:var(--ink-sub); margin-top:4px;">로그인하면 마스터가 정리한 책 노트와 비폭력 대화 자료실 게시판을 열람하고 1장부터 14장까지 실습을 완주할 수 있습니다.</p>
+          <h2 style="font-size:19px; font-weight:800; color:var(--ink-main);">학습자 · 마스터 로그인</h2>
+          <p style="font-size:12px; color:var(--ink-sub); margin-top:3px;">로그인하면 1~14장 훈련, 자료실, 자유게시판, 감정·욕구 익히기와 GROK 카드 게임을 모두 이용할 수 있습니다.</p>
         </div>
       </div>
 
@@ -601,21 +853,29 @@
         </div>
       </form>
     </div>
+
+    <!-- 오른쪽: 로그인 없이 자유롭게 즐기는 부록 사전 느낌·욕구 추측 게임 -->
+    <div id="guestGameBoard" class="guest-game-card"></div>
   </div>
 
   <!-- 로그인 후 메인 학습 화면 -->
   <main id="mainApp" style="display:none;">
-    <aside class="sidebar">
+    <aside class="sidebar" id="leftSidebar">
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">14장 마스터리 커리큘럼</h2>
           <span id="overallMasteryBadge" class="badge-pill">수료 0/14장</span>
         </div>
+        <!-- 좌측 8칸 메뉴 그리드 (4행 왼쪽: 감정과 욕구 익히기 | 오른쪽: GROK 게임) -->
         <div class="part-tabs">
           <button type="button" onclick="setPartFilter('all')" id="pt_all" class="part-tab active">전체 (1~14장)</button>
           <button type="button" onclick="setPartFilter(1)" id="pt_1" class="part-tab">기초 (1~6장)</button>
           <button type="button" onclick="setPartFilter(2)" id="pt_2" class="part-tab">심화 (7~14장)</button>
           <button type="button" onclick="setPartFilter('resources')" id="pt_resources" class="part-tab res-tab">📚 비폭력 대화 자료</button>
+          <button type="button" onclick="setPartFilter('freeboard')" id="pt_freeboard" class="part-tab free-tab">💬 자유게시판</button>
+          <button type="button" onclick="setPartFilter('certificate')" id="pt_certificate" class="part-tab cert-tab">🏆 이수증 조회</button>
+          <button type="button" onclick="setPartFilter('learn')" id="pt_learn" class="part-tab learn-tab">📖 감정과 욕구 익히기</button>
+          <button type="button" onclick="setPartFilter('grok')" id="pt_grok" class="part-tab grok-tab">🃏 GROK 게임</button>
         </div>
         <nav id="chapterNav" class="chapter-list"></nav>
       </div>
@@ -638,9 +898,14 @@
       </div>
     </aside>
 
-    <section>
+    <!-- 가운데 메인 작업 공간 -->
+    <div class="workspace-column">
       <div id="workspace" class="workspace-card"></div>
-    </section>
+      <div class="bottom-tools-bar" id="bottomToolsBar"></div>
+    </div>
+
+    <!-- 오른쪽 별도 드롭 칸 (GROK 게임 선택 시 화면 중앙 높이에 항상 고정) -->
+    <aside class="grok-right-panel" id="grokRightPanel"></aside>
   </main>
 
   <!-- NVC 마스터 인증서(이수증) 모달 -->
@@ -710,7 +975,8 @@
       <div class="modal-body-scroll" id="appendixScrollBody"></div>
     </div>
   </div>
-<script>
+
+  <script>
 // =========================================================================
 // 0. 안전 스토리지 및 기기/권한 판별 헬퍼
 // =========================================================================
@@ -749,6 +1015,215 @@ function getDeviceLabel() {
   if (/Mobile/i.test(ua)) return '모바일';
   return 'PC웹';
 }
+
+// =========================================================================
+// 0-1. GROK 느낌 단어 60개 (의미 + 중학생 일상 예시 문장 2개씩)
+// =========================================================================
+var GROK_FEELING_CARDS = [
+  { num: 1, word: "감사한 · 고마운", meaning: "다른 사람의 친절이나 도움 덕분에 마음이 따뜻하고 보답하고 싶은 느낌", ex1: "준비물을 깜빡했을 때 짝꿍이 여분의 펜을 빌려주어서 정말 고마웠어.", ex2: "내가 아파서 결석한 날 필기 노트를 사진으로 찍어 보내준 친구에게 감사한 마음이 들었어." },
+  { num: 2, word: "가슴뭉클한 · 감동한", meaning: "진심 어린 행동이나 이야기에 마음이 깊이 울려 눈물이 날 듯 벅찬 느낌", ex1: "체육대회에서 꼴찌로 달리던 친구를 반 아이들이 끝까지 함께 뛰어주며 응원할 때 가슴이 뭉클했어.", ex2: "부모님께서 내 생일을 기억하고 손편지를 써주신 것을 읽고 크게 감동했어." },
+  { num: 3, word: "걱정스러운 · 근심스러운", meaning: "앞으로 좋지 않은 일이 생길까 봐 마음이 놓이지 않고 자꾸 신경이 쓰이는 느낌", ex1: "내일 수학 수행평가 범위를 아직 다 복습하지 못해서 점수가 안 나올까 봐 걱정스러워.", ex2: "어제 다툰 친구가 오늘 아침 내 인사를 받지 않고 지나가서 사이가 멀어질까 봐 근심스러워." },
+  { num: 4, word: "겁나는 · 무서운 · 두려운", meaning: "위험하거나 감당하기 어려운 상황이 닥칠 것 같아 몸과 마음이 움츠러드는 느낌", ex1: "전교생 앞에서 혼자 발표를 해야 한다고 생각하니 실수할까 봐 겁나고 떨려.", ex2: "밤늦게 학원을 마치고 어두운 골목길을 혼자 걸어갈 때 무서운 마음이 들었어." },
+  { num: 5, word: "경이로운 · 황홀한", meaning: "놀랍고 아름다운 광경이나 경험에 넋을 잃을 만큼 감탄하는 느낌", ex1: "수학여행에서 밤하늘에 쏟아질 듯 가득한 별빛을 보고 정말 경이롭다고 느꼈어.", ex2: "오케스트라 공연에서 수십 명의 연주자가 완벽하게 화음을 맞출 때 황홀한 기분이었어." },
+  { num: 6, word: "괴로운", meaning: "마음이나 몸의 아픔이 심해서 견디기 힘들고 답답한 느낌", ex1: "친한 친구 두 명이 내 앞에서 서로 험담을 할 때 어느 편도 들 수 없어서 마음이 괴로웠어.", ex2: "실수로 친구의 소중한 물건을 망가뜨렸는데 솔직히 말하지 못해 며칠 동안 괴로웠어." },
+  { num: 7, word: "귀찮은 · 성가신", meaning: "움직이거나 신경 쓰기 싫은데 자꾸 해야 할 일이 생겨 번거로운 느낌", ex1: "주말에 모처럼 쉬려고 누웠는데 방 청소를 하라는 말을 들으니 조금 귀찮았어.", ex2: "숙제를 집중해서 풀고 있는데 동생이 계속 옆에서 장난을 걸어 성가셨어." },
+  { num: 8, word: "기대되는 · 희망을 느끼는", meaning: "앞으로 좋은 일이 일어날 것 같아 설레고 기다려지는 느낌", ex1: "다음 주 금요일에 우리 반이 다 같이 가는 현장체험학습이 너무 기대돼.", ex2: "매일 방과 후에 1시간씩 꾸준히 연습했으니 이번 대회에서는 좋은 결과를 낼 수 있을 거라는 희망이 생겨." },
+  { num: 9, word: "긴장되는 · 떨리는", meaning: "중요한 순간을 앞두고 마음이 바짝 조여들고 가슴이 두근거리는 느낌", ex1: "반장 선거 연설을 하러 교탁 앞에 섰을 때 목소리가 떨리고 많이 긴장되었어.", ex2: "시험지를 받기 직전 종이 울릴 때마다 심장이 빠르게 뛰며 긴장돼." },
+  { num: 10, word: "긴장이 풀리는", meaning: "오랫동안 조여 있던 마음과 몸의 부담이 사라지면서 편안해지는 느낌", ex1: "영어 말하기 평가를 무사히 마치고 자리에 앉으니 비로소 긴장이 풀렸어.", ex2: "병원에서 큰 이상이 없다는 의사 선생님의 말씀을 듣고 나서야 긴장이 탁 풀렸어." },
+  { num: 11, word: "끌리는 · 흥미로운 · 궁금한", meaning: "어떤 대상이나 이야기에 마음이 쏠리고 더 자세히 알고 싶어지는 느낌", ex1: "과학 시간에 실험 주제를 듣고 결과가 어떻게 나올지 너무 궁금하고 흥미로웠어.", ex2: "새로 전학 온 친구가 내가 좋아하는 웹툰 책을 읽고 있어서 자연스럽게 마음이 끌렸어." },
+  { num: 12, word: "난처한 · 난감한 · 곤혹스러운", meaning: "이러지도 저러지도 못할 상황에 놓여 어떻게 대처해야 할지 막막한 느낌", ex1: "조별 과제에서 두 친구가 서로 다른 주장을 굽히지 않아 중간에서 조율하려니 참 난처했어.", ex2: "친구 생일 선물을 준비했는데 막상 똑같은 물건을 이미 가지고 있다고 해서 조금 난감했어." },
+  { num: 13, word: "놀란 · 오싹한 · 섬뜩한", meaning: "전혀 예상하지 못한 일을 갑자기 겪어 가슴이 철렁 내려앉는 느낌", ex1: "복도 모퉁이를 돌다가 갑자기 뛰어오던 친구와 부딪힐 뻔해서 깜짝 놀랐어.", ex2: "무서운 이야기를 듣던 중에 갑자기 교실 뒷문이 쾅 닫혀서 등골이 오싹했어." },
+  { num: 14, word: "느긋한 · 여유로운", meaning: "시간에 쫓기지 않고 마음이 한가롭고 평안한 느낌", ex1: "시험이 모두 끝난 토요일 아침, 알람 없이 늦잠을 자고 일어나니 정말 여유로웠어.", ex2: "숙제를 미리 다 끝내놓고 좋아하는 음악을 들으며 산책하니 마음이 느긋해졌어." },
+  { num: 15, word: "답답한 · 갑갑한", meaning: "일이 뜻대로 풀리지 않거나 내 진심이 전해지지 않아 가슴이 꽉 막힌 듯한 느낌", ex1: "나는 그런 의도가 아니었는데 친구가 오해한 채 내 말을 듣지 않으려 해서 너무 답답했어.", ex2: "비가 와서 점심시간에 운동장에 나가지 못하고 교실에만 있으려니 조금 갑갑했어." },
+  { num: 16, word: "당혹스런 · 어리둥절한", meaning: "뜻밖의 말이나 상황을 마주해 영문을 몰라 잠시 멍해지는 느낌", ex1: "열심히 농담을 했는데 아무도 웃지 않고 조용해서 순간 너무 당혹스러웠어.", ex2: "칭찬을 받을 줄 알았는데 오히려 주의를 받아서 처음엔 영문을 몰라 어리둥절했어." },
+  { num: 17, word: "든든한", meaning: "믿고 의지할 수 있는 사람이나 준비가 있어서 마음이 단단하고 안정되는 느낌", ex1: "발표 준비가 막막할 때 같은 모둠 친구가 자료 정리를 맡아주겠다고 해서 정말 든든했어.", ex2: "내가 힘든 일을 겪을 때마다 묵묵히 내 편이 되어주는 단짝 친구가 있어서 든든해." },
+  { num: 18, word: "따뜻한 · 푸근한", meaning: "다정하고 포근한 온기가 느껴져 마음이 스르르 녹아내리는 느낌", ex1: "추운 겨울날 아침에 할머니께서 끓여주신 떡국을 먹으니 몸도 마음도 따뜻해졌어.", ex2: "새 학기 첫날 낯설어하던 나에게 먼저 웃으며 인사해 준 짝꿍 덕분에 마음이 푸근했어." },
+  { num: 19, word: "마음이 두 갈래인", meaning: "두 가지 선택지 사이에서 어느 쪽을 골라야 할지 결정하기 어려워 망설이는 느낌", ex1: "주말에 친구들과 영화를 보러 갈지, 밀린 공부를 할지 마음이 두 갈래로 갈려 고민돼.", ex2: "동아리 부장을 맡고 싶으면서도 공부 시간이 부족할까 봐 마음이 두 갈래로 나뉘었어." },
+  { num: 20, word: "막막한 · 암담한", meaning: "앞길이 캄캄하고 어디서부터 어떻게 시작해야 할지 전혀 보이지 않는 느낌", ex1: "독후감 제출일이 내일인데 아직 책의 절반도 읽지 못해서 앞이 막막했어.", ex2: "열심히 준비한 대회 예선에서 탈락하고 나니 앞으로 무엇을 해야 할지 잠시 암담했어." },
+  { num: 21, word: "무기력한", meaning: "몸과 마음에 기운이 하나도 빠져나가 아무것도 하고 싶지 않은 느낌", ex1: "밤늦게까지 스마트폰을 보느라 잠을 못 잤더니 다음 날 수업 내내 무기력했어.", ex2: "노력한 만큼 성적이 오르지 않아서 책상 앞에 앉아 있어도 의욕이 나지 않고 무기력해." },
+  { num: 22, word: "무안한 · 민망한 · 멋쩍은", meaning: "남 앞에서 체면이 깎이거나 어색한 실수를 해서 얼굴이 화끈거리는 느낌", ex1: "다른 사람을 뒷모습만 보고 내 친구인 줄 알고 어깨를 쳤다가 모르는 분이라서 너무 민망했어.", ex2: "조용한 독서실 분위기 속에서 내 배에서 꼬르륵 소리가 크게 나서 무안했어." },
+  { num: 23, word: "반가운", meaning: "오랫동안 못 보던 사람이나 기다리던 소식을 만나 기쁘고 반색하는 느낌", ex1: "초등학교 졸업 후 다른 중학교에 갔던 단짝 친구를 길에서 우연히 만나 정말 반가웠어.", ex2: "방학 동안 시골에 계시던 외할머니께서 우리 집에 오신다는 소식에 너무 반가웠어." },
+  { num: 24, word: "불안한", meaning: "무슨 일이 잘못될까 봐 마음이 안정되지 못하고 조마조마한 느낌", ex1: "성적표가 집으로 발송되는 날이면 부모님 반응이 어떨지 생각하느라 하루 종일 불안해.", ex2: "발표 대본을 집에 두고 온 사실을 등교 후에 깨달아서 수업 시간 내내 불안했어." },
+  { num: 25, word: "불편한 · 거북한", meaning: "상황이나 분위기가 자연스럽지 않고 어색해 마음이 편치 않은 느낌", ex1: "화해하지 못한 친구와 같은 모둠에 배정되어 마주 앉아 있으려니 자리가 너무 불편했어.", ex2: "친구들이 누군가를 놀리며 웃고 있을 때 나까지 동조하기 싫어서 마음이 거북했어." },
+  { num: 26, word: "비참한 · 참담한", meaning: "자존심이 크게 상하거나 너무 안타까운 일을 겪어 마음이 무너지는 느낌", ex1: "모든 친구들이 보는 앞에서 큰 실수를 하고 놀림을 당했을 때 정말 비참한 기분이 들었어.", ex2: "며칠 동안 정성껏 만든 미술 작품이 실수로 찢어진 것을 보고 참담한 마음이 들었어." },
+  { num: 27, word: "뿌듯한 · 자랑스러운", meaning: "스스로 해낸 일이나 노력의 결과가 보람차서 가슴이 벅찬 느낌", ex1: "어려운 수학 문제를 포기하지 않고 끝까지 스스로 풀어냈을 때 정말 뿌듯했어.", ex2: "우리 반 친구들이 힘을 모아 급식 잔반 줄이기 캠페인 1등을 해서 자랑스러웠어." },
+  { num: 28, word: "상쾌한 · 개운한", meaning: "답답함이 씻겨 나가고 기분이 맑고 시원해진 느낌", ex1: "아침 일찍 일어나 창문을 열고 맑은 공기를 마시니 머리가 맑아지고 상쾌했어.", ex2: "밀려 있던 방 정리를 깔끔하게 마치고 샤워까지 하니 몸과 마음이 개운해졌어." },
+  { num: 29, word: "생기가 도는 · 활기 넘치는", meaning: "몸과 마음에 에너지가 가득 차서 활발하게 움직이고 싶은 느낌", ex1: "점심시간에 친구들과 운동장에서 신나게 축구를 하고 나니 오후 수업에도 생기가 돌았어.", ex2: "봄 소풍 날 따스한 햇살 아래 친구들과 웃고 떠드니 온몸에 활기가 넘쳤어." },
+  { num: 30, word: "서먹한 · 어색한", meaning: "아직 친해지지 않았거나 사이에 거리가 느껴져 자연스럽게 대하기 어려운 느낌", ex1: "새 학년 첫날, 처음 만난 짝꿍과 무슨 말부터 꺼내야 할지 몰라 처음엔 조금 서먹했어.", ex2: "오랜만에 만난 사촌 동생과 처음 10분 동안은 서로 눈치만 보며 어색했어." },
+  { num: 31, word: "서운한 · 섭섭한", meaning: "기대했던 관심이나 배려를 받지 못해 마음이 아쉽고 허전한 느낌", ex1: "내가 생일인 줄 알면서도 가장 친한 친구가 아무 말 없이 지나가서 많이 서운했어.", ex2: "항상 같이 하교하던 친구가 나에게 말도 없이 다른 친구와 먼저 가버려서 섭섭했어." },
+  { num: 32, word: "속상한 · 마음이 아픈", meaning: "일이 뜻대로 되지 않거나 억울하고 안타까운 일을 겪어 마음이 쓰린 느낌", ex1: "열심히 준비한 수행평가에서 실수로 답안을 한 칸씩 밀려 써서 너무 속상했어.", ex2: "친구가 내 진심을 몰라주고 차갑게 말할 때 마음이 정말 아팠어." },
+  { num: 33, word: "슬픈 · 서글픈", meaning: "소중한 것을 잃거나 안타까운 일을 겪어 눈물이 날 만큼 마음이 아픈 느낌", ex1: "정들었던 담임 선생님께서 다른 학교로 전근 가신다는 소식을 듣고 슬펐어.", ex2: "오랫동안 키우던 반려동물이 무지개다리를 건넜을 때 너무 서글퍼서 한참 울었어." },
+  { num: 34, word: "신경 쓰이는 · 꺼림칙한", meaning: "마음 한구석에 걸리는 일이 있어 자꾸 생각나고 편치 않은 느낌", ex1: "아침에 동생에게 짜증을 내고 나온 것이 학교에 와서도 계속 신경 쓰였어.", ex2: "친구에게 빌린 책을 조금 구겨서 돌려주었는데 혹시 기분 상했을까 봐 꺼림칙해." },
+  { num: 35, word: "실망한 · 낙담한", meaning: "크게 기대했던 만큼 결과가 나오지 않아 마음이 푹 꺼지는 느낌", ex1: "이번 시험을 위해 두 주 동안 열심히 공부했는데 목표 점수에 못 미쳐서 많이 실망했어.", ex2: "꼭 뽑히고 싶었던 방송부 면접에서 떨어졌다는 결과를 보고 크게 낙담했어." },
+  { num: 36, word: "심심한 · 지루한 · 따분한", meaning: "흥미로운 일이나 할 거리가 없어서 시간이 느리게 가고 무료한 느낌", ex1: "주말에 비가 내려 밖에 나가지 못하고 집에만 있으려니 너무 심심했어.", ex2: "이미 다 알고 있는 내용을 똑같이 반복해서 들으니 조금 지루하고 따분했어." },
+  { num: 37, word: "쓸쓸한 · 외로운", meaning: "함께 마음을 나눌 사람이 없는 것 같아 혼자 남겨진 듯 허전한 느낌", ex1: "쉬는 시간에 반 아이들이 삼삼오오 모여 웃고 있는데 나만 혼자 앉아 있으니 쓸쓸했어.", ex2: "부모님께서 모두 늦게 퇴근하시는 날 저녁, 빈집에 혼자 들어갈 때 외로움을 느꼈어." },
+  { num: 38, word: "안심이 되는 · 마음이 놓이는", meaning: "걱정하던 문제가 해결되거나 안전하다는 것을 확인해 평안해진 느낌", ex1: "잃어버린 줄 알았던 지갑을 교무실 분실물 보관함에서 되찾고 나서야 안심이 되었어.", ex2: "아프셨던 어머니께서 열이 내리고 식사를 잘하시는 모습을 보니 마음이 놓였어." },
+  { num: 39, word: "억울한 · 분한", meaning: "자신의 잘못이 아닌데 오해를 받거나 부당한 대우를 받아 화가 치미는 느낌", ex1: "내가 떠든 것이 아닌데 선생님께 주의를 받아서 너무 억울하고 분했어.", ex2: "모둠 활동 자료를 내가 다 조사했는데 다른 친구가 혼자 한 것처럼 발표해서 분했어." },
+  { num: 40, word: "용기 나는 · 기운이 나는", meaning: "두려움을 이겨내고 새로 도전해 볼 수 있겠다는 힘이 솟아나는 느낌", ex1: "선생님께서 '실수해도 괜찮으니 네 생각대로 해봐'라고 격려해 주셔서 용기가 났어.", ex2: "친구들이 내 그림을 보고 멋지다고 칭찬해 주니 다음 공모전에도 도전할 기운이 났어." },
+  { num: 41, word: "우울한 · 울적한", meaning: "기분이 가라앉고 매사에 즐거움이 느껴지지 않아 마음이 어두운 느낌", ex1: "흐리고 비 오는 날이 며칠 계속되면서 이유 없이 기분이 가라앉고 울적했어.", ex2: "단짝 친구와 다툰 뒤 화해하지 못한 채 집으로 돌아오는 길에 마음이 우울했어." },
+  { num: 42, word: "정겨운 · 다정한", meaning: "오래 사귄 사이처럼 친근하고 따뜻하게 마음을 나누는 느낌", ex1: "방학마다 찾아가는 시골 할머니 댁 골목길 풍경은 언제 보아도 참 정겨워.", ex2: "내가 힘들어 보일 때마다 먼저 다가와 다정하게 말을 걸어주는 친구가 고마워." },
+  { num: 43, word: "조바심 나는 · 속타는 · 초조한", meaning: "기다리는 결과나 시간이 다가오는데 뜻대로 되지 않아 마음이 급하고 애타는 느낌", ex1: "수행평가 제출 마감 5분 전인데 컴퓨터 파일이 저장되지 않아서 너무 초조했어.", ex2: "약속 시간에 늦어 뛰어가면서 친구가 먼저 가버릴까 봐 조바심이 났어." },
+  { num: 44, word: "좌절감이 드는 · 절망스러운", meaning: "아무리 애를 써도 벽에 부딪혀 더는 해낼 수 없을 것 같아 힘이 꺾이는 느낌", ex1: "몇 번이나 다시 연습했는데도 줄넘기 2단 뛰기가 계속 걸려서 좌절감이 들었어.", ex2: "공들여 작성하던 수행평가 보고서가 저장 오류로 한순간에 날아가서 절망스러웠어." },
+  { num: 45, word: "지친 · 피곤한 · 힘든", meaning: "몸과 마음의 힘을 너무 많이 써서 쉬고 싶고 기운이 달리는 느낌", ex1: "시험 기간 동안 매일 밤늦게까지 공부하고 학원까지 다녀오니 몸이 너무 지쳤어.", ex2: "하루 종일 친구들 사이의 갈등을 중재하느라 신경을 썼더니 저녁엔 정말 피곤했어." },
+  { num: 46, word: "질린 · 지겨운", meaning: "같은 일이나 자극이 너무 자주 반복되어 더는 마주하기 싫은 느낌", ex1: "일주일 내내 점심 반찬으로 똑같은 메뉴가 나오니 이제는 조금 질렸어.", ex2: "매일 똑같은 잔소리를 아침저녁으로 듣다 보니 이제는 정말 지겨운 마음이 들어." },
+  { num: 47, word: "짜릿한 · 신나는 · 재미있는", meaning: "가슴이 뛸 만큼 즐겁고 흥이 나서 시간 가는 줄 모르는 느낌", ex1: "체육대회 계주 마지막 주자로 역전승을 거두었을 때 온몸이 짜릿했어.", ex2: "친구들과 보드게임을 하면서 서로 웃고 떠드니 시간 가는 줄 모르고 신났어." },
+  { num: 48, word: "짜증나는", meaning: "마음에 들지 않거나 방해를 받아 신경이 날카로워지고 화가 살짝 치미는 느낌", ex1: "게임에서 이기고 있는데 갑자기 와이파이 연결이 끊겨서 순간 짜증이 났어.", ex2: "내 허락도 없이 동생이 내 책상 위 물건을 마음대로 만져서 짜증이 났어." },
+  { num: 49, word: "창피한 · 부끄러운", meaning: "실수나 부족한 모습을 들켜 남 보기에 낯이 뜨겁고 숨고 싶은 느낌", ex1: "체육 시간에 달리기하다가 넘어져서 반 친구들이 다 쳐다볼 때 너무 창피했어.", ex2: "숙제를 안 해온 것을 선생님께 들켰을 때 변명할 말이 없어 부끄러웠어." },
+  { num: 50, word: "평화로운 · 평온한", meaning: "아무런 걱정이나 다툼 없이 마음이 잔잔한 호수처럼 고요한 느낌", ex1: "주말 오후 햇살이 드는 창가에서 좋아하는 책을 읽고 있으니 마음이 참 평화로웠어.", ex2: "친구와 서로의 마음을 솔직히 나누고 화해한 뒤에는 마음이 한결 평온해졌어." },
+  { num: 51, word: "행복한 · 기쁜 · 즐거운", meaning: "바라던 일이 이루어지거나 사랑받는 느낌이 들어 마음이 환하게 웃는 느낌", ex1: "가족들과 함께 맛있는 저녁을 먹으며 하루 이야기를 나눌 때 가장 행복해.", ex2: "내가 정성껏 고른 선물을 받고 친구가 환하게 웃어주어서 나도 정말 기뻤어." },
+  { num: 52, word: "허전한 · 공허한 · 허탈한", meaning: "마음속이 텅 빈 것처럼 쓸쓸하거나, 큰일을 마친 뒤 기운이 쭉 빠지는 느낌", ex1: "축제 준비로 바쁘게 보내다가 행사가 모두 끝나고 나니 왠지 마음이 허전했어.", ex2: "열심히 준비한 체육대회가 비 때문에 갑자기 취소되어 너무 허탈했어." },
+  { num: 53, word: "혼란스러운", meaning: "여러 생각과 감정이 뒤엉켜 무엇이 맞는지 정리되지 않고 어지러운 느낌", ex1: "친구마다 서로 다른 이야기를 해주니 누구 말을 믿어야 할지 머릿속이 혼란스러웠어.", ex2: "갑작스럽게 진로 선택지를 바꾸려니 내가 진짜 원하는 게 무엇인지 혼란스러워." },
+  { num: 54, word: "홀가분한 · 편안한", meaning: "마음을 누르던 무거운 짐이나 숙제를 내려놓아 가볍고 자유로운 느낌", ex1: "가장 어려웠던 과학 탐구 보고서를 제출하고 나니 날아갈 듯 홀가분했어.", ex2: "오해가 쌓였던 친구에게 먼저 사과하고 대화를 마치고 나니 마음이 정말 편안해졌어." },
+  { num: 55, word: "화나는 · 열 받은 · 격분한", meaning: "부당하거나 존중받지 못했다고 느껴 마음이 뜨겁게 달아오르는 느낌", ex1: "내 비밀을 절대 말하지 않기로 약속했던 친구가 다른 애들에게 퍼뜨려서 정말 화가 났어.", ex2: "새치기를 하고도 오히려 적반하장으로 큰소리치는 모습을 보고 열이 받았어." },
+  { num: 56, word: "후련한 · 통쾌한", meaning: "속에 쌓여 있던 답답한 말이나 감정을 시원하게 풀어내 막힘이 없어진 느낌", ex1: "그동안 말 못 하고 참아왔던 내 속마음을 차분하게 다 털어놓고 나니 속이 후련했어.", ex2: "어려운 방탈출 퀴즈의 마지막 암호를 단번에 풀어냈을 때 정말 통쾌했어." },
+  { num: 57, word: "후회스러운 · 아쉬운 · 안타까운", meaning: "지나간 행동이나 선택을 되돌리고 싶고 미련이 남아 마음이 쓰이는 느낌", ex1: "홧김에 친구에게 심한 말을 내뱉고 나서 집에 돌아오니 너무 후회스러웠어.", ex2: "1점 차이로 결승 진출을 놓쳤을 때 조금만 더 집중할 걸 하며 정말 아쉬웠어." },
+  { num: 58, word: "흐뭇한 · 만족스러운", meaning: "기대했던 대로 일이 잘 풀리거나 보기 좋은 모습을 보아 미소가 지어지는 느낌", ex1: "내가 알려준 방법으로 동생이 숙제를 혼자 해결하는 모습을 보니 마음이 흐뭇했어.", ex2: "시간을 들여 꼼꼼히 정리한 오답 노트를 다시 펼쳐보니 스스로 만족스러웠어." },
+  { num: 59, word: "흥분되는", meaning: "기대감이나 열정이 크게 일렁여 가슴이 벅차고 들뜨는 느낌", ex1: "좋아하는 가수의 콘서트 티켓 예매에 성공했다는 화면을 보고 너무 흥분되었어.", ex2: "우리 반이 합창 대회 본선에 진출했다는 발표를 듣자마자 반 전체가 흥분되었어." },
+  { num: 60, word: "애타는 · 간절한", meaning: "무언가를 진심으로 바라고 기다려 마음이 졸이고 온 정성이 쏠리는 느낌", ex1: "실종된 강아지를 찾는 전단지를 붙이며 무사히 돌아오기만을 애타게 기다렸어.", ex2: "이번 발표회를 잘 마치고 싶어서 매일 밤 거울을 보며 간절한 마음으로 연습했어." }
+];
+
+// =========================================================================
+// 0-2. GROK 욕구 단어 60개 (의미 + 중학생 일상 예시 문장 2개씩)
+// =========================================================================
+var GROK_NEED_CARDS = [
+  { num: 1, word: "감사 · 인정", meaning: "내가 기울인 노력과 마음을 알아주고 고마움을 표현받고 싶은 욕구", ex1: "밤새 조별 발표 자료를 정리했을 때 모둠원들이 내 수고를 알아주고 고마워해 주면 좋겠어.", ex2: "성적이 조금 올랐을 때 부모님께서 내 노력을 인정해 주시니 더 잘하고 싶은 마음이 생겼어." },
+  { num: 2, word: "건강", meaning: "몸과 마음이 아프지 않고 튼튼하고 활기차게 지내고 싶은 욕구", ex1: "규칙적으로 운동하고 균형 잡힌 식사를 하면서 건강한 몸을 지키고 싶어.", ex2: "목감기가 심해져서 하루빨리 회복해 친구들과 신나게 뛰어놀고 싶어." },
+  { num: 3, word: "공감 · 연민", meaning: "내 아픔이나 기쁨을 판단하지 않고 따뜻하게 함께 느껴주길 바라는 욕구", ex1: "힘든 일을 털어놓을 때 해결책보다 먼저 '많이 속상했겠다'며 내 마음에 공감해 주길 바랐어.", ex2: "친구가 넘어져 아파할 때 놀리지 않고 괜찮은지 살피며 따뜻하게 돌봐주고 싶었어." },
+  { num: 4, word: "공기 · 물 · 음식 · 주거", meaning: "생명을 유지하기 위해 깨끗한 공기와 물, 먹을 것, 안전한 집을 누리고 싶은 기본 욕구", ex1: "점심시간이 되니 배가 너무 고파서 따뜻한 밥을 맛있게 먹고 싶었어.", ex2: "교실 공기가 탁해서 창문을 열고 신선한 바깥 공기를 마시고 싶었어." },
+  { num: 5, word: "공동체 · 소속감", meaning: "학교나 모둠 안에서 소외되지 않고 함께 어울리는 일원이 되고 싶은 욕구", ex1: "새 학기 반 친구들과 빨리 친해져서 우리 반의 소중한 일원이라는 소속감을 느끼고 싶어.", ex2: "점심시간이나 모둠 활동 때 혼자 남지 않고 친구들과 자연스럽게 어울리고 싶어." },
+  { num: 6, word: "공유(인식 · 가치관)", meaning: "내가 중요하게 여기는 생각과 느낌을 다른 사람과 함께 나누고 싶은 욕구", ex1: "재미있게 읽은 책의 감동을 친구와 이야기하며 서로의 생각을 공유하고 싶었어.", ex2: "우리 모둠이 어떤 방향으로 작품을 만들지 서로의 가치관과 아이디어를 충분히 나누고 싶어." },
+  { num: 7, word: "기여 · 나눔", meaning: "내 힘과 재능을 써서 다른 사람의 삶에 도움이 되고 보탬을 주고 싶은 욕구", ex1: "수학을 어려워하는 짝꿍에게 풀이 방법을 알려주어 친구에게 도움이 되고 싶었어.", ex2: "학급 환경 미화 시간에 내 그림 실력을 발휘해 교실을 예쁘게 꾸미는 데 기여하고 싶었어." },
+  { num: 8, word: "꿈 · 희망 · 비전", meaning: "미래를 향해 나아갈 목표를 품고 앞으로 잘될 것이라는 기대를 갖고 싶은 욕구", ex1: "내가 좋아하는 분야를 찾아 미래의 멋진 진로와 꿈을 키워가고 싶어.", ex2: "지금은 조금 어렵더라도 꾸준히 연습하면 해낼 수 있다는 희망을 잃지 않고 싶어." },
+  { num: 9, word: "놀이 · 재미 · 유머", meaning: "공부와 긴장에서 벗어나 즐겁게 웃고 신나게 놀고 싶은 욕구", ex1: "시험이 끝난 날에는 친구들과 보드게임도 하고 실컷 웃으면서 재미있게 놀고 싶어.", ex2: "딱딱한 분위기보다 재치 있는 유머가 오가는 즐거운 교실 분위기를 누리고 싶어." },
+  { num: 10, word: "능력 · 자신감", meaning: "내가 맡은 일을 잘 해낼 수 있다는 믿음과 실력을 갖추고 싶은 욕구", ex1: "혼자 힘으로 문제를 해결하면서 나도 할 수 있다는 자신감을 키우고 싶어.", ex2: "영어 말하기 발표를 성공적으로 마쳐서 내 실력과 능력에 대한 믿음을 갖고 싶어." },
+  { num: 11, word: "도움 · 지지 · 협력", meaning: "혼자 감당하기 벅찰 때 서로 힘을 보태고 응원받으며 함께 해내고 싶은 욕구", ex1: "무거운 학급 문집 상자를 옮길 때 누군가 함께 들어주며 도와주길 바랐어.", ex2: "조별 과제를 할 때 한 사람에게 몰리지 않고 모둠원 모두가 서로 협력해 완성하고 싶어." },
+  { num: 12, word: "도전", meaning: "익숙한 것에 머물지 않고 새로운 목표에 부딪혀 한계를 넘어보고 싶은 욕구", ex1: "처음 해보는 코딩 대회이지만 겁내지 않고 새로운 경험에 도전해 보고 싶어.", ex2: "이번 학기에는 전교 학생회 임원 선거에 용기 내어 도전해 보기로 마음먹었어." },
+  { num: 13, word: "독립 · 자립 · 주관을 가짐", meaning: "남에게 휘둘리지 않고 내 생각과 판단으로 스스로 서고 싶은 욕구", ex1: "친구들이 다 한다고 무조건 따라 하지 않고 내 기준과 주관대로 선택하고 싶어.", ex2: "이제는 부모님이 깨워주시기 전에 내가 스스로 알람을 맞추고 등교 준비를 하고 싶어." },
+  { num: 14, word: "돌봄 · 보호", meaning: "위험이나 상처로부터 안전하게 지켜지고 따뜻하게 보살핌을 받고 싶은 욕구", ex1: "몸이 아플 때 누군가 곁에서 따뜻하게 챙겨주고 보살펴 주길 바랐어.", ex2: "사이버 폭력이나 따돌림 없는 안전한 학교 환경 속에서 보호받으며 생활하고 싶어." },
+  { num: 15, word: "따뜻함 · 부드러움", meaning: "날카롭고 차가운 말 대신 다정하고 온화한 태도로 대우받고 싶은 욕구", ex1: "실수를 했을 때 큰 소리로 혼내기보다 부드럽고 따뜻한 말로 알려주길 바랐어.", ex2: "서로에게 가시 돋친 말 대신 다정한 눈빛과 따뜻한 인사를 건네는 사이가 되고 싶어." },
+  { num: 16, word: "명료함 · 투명성", meaning: "애매하거나 숨기는 것 없이 규칙과 상황이 분명하고 솔직하게 드러나길 바라는 욕구", ex1: "수행평가 채점 기준이 무엇인지 미리 명확하게 안내받아서 준비하고 싶어.", ex2: "뒤에서 수군거리기보다 서로 원하는 바를 투명하고 솔직하게 이야기하면 좋겠어." },
+  { num: 17, word: "발견 · 자극", meaning: "새로운 지식이나 호기심을 채워주는 신선한 경험을 만나고 싶은 욕구", ex1: "매일 똑같은 일상에서 벗어나 새로운 책이나 체험 활동을 통해 신선한 자극을 받고 싶어.", ex2: "과학 실험을 하면서 책으로만 보던 원리를 직접 눈으로 발견하는 기쁨을 느끼고 싶어." },
+  { num: 18, word: "배려", meaning: "상대방의 입장과 상황을 먼저 헤아려 세심하게 마음 써주길 바라는 욕구", ex1: "도서관이나 자습 시간에는 옆 친구가 집중할 수 있도록 발소리와 말소리를 낮추는 배려를 원해.", ex2: "몸이 불편한 친구가 이동할 때 문을 잡아주며 세심하게 배려하는 분위기를 만들고 싶어." },
+  { num: 19, word: "배움 · 성장", meaning: "모르던 것을 새롭게 깨닫고 어제보다 더 나은 나로 발전하고 싶은 욕구", ex1: "틀린 문제를 다시 풀어보면서 실수를 통해 배우고 한 걸음 더 성장하고 싶어.", ex2: "비폭력 대화를 연습하면서 내 마음을 건강하게 표현하는 법을 깊이 배우고 싶어." },
+  { num: 20, word: "사랑 · 관심 · 우정", meaning: "서로를 아끼고 소중히 여기며 깊은 정과 우정을 나누고 싶은 욕구", ex1: "가족에게 사랑받고 있다는 느낌을 확인하며 따뜻한 시간을 보내고 싶어.", ex2: "비밀을 믿고 털어놓을 수 있는 진실한 우정을 친구와 오래도록 이어가고 싶어." },
+  { num: 21, word: "삶의 의미 · 보람 · 목표", meaning: "내가 하는 일과 하루하루가 가치 있고 보람차다고 느끼고 싶은 욕구", ex1: "봉사활동을 하면서 내가 누군가에게 꼭 필요한 일을 했다는 삶의 보람을 느끼고 싶어.", ex2: "그냥 시간을 흘려보내기보다 나만의 뚜렷한 목표를 세워 의미 있는 방학을 보내고 싶어." },
+  { num: 22, word: "상호의존 · 상호성", meaning: "일방적으로 주거나 받기만 하지 않고 서로 돕고 의지하며 균형을 이루고 싶은 욕구", ex1: "내가 친구를 도와줄 때도 있고 친구에게 도움을 받을 때도 있는 건강한 상호 관계를 원해.", ex2: "대화할 때 한 사람만 계속 말하기보다 서로 묻고 들으며 주거니 받거니 소통하고 싶어." },
+  { num: 23, word: "선택", meaning: "강요에 의해서가 아니라 내 의지로 여러 방법 중 하나를 직접 고르고 싶은 욕구", ex1: "주말에 어떤 책을 읽고 어떤 활동을 할지 내가 스스로 선택할 수 있기를 원해.", ex2: "모둠 과제 주제를 정할 때 한 사람이 정해주기보다 각자 원하는 역할을 선택하고 싶어." },
+  { num: 24, word: "성실 · 온전함", meaning: "맡은 바를 끝까지 책임감 있게 해내고 스스로 떳떳하고 싶은 욕구", ex1: "작은 약속이라도 끝까지 성실하게 지켜서 스스로에게 떳떳한 사람이 되고 싶어.", ex2: "요령을 피우기보다 정직하고 성실하게 준비해서 온전한 내 실력으로 평가받고 싶어." },
+  { num: 25, word: "성적표현", meaning: "자신의 성 정체성과 건강한 친밀감을 존중받으며 자연스럽게 표현하고 싶은 욕구", ex1: "사춘기를 겪으며 변화하는 몸과 마음을 부끄러워하지 않고 건강하게 이해하고 싶어.", ex2: "서로의 경계와 동의를 존중하면서 건강한 이성 교제와 우정을 나누고 싶어." },
+  { num: 26, word: "성취", meaning: "목표로 세운 일을 끝까지 해내어 보람찬 결과를 얻고 싶은 욕구", ex1: "한 달 동안 매일 영단어 20개씩 외우기 목표를 달성해 성취감을 맛보고 싶어.", ex2: "오랫동안 연습한 피아노 곡을 실수 없이 완주해 뿌듯한 성취를 이루고 싶어." },
+  { num: 27, word: "소통", meaning: "마음이 막히지 않고 서로의 생각과 감정을 진솔하게 주고받고 싶은 욕구", ex1: "부모님과 잔소리 대신 서로의 속마음을 편하게 이야기 나누는 소통의 시간을 갖고 싶어.", ex2: "오해가 생겼을 때 피하지 않고 대화를 통해 서로의 입장을 충분히 소통하고 싶어." },
+  { num: 28, word: "수용", meaning: "내 모습이나 실수를 비난하지 않고 있는 그대로 받아들여 주길 바라는 욕구", ex1: "완벽하지 않은 내 모습 그대로도 존중받고 수용받기를 원해.", ex2: "친구가 나와 다른 의견을 말하더라도 틀렸다고 비난하지 않고 있는 그대로 수용해 주고 싶어." },
+  { num: 29, word: "숙달 · 전문성", meaning: "어떤 기술이나 지식을 깊이 익혀 능숙하게 잘 다루고 싶은 욕구", ex1: "악기 연주나 스포츠 기술을 반복해서 연습해 프로처럼 능숙하게 숙달하고 싶어.", ex2: "영상 편집 프로그램을 깊이 배워서 내가 원하는 장면을 전문적으로 만들어 내고 싶어." },
+  { num: 30, word: "스킨십 · 신체적 접촉", meaning: "따뜻한 포옹이나 손잡기, 하이파이브처럼 다정한 신체적 온기를 나누고 싶은 욕구", ex1: "힘든 날 부모님께서 어깨를 토닥이며 따뜻하게 안아주실 때 큰 위로를 느껴.", ex2: "경기에서 이겼을 때 친구들과 신나게 하이파이브를 하며 기쁨을 나누고 싶어." },
+  { num: 31, word: "신뢰", meaning: "서로 거짓 없이 믿고 의지할 수 있는 단단한 믿음을 지키고 싶은 욕구", ex1: "친구에게 털어놓은 비밀이 지켜질 것이라는 신뢰가 있어야 마음을 열 수 있어.", ex2: "약속한 시간과 규칙을 서로 지키면서 믿고 함께할 수 있는 신뢰 관계를 원해." },
+  { num: 32, word: "아름다움", meaning: "자연이나 예술, 정돈된 공간 속에서 아름다움을 느끼고 누리고 싶은 욕구", ex1: "교실 창밖으로 보이는 단풍과 노을을 바라보며 자연의 아름다움을 느끼고 싶어.", ex2: "어지럽혀진 책상을 깔끔하게 정리하고 예쁜 꽃을 놓아 아름다운 공간을 만들고 싶어." },
+  { num: 33, word: "안전 · 안정(신체적 · 정서적)", meaning: "몸이 다치거나 마음이 위협받지 않고 편안하고 보호받는 상태에 있고 싶은 욕구", ex1: "큰 소리나 비난이 오가지 않는 정서적으로 안전한 분위기에서 대화하고 싶어.", ex2: "등하굣길 교통사고나 학교 폭력 걱정 없이 신체적으로 안전하게 생활하고 싶어." },
+  { num: 34, word: "애도", meaning: "소중한 것을 잃었거나 아쉽고 후회되는 마음을 충분히 슬퍼하며 위로받고 싶은 욕구", ex1: "경기에 져서 속상한 마음을 억지로 참기보다 충분히 아쉬워하고 위로받을 시간이 필요해.", ex2: "실수했던 행동을 자책하기보다 안타까운 마음을 차분히 애도하며 정리하고 싶어." },
+  { num: 35, word: "여유 · 편안함 · 홀가분함", meaning: "바쁘고 쫓기는 일에서 벗어나 숨을 돌리며 편히 쉬고 싶은 욕구", ex1: "학원 스케줄에 쫓기지 않고 아무 계획 없이 쉴 수 있는 시간적 여유가 필요해.", ex2: "긴장되는 발표를 마치고 편안한 옷으로 갈아입으며 홀가분함을 누리고 싶어." },
+  { num: 36, word: "연결 · 유대", meaning: "혼자가 아니라 다른 사람과 마음이 하나로 이어져 있다는 깊은 친근감을 느끼고 싶은 욕구", ex1: "스마트폰을 잠시 내려놓고 눈을 맞추며 친구와 진심으로 연결되는 대화를 하고 싶어.", ex2: "우리 반 모두가 한마음으로 응원하며 끈끈한 유대감을 느끼는 시간이 소중해." },
+  { num: 37, word: "영성 · 영적교감", meaning: "일상을 넘어 삶과 자연의 깊은 의미와 평온함을 느끼고 싶은 욕구", ex1: "조용한 숲길을 걸으며 자연과 하나 되는 듯한 고요하고 깊은 평화를 느끼고 싶어.", ex2: "내가 살아가는 이유와 세상에 전할 선한 영향력에 대해 깊이 성찰하고 싶어." },
+  { num: 38, word: "예측가능성", meaning: "갑작스러운 변화로 당황하지 않도록 앞으로 일어날 일을 미리 알고 준비하고 싶은 욕구", ex1: "일정이 바뀔 때는 미리 알려주어서 당황하지 않고 준비할 수 있으면 좋겠어.", ex2: "수업 순서와 시험 일정을 미리 파악해 두어야 마음이 안정되고 계획을 세울 수 있어." },
+  { num: 39, word: "이해", meaning: "내 말의 겉모습뿐만 아니라 그 속에 담긴 진짜 속마음과 이유를 알아주길 바라는 욕구", ex1: "내가 왜 화가 났는지 겉행동만 보지 말고 내 속사정을 깊이 이해해 주길 바랐어.", ex2: "친구가 왜 그런 선택을 했는지 비난하기 전에 그 친구의 입장을 먼저 이해하고 싶어." },
+  { num: 40, word: "일치 · 일관성", meaning: "생각과 말, 행동이 서로 어긋나지 않고 한결같기를 바라는 욕구", ex1: "겉으로 하는 말과 실제 행동이 일치하는 진실한 사람이 되고 싶어.", ex2: "상황에 따라 규칙이 이랬다저랬다 하지 않고 일관성 있게 적용되기를 원해." },
+  { num: 41, word: "자각 · 깨달음", meaning: "내 안의 진짜 감정과 욕구, 삶의 원리를 스스로 깊이 알아차리고 싶은 욕구", ex1: "내가 왜 자꾸 짜증을 내는지 멈춰 서서 내 진짜 욕구가 무엇인지 자각하고 싶어.", ex2: "책을 읽고 대화하면서 새로운 관점을 깨닫는 순간의 기쁨을 느끼고 싶어." },
+  { num: 42, word: "자기돌봄", meaning: "남의 눈치만 보지 않고 내 몸과 마음의 건강을 스스로 아끼고 보살피고 싶은 욕구", ex1: "무리한 부탁은 정중히 거절하고 내 체력과 마음을 먼저 돌보는 시간을 갖고 싶어.", ex2: "실수했을 때 나를 비난하기보다 따뜻한 말로 스스로를 다독이며 돌봐주고 싶어." },
+  { num: 43, word: "자기표현 · 개성", meaning: "남과 똑같지 않은 나만의 생각, 취향, 재능을 자유롭게 드러내고 싶은 욕구", ex1: "미술 작품이나 글쓰기를 통해 나만의 개성과 속마음을 자유롭게 표현하고 싶어.", ex2: "눈치 보지 않고 내 의견을 솔직하고 당당하게 말할 수 있는 분위기를 원해." },
+  { num: 44, word: "자유로운 움직임 · 운동", meaning: "좁은 의자에만 앉아 있지 않고 몸을 활기차게 움직이며 에너지를 발산하고 싶은 욕구", ex1: "쉬는 시간이나 체육 시간에 운동장을 마음껏 달리며 몸을 움직이고 싶어.", ex2: "오래 앉아 공부하느라 뻐근한 몸을 스트레칭과 산책으로 시원하게 풀어주고 싶어." },
+  { num: 45, word: "자율성 · 자유", meaning: "누군가의 통제나 강요 없이 내 방식대로 계획하고 결정하고 싶은 욕구", ex1: "공부하는 순서와 방법은 내가 스스로 정해서 자율적으로 실천하고 싶어.", ex2: "간섭받지 않고 내 방에서 나만의 방식으로 자유롭게 시간을 보내고 싶어." },
+  { num: 46, word: "정직 · 진실", meaning: "꾸미거나 속이지 않고 있는 그대로의 사실을 솔직하게 나누고 싶은 욕구", ex1: "변명이나 거짓말 대신 실수한 사실을 정직하게 말하고 용서를 구하고 싶어.", ex2: "서로에게 가식 없이 진실한 마음을 나누는 투명한 관계를 맺고 싶어." },
+  { num: 47, word: "존재감 · 현존", meaning: "내가 이 자리에 소중한 사람으로 함께하고 있음을 느끼고, 지금 이 순간에 온전히 집중하고 싶은 욕구", ex1: "대화할 때 스마트폰을 보지 않고 지금 내 앞에 있는 나에게 온전히 집중해 주길 바랐어.", ex2: "모둠 안에서 내가 투명 인간이 아니라 꼭 필요한 존재로 느껴지기를 원해." },
+  { num: 48, word: "존중", meaning: "나이, 성적, 외모와 상관없이 한 사람의 인격과 의견을 귀하게 여김받고 싶은 욕구", ex1: "내 의견이 다르더라도 무시하지 않고 끝까지 경청하며 존중해 주길 바랐어.", ex2: "서로에게 별명을 부르거나 함부로 대하지 않고 예의를 지키며 존중하고 싶어." },
+  { num: 49, word: "진정성", meaning: "체면이나 형식적인 말이 아니라 마음속에서 우러나오는 진짜 마음을 주고받고 싶은 욕구", ex1: "억지로 하는 사과가 아니라 진심이 담긴 진정성 있는 대화를 나누고 싶어.", ex2: "남들에게 잘 보이려 꾸미지 않고 진정성 있는 내 모습으로 친구들을 만나고 싶어." },
+  { num: 50, word: "질서 · 조화", meaning: "어수선하지 않고 규칙과 순서가 잘 잡혀 서로 어우러지는 상태를 누리고 싶은 욕구", ex1: "교실 물건들이 제자리에 정리되어 있고 수업 분위기가 차분하게 질서 잡히길 원해.", ex2: "합창이나 모둠 활동에서 각자의 목소리가 부딪히지 않고 아름다운 조화를 이루고 싶어." },
+  { num: 51, word: "창조성 · 영감", meaning: "틀에 박힌 방식에서 벗어나 새로운 아이디어를 떠올리고 만들어 내고 싶은 욕구", ex1: "축제 부스 아이디어를 낼 때 기존과 다른 참신하고 창조적인 기획을 해보고 싶어.", ex2: "멋진 영화나 전시회를 보면서 나도 새로운 작품을 만들고 싶다는 영감을 얻고 싶어." },
+  { num: 52, word: "축하 · 인생예찬", meaning: "기쁜 일과 성취를 함께 기뻐해 주고 살아 있음의 소중함을 누리고 싶은 욕구", ex1: "대회를 무사히 마친 기쁨을 친구들과 함께 나누며 서로 축하해 주고 싶어.", ex2: "생일이나 기념일에 소중한 사람들과 모여 함께 웃으며 기쁜 날을 축하하고 싶어." },
+  { num: 53, word: "치유 · 회복", meaning: "몸의 피로나 마음의 상처가 아물어 다시 건강하고 평안한 상태로 돌아가고 싶은 욕구", ex1: "친구와 다투며 입은 마음의 상처가 따뜻한 대화와 시간 속에서 치유되기를 바랐어.", ex2: "지친 몸과 마음을 푹 쉬게 해주어서 내일을 살아갈 에너지를 회복하고 싶어." },
+  { num: 54, word: "친밀함", meaning: "어색한 벽을 허물고 마음을 터놓을 수 있는 가깝고 다정한 사이가 되고 싶은 욕구", ex1: "속마음까지 편하게 털어놓을 수 있는 친밀한 단짝 친구와 시간을 보내고 싶어.", ex2: "가족들과 함께 여행을 떠나 평소 못다 한 이야기를 나누며 더 친밀해지고 싶어." },
+  { num: 55, word: "평등", meaning: "누구도 차별받거나 특권을 누리지 않고 동등한 권리와 기회를 갖고 싶은 욕구", ex1: "모둠 역할을 나눌 때 누구나 공평하고 평등한 기회를 얻기를 원해.", ex2: "성적이나 외모로 차별받지 않고 모든 학생이 평등하게 대우받는 교실을 바래." },
+  { num: 56, word: "평화", meaning: "다툼이나 갈등, 불안 없이 고요하고 조화로운 상태를 누리고 싶은 욕구", ex1: "반 친구들 사이에 편 가르기와 다툼이 사라지고 평화로운 분위기가 이어지면 좋겠어.", ex2: "마음속의 화와 걱정이 가라앉고 내면의 깊은 평화를 느끼고 싶어." },
+  { num: 57, word: "혼자만의 시간", meaning: "다른 사람과 어울리는 것에서 잠시 벗어나 나 혼자 조용히 생각하고 쉬고 싶은 욕구", ex1: "하루 종일 학교에서 많은 사람과 지낸 뒤에는 방에서 혼자만의 조용한 시간이 필요해.", ex2: "복잡한 마음을 정리하기 위해 혼자 음악을 들으며 산책할 시간이 있었으면 좋겠어." },
+  { num: 58, word: "효율성", meaning: "시간과 에너지를 낭비하지 않고 알차고 효과적으로 일을 처리하고 싶은 욕구", ex1: "불필요한 회의를 줄이고 핵심 내용을 빠르게 정리해서 효율적으로 과제를 마치고 싶어.", ex2: "공부 계획을 세울 때 중요한 과목부터 집중해서 효율적으로 시간을 쓰고 싶어." },
+  { num: 59, word: "휴식 · 잠", meaning: "지친 몸과 뇌가 완전히 쉴 수 있도록 충분한 잠과 휴식을 취하고 싶은 욕구", ex1: "시험 기간 동안 잠이 너무 부족해서 주말에는 알람을 끄고 푹 잠을 자며 쉬고 싶어.", ex2: "계속 이어지는 수업과 학원 일정 사이에 잠깐이라도 눈을 감고 쉴 수 있는 휴식이 필요해." },
+  { num: 60, word: "공정함 · 정의", meaning: "규칙과 결과가 누구에게나 치우침 없이 공평하고 올바르게 적용되길 바라는 욕구", ex1: "줄을 서거나 순서를 정할 때 새치기 없이 공정하게 차례가 지켜지기를 원해.", ex2: "억울하게 오해받는 친구가 생기지 않도록 사실대로 공정하게 판단해 주길 바랐어." }
+];
+
+// =========================================================================
+// 0-3. [감정과 욕구 익히기] 3·4 객관식 30문제 & 5·6 주관식 30문제 데이터
+// =========================================================================
+var FEELING_QUIZ_15 = [
+  { q: "1. 준비물을 깜빡하고 학교에 왔는데, 옆자리 짝꿍이 말없이 여분의 연필과 지우개를 건네주었습니다. 이때 느끼는 순수 감정으로 가장 알맞은 것은?", options: ["① 감사한 · 고마운", "② 질린 · 지겨운", "③ 억울한 · 분한", "④ 심심한 · 따분한"], answer: 0, explanation: "다른 사람의 친절과 도움 덕분에 마음이 따뜻해지고 보답하고 싶은 느낌은 '감사한 · 고마운'입니다." },
+  { q: "2. 며칠 동안 열심히 준비한 영어 말하기 발표 차례가 되어 교탁 앞에 섰을 때, 심장이 두근거리고 목소리가 떨립니다. 이 감정은 무엇일까요?", options: ["① 느긋한 · 여유로운", "② 긴장되는 · 떨리는", "③ 후련한 · 통쾌한", "④ 지루한 · 따분한"], answer: 1, explanation: "중요한 순간을 앞두고 마음이 바짝 조여들고 가슴이 두근거리는 상태는 '긴장되는 · 떨리는'입니다." },
+  { q: "3. 나는 친구를 도와주려고 한 말인데, 친구가 오해한 채 내 말을 끝까지 듣지 않고 가버렸습니다. 가슴이 꽉 막힌 듯한 이 느낌은 무엇일까요?", options: ["① 상쾌한 · 개운한", "② 답답한 · 갑갑한", "③ 자랑스러운 · 뿌듯한", "④ 반가운"], answer: 1, explanation: "내 진심이 전해지지 않거나 일이 뜻대로 풀리지 않아 가슴이 꽉 막힌 듯한 느낌은 '답답한 · 갑갑한'입니다." },
+  { q: "4. 가장 친한 단짝 친구가 내 생일인 줄 알면서도 아무 말 없이 다른 친구들과만 어울려 갔습니다. 아쉽고 허전한 이 마음은 무엇일까요?", options: ["① 통쾌한 · 후련한", "② 경이로운 · 황홀한", "③ 서운한 · 섭섭한", "④ 흥분되는"], answer: 2, explanation: "기대했던 관심이나 우정의 표현을 받지 못해 마음이 아쉽고 허전한 느낌은 '서운한 · 섭섭한'입니다." },
+  { q: "5. 떠든 사람은 따로 있는데, 선생님이 나를 오해하셔서 반 아이들 앞에서 나만 주의를 받았습니다. 이때 느끼는 감정은 무엇일까요?", options: ["① 억울한 · 분한", "② 흐뭇한 · 만족스러운", "③ 평화로운 · 평온한", "④ 포근한 · 따뜻한"], answer: 0, explanation: "자신의 잘못이 아닌데 오해를 받거나 부당한 대우를 받아 화가 치미는 느낌은 '억울한 · 분한'입니다." },
+  { q: "6. 포기하고 싶었던 어려운 수학 서술형 문제를 끝까지 스스로 풀어내고 정답을 확인했습니다. 이때 가슴이 벅차오르는 느낌은 무엇일까요?", options: ["① 무기력한", "② 뿌듯한 · 자랑스러운", "③ 막막한 · 암담한", "④ 꺼림칙한 · 신경 쓰이는"], answer: 1, explanation: "스스로 해낸 일이나 노력의 결과가 보람차서 가슴이 벅찬 느낌은 '뿌듯한 · 자랑스러운'입니다." },
+  { q: "7. 잃어버린 줄 알고 하루 종일 찾아 헤매던 지갑을 교무실 분실물 보관함에서 무사히 되찾았습니다. 이때 드는 느낌은 무엇일까요?", options: ["① 안심이 되는 · 마음이 놓이는", "② 조바심 나는 · 초조한", "③ 창피한 · 부끄러운", "④ 괴로운"], answer: 0, explanation: "걱정하던 문제가 해결되어 마음이 평안해지는 느낌은 '안심이 되는 · 마음이 놓이는'입니다." },
+  { q: "8. 수행평가 제출 마감 3분 전인데 컴퓨터 저장 버튼이 눌리지 않아 발을 동동 구르고 있습니다. 이 감정은 무엇일까요?", options: ["① 느긋한 · 여유로운", "② 조바심 나는 · 속타는 · 초조한", "③ 상쾌한 · 개운한", "④ 정겨운 · 다정한"], answer: 1, explanation: "마감 시간이 다가오는데 일이 뜻대로 되지 않아 마음이 급하고 애타는 느낌은 '조바심 나는 · 속타는 · 초조한'입니다." },
+  { q: "9. 홧김에 동생에게 심한 말을 내뱉고 방에 들어왔는데, 동생이 우는 소리를 들으니 '아, 그렇게 말하지 말 걸' 하는 생각이 듭니다. 이 느낌은?", options: ["① 후회스러운 · 아쉬운 · 안타까운", "② 짜릿한 · 신나는", "③ 홀가분한 · 편안한", "④ 기대되는 · 희망을 느끼는"], answer: 0, explanation: "지나간 행동이나 말을 되돌리고 싶고 미련이 남아 마음이 쓰이는 느낌은 '후회스러운 · 아쉬운 · 안타까운'입니다." },
+  { q: "10. 주말에 친구들과 놀이공원에 갈지, 밀린 시험 공부를 할지 어느 쪽도 쉽게 고르지 못해 망설이고 있습니다. 이 상태의 느낌은?", options: ["① 마음이 두 갈래인", "② 질린 · 지겨운", "③ 통쾌한 · 후련한", "④ 든든한"], answer: 0, explanation: "두 가지 선택지 사이에서 어느 쪽을 결정해야 할지 망설이는 느낌은 '마음이 두 갈래인'입니다." },
+  { q: "11. 가장 어렵던 과학 탐구 보고서를 드디어 완성해 제출하고 교실을 나섭니다. 무거운 짐을 내려놓은 듯 가벼운 이 느낌은?", options: ["① 막막한 · 암담한", "② 홀가분한 · 편안한", "③ 서먹한 · 어색한", "④ 신경 쓰이는"], answer: 1, explanation: "마음을 누르던 숙제나 부담을 내려놓아 가볍고 자유로운 느낌은 '홀가분한 · 편안한'입니다." },
+  { q: "12. 체육대회 마지막 계주에서 우리 반 마지막 주자가 극적으로 역전하여 1등으로 결승선을 통과했습니다! 온몸에 전율이 흐르는 이 느낌은?", options: ["① 무기력한", "② 우울한 · 울적한", "③ 짜릿한 · 신나는 · 재미있는", "④ 쓸쓸한 · 외로운"], answer: 2, explanation: "가슴이 뛸 만큼 즐겁고 흥이 나서 전율이 느껴지는 감정은 '짜릿한 · 신나는 · 재미있는'입니다." },
+  { q: "13. 새 학년 첫날, 처음 만난 짝꿍과 무슨 말부터 꺼내야 할지 몰라 서로 눈치만 보며 조용히 앉아 있습니다. 이때의 느낌은?", options: ["① 서먹한 · 어색한", "② 격분한 · 화나는", "③ 감동한 · 가슴뭉클한", "④ 개운한 · 상쾌한"], answer: 0, explanation: "아직 친해지지 않아 자연스럽게 대하기 어려운 느낌은 '서먹한 · 어색한'입니다." },
+  { q: "14. 독후감 제출일이 바로 내일인데 아직 책의 10쪽도 읽지 못했고 줄거리조차 떠오르지 않습니다. 앞이 캄캄한 이 느낌은?", options: ["① 희망을 느끼는", "② 막막한 · 암담한", "③ 흐뭇한 · 만족스러운", "④ 용기 나는"], answer: 1, explanation: "어디서부터 어떻게 시작해야 할지 전혀 보이지 않아 답답하고 캄캄한 느낌은 '막막한 · 암담한'입니다." },
+  { q: "15. 다른 친구의 뒷모습만 보고 내 단짝인 줄 알고 반갑게 어깨를 쳤는데, 전혀 모르는 선배여서 얼굴이 화끈거렸습니다. 이 느낌은?", options: ["① 무안한 · 민망한 · 멋쩍은", "② 경이로운 · 황홀한", "③ 든든한", "④ 평화로운"], answer: 0, explanation: "남 앞에서 어색한 실수를 해서 얼굴이 화끈거리고 낯이 뜨거운 느낌은 '무안한 · 민망한 · 멋쩍은'입니다." }
+];
+
+var NEED_QUIZ_15 = [
+  { q: "1. '나는 시험 기간에도 밤새워 공부하기보다, 내 몸이 지치지 않도록 일찍 자고 푹 쉬고 싶어.' 이 말 속에 담긴 핵심 욕구는 무엇일까요?", options: ["① 휴식 · 잠", "② 도전", "③ 유머 · 재미", "④ 창조성 · 영감"], answer: 0, explanation: "지친 몸과 뇌가 쉴 수 있도록 충분한 잠과 휴식을 취하려는 마음은 '휴식 · 잠' 욕구입니다." },
+  { q: "2. '조별 과제를 할 때 한 친구에게만 일을 다 맡기지 않고, 우리 모둠 모두가 서로 힘을 보태어 함께 완성하면 좋겠어.' 이 말의 욕구는?", options: ["① 혼자만의 시간", "② 도움 · 지지 · 협력", "③ 예측가능성", "④ 스킨십"], answer: 1, explanation: "서로 힘을 보태고 응원하며 함께 해내고자 하는 마음은 '도움 · 지지 · 협력' 욕구입니다." },
+  { q: "3. '친구에게 내 비밀을 털어놓을 때는 다른 애들에게 절대 퍼뜨리지 않고 비밀을 지켜줄 것이라는 믿음이 필요해.' 이 말의 욕구는?", options: ["① 신뢰", "② 자유로운 움직임 · 운동", "③ 질서 · 조화", "④ 효율성"], answer: 0, explanation: "서로 거짓 없이 믿고 의지할 수 있는 단단한 믿음을 지키고 싶은 욕구는 '신뢰'입니다." },
+  { q: "4. '수행평가 점수가 어떻게 매겨지는지 채점 기준을 선생님이 미리 분명하게 알려주시면 좋겠어.' 이 말에 담긴 욕구는 무엇일까요?", options: ["① 놀이 · 재미", "② 명료함 · 투명성", "③ 애도", "④ 아름다움"], answer: 1, explanation: "애매하거나 숨기는 것 없이 기준과 상황이 분명하게 드러나길 바라는 마음은 '명료함 · 투명성' 욕구입니다." },
+  { q: "5. '내가 속상한 일을 말할 때, 친구가 바로 충고하거나 해결책을 주기보다 먼저 내 마음을 따뜻하게 함께 느껴주면 좋겠어.' 이 욕구는?", options: ["① 공감 · 연민", "② 숙달 · 전문성", "③ 경쟁", "④ 질서"], answer: 0, explanation: "내 아픔이나 감정을 판단하지 않고 따뜻하게 함께 느껴주길 바라는 마음은 '공감 · 연민' 욕구입니다." },
+  { q: "6. '부모님이 정해주신 시간표대로만 움직이기보다, 내가 공부할 순서와 방법을 스스로 결정해서 실천해 보고 싶어.' 이 말의 욕구는?", options: ["① 자율성 · 자유", "② 돌봄 · 보호", "③ 소속감", "④ 축하"], answer: 0, explanation: "타인의 통제나 강요 없이 내 방식대로 계획하고 결정하고 싶은 마음은 '자율성 · 자유' 욕구입니다." },
+  { q: "7. '급식실이나 매점에서 줄을 설 때 나중에 온 친구가 새치기하지 않고 모두 차례대로 공정하게 줄을 서면 좋겠어.' 이 욕구는?", options: ["① 공정함 · 정의", "② 영성 · 영적교감", "③ 혼자만의 시간", "④ 발견 · 자극"], answer: 0, explanation: "규칙과 순서가 누구에게나 치우침 없이 공평하게 적용되길 바라는 마음은 '공정함 · 정의' 욕구입니다." },
+  { q: "8. '전학 온 첫날 교실에 들어섰을 때, 혼자 겉돌지 않고 우리 반 친구들과 빨리 어울려 반의 한 일원이 되고 싶었어.' 이 욕구는?", options: ["① 공동체 · 소속감", "② 효율성", "③ 독립 · 자립", "④ 치유 · 회복"], answer: 0, explanation: "집단 안에서 소외되지 않고 함께 어울리는 일원이 되고 싶은 욕구는 '공동체 · 소속감'입니다." },
+  { q: "9. '하루 종일 학교와 학원에서 많은 사람들과 부대끼며 지냈더니, 집에 와서는 방에서 아무도 방해하지 않는 조용한 시간이 꼭 필요해.' 이 욕구는?", options: ["① 혼자만의 시간", "② 축하 · 인생예찬", "③ 도전", "④ 소통"], answer: 0, explanation: "다른 사람과 어울리는 것에서 잠시 벗어나 혼자 조용히 생각하고 쉬고 싶은 욕구는 '혼자만의 시간'입니다." },
+  { q: "10. '발표 내용을 잘 듣지도 않고 비웃거나 말을 자르지 말고, 내 의견도 한 사람의 생각으로서 귀하게 여김받고 싶어.' 이 욕구는?", options: ["① 존중", "② 건강", "③ 놀이 · 재미", "④ 움직임"], answer: 0, explanation: "한 사람의 인격과 의견을 무시당하지 않고 귀하게 여김받고 싶은 욕구는 '존중'입니다." },
+  { q: "11. '내가 정성껏 조사해 만든 발표 자료를 보고 친구들과 선생님이 내 노력을 알아주고 고맙다고 말해줄 때 정말 기뻐.' 이 욕구는?", options: ["① 감사 · 인정", "② 예측가능성", "③ 애도", "④ 질서"], answer: 0, explanation: "자신이 기울인 노력과 수고를 알아주고 고마움을 표현받고 싶은 마음은 '감사 · 인정' 욕구입니다." },
+  { q: "12. '수학 문제를 풀기 어려워하는 친구에게 내가 아는 풀이법을 친절하게 알려주어서 친구에게 도움이 되고 싶었어.' 이 욕구는?", options: ["① 기여 · 나눔", "② 안전 · 안정", "③ 휴식", "④ 선택"], answer: 0, explanation: "자신의 힘과 지식을 나누어 다른 사람의 삶에 보탬이 되고 싶은 마음은 '기여 · 나눔' 욕구입니다." },
+  { q: "13. '대화할 때 스마트폰만 보지 말고, 서로 눈을 맞추면서 우리가 진심으로 이어져 있다는 느낌을 나누고 싶어.' 이 욕구는?", options: ["① 연결 · 유대", "② 숙달 · 전문성", "③ 효율성", "④ 질서 · 조화"], answer: 0, explanation: "다른 사람과 마음이 하나로 이어져 있다는 깊은 친근감을 느끼고 싶은 욕구는 '연결 · 유대'입니다." },
+  { q: "14. '어제 틀렸던 영어 문법 문제를 다시 복습하면서, 실수를 통해 새로운 원리를 깨닫고 어제보다 더 발전하고 싶어.' 이 욕구는?", options: ["① 배움 · 성장", "② 스킨십", "③ 애도", "④ 평화"], answer: 0, explanation: "모르던 것을 새롭게 깨닫고 어제보다 더 나은 나로 발전하고 싶은 마음은 '배움 · 성장' 욕구입니다." },
+  { q: "15. '학급 임원 회의 시간이 너무 길어지지 않도록 안건을 핵심만 빠르게 정리해서 알차게 회의를 마치고 싶어.' 이 욕구는?", options: ["① 효율성", "② 영성", "③ 애도", "④ 따뜻함"], answer: 0, explanation: "시간과 에너지를 낭비하지 않고 알차고 효과적으로 일을 처리하고 싶은 마음은 '효율성' 욕구입니다." }
+];
+
+// 5번 주관식: 앞선 60개 감정 단어 예시 문장에서 고른 15문제
+var FEELING_SUBJECTIVE_15 = [
+  { num: 1, cardNum: 1, example: "준비물을 깜빡했을 때 짝꿍이 여분의 펜을 빌려주어서 정말 (        ) 마음이 들었어.", answer: "감사한 · 고마운", keywords: ["감사", "고마"], explanation: "정답: 감사한 · 고마운 (#1) — 짝꿍의 친절과 도움 덕분에 마음이 따뜻해지고 고마움을 느끼는 상황입니다." },
+  { num: 2, cardNum: 2, example: "체육대회에서 꼴찌로 달리던 친구를 반 아이들이 끝까지 함께 뛰어주며 응원할 때 정말 (        ) 느낌이었어.", answer: "가슴뭉클한 · 감동한", keywords: ["뭉클", "감동"], explanation: "정답: 가슴뭉클한 · 감동한 (#2) — 친구들의 진심 어린 응원에 마음이 깊이 울려 벅찬 느낌입니다." },
+  { num: 3, cardNum: 4, example: "전교생 앞에서 혼자 발표를 해야 한다고 생각하니 실수할까 봐 (        ) 마음이 들어.", answer: "겁나는 · 무서운 · 두려운", keywords: ["겁나", "무서", "두려"], explanation: "정답: 겁나는 · 무서운 · 두려운 (#4) — 부담스러운 상황을 앞두고 마음이 움츠러드는 정서입니다." },
+  { num: 4, cardNum: 8, example: "다음 주 금요일에 우리 반이 다 같이 가는 현장체험학습이 너무 (        )!", answer: "기대되는 · 희망을 느끼는", keywords: ["기대", "희망", "설레"], explanation: "정답: 기대되는 · 희망을 느끼는 (#8) — 앞으로 좋은 일이 일어날 것 같아 기다려지는 느낌입니다." },
+  { num: 5, cardNum: 10, example: "영어 말하기 평가를 무사히 마치고 자리에 앉으니 비로소 (        ) 기분이 들었어.", answer: "긴장이 풀리는", keywords: ["긴장이 풀", "풀리"], explanation: "정답: 긴장이 풀리는 (#10) — 오랫동안 조여 있던 마음의 부담이 사라지며 편안해지는 느낌입니다." },
+  { num: 6, cardNum: 12, example: "조별 과제에서 두 친구가 서로 다른 주장을 굽히지 않아 중간에서 조율하려니 참 (        ) 상황이었어.", answer: "난처한 · 난감한 · 곤혹스러운", keywords: ["난처", "난감", "곤혹"], explanation: "정답: 난처한 · 난감한 · 곤혹스러운 (#12) — 이러지도 저러지도 못해 대처하기 어려운 느낌입니다." },
+  { num: 7, cardNum: 17, example: "발표 준비가 막막할 때 같은 모둠 친구가 자료 정리를 맡아주겠다고 해서 정말 (        ) 마음이 들었어.", answer: "든든한", keywords: ["든든"], explanation: "정답: 든든한 (#17) — 믿고 의지할 수 있는 동료가 함께해 마음이 단단해지는 느낌입니다." },
+  { num: 8, cardNum: 21, example: "밤늦게까지 스마트폰을 보느라 잠을 못 잤더니 다음 날 수업 내내 기운이 없고 (        ) 상태였어.", answer: "무기력한", keywords: ["무기력"], explanation: "정답: 무기력한 (#21) — 몸과 마음에 에너지가 빠져나가 의욕이 나지 않는 느낌입니다." },
+  { num: 9, cardNum: 23, example: "초등학교 졸업 후 다른 중학교에 갔던 단짝 친구를 길에서 우연히 만나 정말 (        ) 마음이 들었어.", answer: "반가운", keywords: ["반가"], explanation: "정답: 반가운 (#23) — 오랫동안 못 보던 친구를 다시 만나 기쁘고 반색하는 느낌입니다." },
+  { num: 10, cardNum: 31, example: "내가 생일인 줄 알면서도 가장 친한 친구가 아무 말 없이 지나가서 많이 (        ) 마음이 들었어.", answer: "서운한 · 섭섭한", keywords: ["서운", "섭섭"], explanation: "정답: 서운한 · 섭섭한 (#31) — 기대했던 관심이나 축하를 받지 못해 아쉽고 허전한 느낌입니다." },
+  { num: 11, cardNum: 34, example: "아침에 동생에게 짜증을 내고 나온 것이 학교에 와서도 계속 (        ) 상태였어.", answer: "신경 쓰이는 · 꺼림칙한", keywords: ["신경 쓰", "꺼림칙"], explanation: "정답: 신경 쓰이는 · 꺼림칙한 (#34) — 마음 한구석에 걸리는 일이 있어 자꾸 생각나는 느낌입니다." },
+  { num: 12, cardNum: 35, example: "이번 시험을 위해 두 주 동안 열심히 공부했는데 목표 점수에 못 미쳐서 많이 (        ) 마음이 들었어.", answer: "실망한 · 낙담한", keywords: ["실망", "낙담"], explanation: "정답: 실망한 · 낙담한 (#35) — 기대했던 만큼 결과가 나오지 않아 마음이 푹 꺼지는 느낌입니다." },
+  { num: 13, cardNum: 37, example: "쉬는 시간에 반 아이들이 삼삼오오 모여 웃고 있는데 나만 혼자 앉아 있으니 (        ) 기분이었어.", answer: "쓸쓸한 · 외로운", keywords: ["쓸쓸", "외로"], explanation: "정답: 쓸쓸한 · 외로운 (#37) — 함께 마음을 나눌 사람이 없는 듯 혼자 남겨진 느낌입니다." },
+  { num: 14, cardNum: 55, example: "내 비밀을 절대 말하지 않기로 약속했던 친구가 다른 애들에게 퍼뜨려서 정말 (        ) 마음이 들었어.", answer: "화나는 · 열 받은 · 격분한", keywords: ["화나", "열 받", "격분"], explanation: "정답: 화나는 · 열 받은 · 격분한 (#55) — 신뢰가 깨지고 존중받지 못했다고 느껴 마음이 뜨겁게 달아오르는 느낌입니다." },
+  { num: 15, cardNum: 58, example: "내가 알려준 방법으로 동생이 숙제를 혼자 해결하는 모습을 보니 마음이 참 (        ) 느낌이었어.", answer: "흐뭇한 · 만족스러운", keywords: ["흐뭇", "만족"], explanation: "정답: 흐뭇한 · 만족스러운 (#58) — 보기 좋은 모습을 보아 미소가 지어지는 느낌입니다." }
+];
+
+// 6번 주관식: 앞선 60개 욕구 단어 예시 문장에서 고른 15문제
+var NEED_SUBJECTIVE_15 = [
+  { num: 1, cardNum: 1, example: "밤새 조별 발표 자료를 정리했을 때 모둠원들이 내 수고를 알아주고 고마워해 주는 (        ) 욕구가 있어.", answer: "감사 · 인정", keywords: ["감사", "인정"], explanation: "정답: 감사 · 인정 (#1) — 자신이 기울인 노력과 마음을 알아주길 바라는 욕구입니다." },
+  { num: 2, cardNum: 3, example: "힘든 일을 털어놓을 때 해결책보다 먼저 '많이 속상했겠다'며 내 마음에 따뜻하게 함께 느껴주는 (        )이(가) 필요해.", answer: "공감 · 연민", keywords: ["공감", "연민"], explanation: "정답: 공감 · 연민 (#3) — 판단이나 조언 없이 내 감정을 따뜻하게 함께 느껴주길 바라는 욕구입니다." },
+  { num: 3, cardNum: 5, example: "새 학기 반 친구들과 빨리 친해져서 우리 반의 소중한 일원이라는 (        )을(를) 느끼고 싶어.", answer: "공동체 · 소속감", keywords: ["공동체", "소속감"], explanation: "정답: 공동체 · 소속감 (#5) — 집단 안에서 소외되지 않고 함께 어울리는 일원이 되고 싶은 욕구입니다." },
+  { num: 4, cardNum: 7, example: "수학을 어려워하는 짝꿍에게 풀이 방법을 알려주어 친구에게 도움이 되는 (        )을(를) 실천하고 싶었어.", answer: "기여 · 나눔", keywords: ["기여", "나눔"], explanation: "정답: 기여 · 나눔 (#7) — 내 힘과 지식을 나누어 다른 사람의 삶에 보탬이 되고 싶은 욕구입니다." },
+  { num: 5, cardNum: 10, example: "혼자 힘으로 어려운 문제를 해결하면서 나도 할 수 있다는 (        )을(를) 키우고 싶어.", answer: "능력 · 자신감", keywords: ["능력", "자신감"], explanation: "정답: 능력 · 자신감 (#10) — 스스로 해낼 수 있다는 실력과 믿음을 갖추고 싶은 욕구입니다." },
+  { num: 6, cardNum: 13, example: "친구들이 다 한다고 무조건 따라 하지 않고 내 기준과 판단으로 서는 (        ) 욕구가 중요해.", answer: "독립 · 자립 · 주관을 가짐", keywords: ["독립", "자립", "주관"], explanation: "정답: 독립 · 자립 · 주관을 가짐 (#13) — 남에게 휘둘리지 않고 내 생각대로 스스로 서고 싶은 욕구입니다." },
+  { num: 7, cardNum: 18, example: "도서관이나 자습 시간에는 옆 친구가 집중할 수 있도록 발소리와 말소리를 낮추는 (        )을(를) 원해.", answer: "배려", keywords: ["배려"], explanation: "정답: 배려 (#18) — 상대방의 입장과 상황을 먼저 헤아려 세심하게 마음 써주는 욕구입니다." },
+  { num: 8, cardNum: 19, example: "틀린 문제를 다시 풀어보면서 실수를 통해 깨닫고 어제보다 한 걸음 더 발전하는 (        )을(를) 원해.", answer: "배움 · 성장", keywords: ["배움", "성장"], explanation: "정답: 배움 · 성장 (#19) — 새로운 것을 깨닫고 더 나은 나로 발전하고 싶은 욕구입니다." },
+  { num: 9, cardNum: 27, example: "부모님과 잔소리 대신 서로의 속마음을 편하게 이야기 나누는 (        )의 시간을 갖고 싶어.", answer: "소통", keywords: ["소통"], explanation: "정답: 소통 (#27) — 마음이 막히지 않고 서로의 생각과 감정을 진솔하게 주고받고 싶은 욕구입니다." },
+  { num: 10, cardNum: 31, example: "친구에게 털어놓은 비밀이 지켜질 것이라는 단단한 믿음인 (        )이(가) 있어야 마음을 열 수 있어.", answer: "신뢰", keywords: ["신뢰"], explanation: "정답: 신뢰 (#31) — 서로 거짓 없이 믿고 의지할 수 있는 믿음을 지키고 싶은 욕구입니다." },
+  { num: 11, cardNum: 33, example: "큰 소리나 비난이 오가지 않는 정서적으로 편안하고 보호받는 (        ) 분위기에서 대화하고 싶어.", answer: "안전 · 안정(신체적 · 정서적)", keywords: ["안전", "안정"], explanation: "정답: 안전 · 안정 (#33) — 몸과 마음이 위협받지 않고 편안하게 보호받고 싶은 욕구입니다." },
+  { num: 12, cardNum: 38, example: "일정이 바뀔 때는 미리 알려주어서 당황하지 않고 준비할 수 있는 (        )이(가) 필요해.", answer: "예측가능성", keywords: ["예측", "가능성"], explanation: "정답: 예측가능성 (#38) — 앞으로 일어날 일을 미리 알고 대비하고 싶은 욕구입니다." },
+  { num: 13, cardNum: 45, example: "공부하는 순서와 방법은 내가 스스로 정해서 결정하는 (        ) 욕구를 누리고 싶어.", answer: "자율성 · 자유", keywords: ["자율", "자유"], explanation: "정답: 자율성 · 자유 (#45) — 통제나 강요 없이 내 방식대로 계획하고 결정하고 싶은 욕구입니다." },
+  { num: 14, cardNum: 48, example: "내 의견이 다르더라도 무시하지 않고 끝까지 경청하며 귀하게 여김받는 (        )을(를) 바랐어.", answer: "존중", keywords: ["존중"], explanation: "정답: 존중 (#48) — 한 사람의 인격과 의견을 귀하게 대우받고 싶은 욕구입니다." },
+  { num: 15, cardNum: 59, example: "시험 기간 동안 잠이 너무 부족해서 주말에는 알람을 끄고 푹 잠을 자며 쉬는 (        )이(가) 절실해.", answer: "휴식 · 잠", keywords: ["휴식", "잠"], explanation: "정답: 휴식 · 잠 (#59) — 지친 몸과 뇌가 완전히 쉴 수 있도록 충분한 잠과 휴식을 취하고 싶은 욕구입니다." }
+];
 
 // =========================================================================
 // 1. 워크북 원전 연습문제 (3장 12제, 4장 10제, 5장 10제)
@@ -1495,7 +1970,7 @@ function renderAppendixContent() {
 }
 
 // =========================================================================
-// 4. 앱 전역 상태 (State) — 중복 제거 및 실제 배포 URL(DEFAULT_WEBAPP_URL) 고정
+// 4. 앱 전역 상태 (State)
 // =========================================================================
 var savedInitialUser = loadSavedUser();
 var state = {
@@ -1504,7 +1979,7 @@ var state = {
   apiKey: safeGetItem('nvc_gemini_api_key'),
   webAppUrl: DEFAULT_WEBAPP_URL,
   currentChapter: 1,
-  partFilter: 'all', // 'all' | 1 | 2 | 'resources'
+  partFilter: 'all', // 'all' | 1 | 2 | 'resources' | 'freeboard' | 'certificate' | 'learn' | 'grok'
   unlockAll: !!(savedInitialUser && savedInitialUser.isMaster),
   chapterScores: { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0, 10:0, 11:0, 12:0, 13:0, 14:0 },
   mcqAnswers: {},
@@ -1518,6 +1993,34 @@ var state = {
   editingBoardPost: null,
   isWritingNewBoardPost: false,
   isSavingBoardPost: false,
+  freePosts: [],
+  editingFreePost: null,
+  isSavingFreePost: false,
+  guestGame: {
+    round: 1,
+    pickedFeelings: [],
+    pickedNeeds: [],
+    activeFeeling: '',
+    activeNeed: '',
+    history: []
+  },
+  grokGame: {
+    round: 1,
+    feelingFilter: '',
+    needFilter: '',
+    droppedFeelings: [],
+    droppedNeeds: [],
+    history: []
+  },
+  // [감정과 욕구 익히기] 6개 탭 학습 모듈 상태
+  learnModule: {
+    tab: 'feelings_dict', // 'feelings_dict' | 'needs_dict' | 'feelings_quiz' | 'needs_quiz' | 'feelings_subj' | 'needs_subj'
+    search: '',
+    fQuizAnswers: {},
+    nQuizAnswers: {},
+    fSubjResults: {}, // { idx: { userText: '', isCorrect: bool } }
+    nSubjResults: {}  // { idx: { userText: '', isCorrect: bool } }
+  },
   expandedLearnerIds: {},
   isSavingNote: false,
   isUploadingMedia: false,
@@ -1529,6 +2032,697 @@ var state = {
   autoSyncTimer: null,
   celebratedShown: false
 };
+
+// =========================================================================
+// 4-0. [감정과 욕구 익히기] 한글 조합 유지 검색 + 정확한 번호 매칭 + 6개 탭 렌더링
+// =========================================================================
+function filterGrokDictItems(list, query) {
+  var q = String(query || '').trim();
+  if (!q) return list;
+
+  // 순수 숫자(예: "1", "12") 입력 시 해당 번호 카드만 정확히 일치시킴
+  if (/^\d+$/.test(q)) {
+    var targetNum = parseInt(q, 10);
+    return list.filter(function(item) { return item.num === targetNum; });
+  }
+
+  // "#1" 형태 입력 시에도 해당 번호 카드만 정확히 일치시킴
+  if (/^#\d+$/.test(q)) {
+    var hashNum = parseInt(q.slice(1), 10);
+    return list.filter(function(item) { return item.num === hashNum; });
+  }
+
+  return list.filter(function(item) {
+    return item.word.indexOf(q) > -1 ||
+      item.meaning.indexOf(q) > -1 ||
+      item.ex1.indexOf(q) > -1 ||
+      item.ex2.indexOf(q) > -1;
+  });
+}
+
+function buildVocabDictCardsHtml(filtered, isNeed) {
+  if (filtered.length === 0) {
+    return '<div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--ink-sub); font-size:13.5px;">검색어와 일치하는 단어가 없습니다.</div>';
+  }
+  return filtered.map(function(item) {
+    return '<div class="vocab-dict-card' + (isNeed ? ' need-dict' : '') + '">' +
+      '<div class="vocab-dict-head">' +
+        '<span class="vocab-dict-word">' + escapeHtml(item.word) + '</span>' +
+        '<span class="vocab-dict-num">#' + item.num + '</span>' +
+      '</div>' +
+      '<div class="vocab-dict-meaning">💡 의미: ' + escapeHtml(item.meaning) + '</div>' +
+      '<div class="vocab-dict-examples">' +
+        '<div><strong>예시 1:</strong> ' + escapeHtml(item.ex1) + '</div>' +
+        '<div><strong>예시 2:</strong> ' + escapeHtml(item.ex2) + '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+// 검색창 DOM을 덮어쓰지 않고 아래 카드 목록과 카운트만 업데이트하여 한글 IME 조합 완벽 보호
+window.handleLearnSearchInput = function(val) {
+  state.learnModule.search = val;
+  var isNeed = (state.learnModule.tab === 'needs_dict');
+  var list = isNeed ? GROK_NEED_CARDS : GROK_FEELING_CARDS;
+  var filtered = filterGrokDictItems(list, val);
+
+  var countEl = document.getElementById('learnDictCountText');
+  if (countEl) {
+    countEl.textContent = (isNeed ? '🌍 2. GROK 욕구 단어 60개 의미와 예시 문장' : '💚 1. GROK 감정 단어 60개 의미와 예시 문장') + ' (' + filtered.length + ' / 60개)';
+  }
+  var gridEl = document.getElementById('learnDictCardsGrid');
+  if (gridEl) {
+    gridEl.innerHTML = buildVocabDictCardsHtml(filtered, isNeed);
+  }
+};
+
+window.switchLearnSubTab = function(tabKey) {
+  state.learnModule.tab = tabKey;
+  state.learnModule.search = '';
+  renderWorkspace();
+};
+
+window.selectLearnQuizOption = function(quizType, qIdx, oIdx) {
+  var ansMap = quizType === 'feeling' ? state.learnModule.fQuizAnswers : state.learnModule.nQuizAnswers;
+  if (ansMap[qIdx] !== undefined) return;
+  ansMap[qIdx] = oIdx;
+  renderWorkspace();
+};
+
+window.resetLearnQuiz = function(quizType) {
+  if (quizType === 'feeling') state.learnModule.fQuizAnswers = {};
+  else state.learnModule.nQuizAnswers = {};
+  renderWorkspace();
+};
+
+// 5번·6번 주관식 채점 및 초기화
+window.gradeLearnSubjective = function(subjType, idx) {
+  var inp = document.getElementById('subjInput_' + subjType + '_' + idx);
+  if (!inp) return;
+  var userVal = inp.value.trim();
+  if (!userVal) {
+    alert("정답이라고 생각하는 단어를 입력해 주세요.");
+    inp.focus();
+    return;
+  }
+
+  var qList = subjType === 'feeling' ? FEELING_SUBJECTIVE_15 : NEED_SUBJECTIVE_15;
+  var resMap = subjType === 'feeling' ? state.learnModule.fSubjResults : state.learnModule.nSubjResults;
+  var item = qList[idx];
+  if (!item) return;
+
+  var normalizedUser = userVal.replace(/\s+/g, '');
+  var isOk = item.keywords.some(function(kw) {
+    return normalizedUser.indexOf(kw.replace(/\s+/g, '')) > -1;
+  });
+
+  resMap[idx] = { userText: userVal, isCorrect: isOk };
+  renderWorkspace();
+};
+
+window.resetLearnSubjective = function(subjType) {
+  if (subjType === 'feeling') state.learnModule.fSubjResults = {};
+  else state.learnModule.nSubjResults = {};
+  renderWorkspace();
+};
+
+function renderLearnVocabWorkspace() {
+  var ws = document.getElementById('workspace');
+  if (!ws || !state.currentUser) return;
+  var lm = state.learnModule;
+  var q = (lm.search || '').trim();
+
+  var fCorrect = FEELING_QUIZ_15.filter(function(item, idx) { return lm.fQuizAnswers[idx] === item.answer; }).length;
+  var fSolved = Object.keys(lm.fQuizAnswers).length;
+  var nCorrect = NEED_QUIZ_15.filter(function(item, idx) { return lm.nQuizAnswers[idx] === item.answer; }).length;
+  var nSolved = Object.keys(lm.nQuizAnswers).length;
+
+  var fSubjSolved = Object.keys(lm.fSubjResults).length;
+  var fSubjRight = Object.keys(lm.fSubjResults).filter(function(k) { return lm.fSubjResults[k].isCorrect; }).length;
+  var nSubjSolved = Object.keys(lm.nSubjResults).length;
+  var nSubjRight = Object.keys(lm.nSubjResults).filter(function(k) { return lm.nSubjResults[k].isCorrect; }).length;
+
+  var navHtml =
+    '<div class="learn-nav-bar">' +
+      '<button type="button" onclick="switchLearnSubTab(\'feelings_dict\')" class="learn-sub-btn ' + (lm.tab === 'feelings_dict' ? 'active' : '') + '">1. 감정 단어 의미 & 예시 (60개)</button>' +
+      '<button type="button" onclick="switchLearnSubTab(\'needs_dict\')" class="learn-sub-btn ' + (lm.tab === 'needs_dict' ? 'active' : '') + '">2. 욕구 단어 의미 & 예시 (60개)</button>' +
+      '<button type="button" onclick="switchLearnSubTab(\'feelings_quiz\')" class="learn-sub-btn ' + (lm.tab === 'feelings_quiz' ? 'active' : '') + '">3. 감정 객관식 15제 (' + fCorrect + '/' + fSolved + ')</button>' +
+      '<button type="button" onclick="switchLearnSubTab(\'needs_quiz\')" class="learn-sub-btn ' + (lm.tab === 'needs_quiz' ? 'active' : '') + '">4. 욕구 객관식 15제 (' + nCorrect + '/' + nSolved + ')</button>' +
+      '<button type="button" onclick="switchLearnSubTab(\'feelings_subj\')" class="learn-sub-btn subj-btn ' + (lm.tab === 'feelings_subj' ? 'active' : '') + '">5. 다음 예시에 적합한 감정 단어는? 15제 (' + fSubjRight + '/' + fSubjSolved + ')</button>' +
+      '<button type="button" onclick="switchLearnSubTab(\'needs_subj\')" class="learn-sub-btn subj-btn ' + (lm.tab === 'needs_subj' ? 'active' : '') + '">6. 다음 예시에 적합한 욕구 단어는? 15제 (' + nSubjRight + '/' + nSubjSolved + ')</button>' +
+    '</div>';
+
+  var contentHtml = '';
+
+  if (lm.tab === 'feelings_dict' || lm.tab === 'needs_dict') {
+    var isNeed = (lm.tab === 'needs_dict');
+    var list = isNeed ? GROK_NEED_CARDS : GROK_FEELING_CARDS;
+    var filtered = filterGrokDictItems(list, q);
+
+    contentHtml =
+      '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">' +
+        '<strong id="learnDictCountText" style="font-size:15px; color:var(--ink-main);">' +
+          (isNeed ? '🌍 2. GROK 욕구 단어 60개 의미와 예시 문장' : '💚 1. GROK 감정 단어 60개 의미와 예시 문장') +
+          ' (' + filtered.length + ' / 60개)' +
+        '</strong>' +
+        '<input type="text" id="learnDictSearchInput" value="' + escapeHtml(q) + '" oninput="handleLearnSearchInput(this.value)" placeholder="번호(예: 1) 또는 단어·예시 검색..." style="padding:7px 14px; border:1.5px solid var(--sage-border); border-radius:999px; font-size:13px; width:250px; background:var(--sage-surface);" />' +
+      '</div>' +
+      '<div id="learnDictCardsGrid" class="vocab-dict-grid">' + buildVocabDictCardsHtml(filtered, isNeed) + '</div>';
+  } else if (lm.tab === 'feelings_quiz' || lm.tab === 'needs_quiz') {
+    var isFQuiz = (lm.tab === 'feelings_quiz');
+    var qList = isFQuiz ? FEELING_QUIZ_15 : NEED_QUIZ_15;
+    var ansMap = isFQuiz ? lm.fQuizAnswers : lm.nQuizAnswers;
+    var qType = isFQuiz ? 'feeling' : 'need';
+    var solvedCnt = isFQuiz ? fSolved : nSolved;
+    var rightCnt = isFQuiz ? fCorrect : nCorrect;
+
+    var qCardsHtml = qList.map(function(m, idx) {
+      var selected = ansMap[idx];
+      var answered = selected !== undefined;
+      var cardCls = 'mcq-card' + (answered ? (selected === m.answer ? ' correct' : ' wrong') : '');
+      var optsHtml = m.options.map(function(opt, oIdx) {
+        var btnCls = 'opt-btn';
+        if (answered) {
+          btnCls += (oIdx === m.answer ? ' opt-correct' : (oIdx === selected ? ' opt-wrong' : ' opt-dim'));
+        }
+        return '<button type="button" onclick="selectLearnQuizOption(\'' + qType + '\', ' + idx + ', ' + oIdx + ')" class="' + btnCls + '" ' + (answered ? 'disabled' : '') + '>' +
+          '<span>' + escapeHtml(opt) + '</span>' +
+        '</button>';
+      }).join('');
+
+      var expHtml = answered
+        ? '<div class="mcq-exp ' + (selected === m.answer ? 'exp-correct' : 'exp-wrong') + '">' +
+            '<strong>' + (selected === m.answer ? '✅ 정답입니다!' : '❌ 아쉽네요! 정답은 ' + (m.answer + 1) + '번입니다.') + '</strong> ' +
+            escapeHtml(m.explanation) +
+          '</div>'
+        : '';
+
+      return '<div class="' + cardCls + '"><p class="mcq-q">' + escapeHtml(m.q) + '</p><div class="opt-list">' + optsHtml + '</div>' + expHtml + '</div>';
+    }).join('');
+
+    contentHtml =
+      '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--sage-soft); border:1.5px solid var(--sage-200); border-radius:14px; padding:12px 16px; margin-bottom:14px;">' +
+        '<div style="font-size:14px; font-weight:800; color:var(--sage-800);">' +
+          (isFQuiz ? '💚 3. 감정 단어 객관식 15문제' : '🌍 4. 욕구 단어 객관식 15문제') +
+          ' — 진행: ' + solvedCnt + '/15문항 · 현재 정답: <span style="color:#065f46;">' + rightCnt + '개</span>' +
+        '</div>' +
+        '<button type="button" onclick="resetLearnQuiz(\'' + qType + '\')" class="btn btn-sm">문제 처음부터 다시 풀기 ↻</button>' +
+      '</div>' +
+      '<div class="mcq-list">' + qCardsHtml + '</div>';
+  } else {
+    // 5번 감정 주관식 15문제 & 6번 욕구 주관식 15문제
+    var isFSubj = (lm.tab === 'feelings_subj');
+    var sList = isFSubj ? FEELING_SUBJECTIVE_15 : NEED_SUBJECTIVE_15;
+    var sResMap = isFSubj ? lm.fSubjResults : lm.nSubjResults;
+    var sType = isFSubj ? 'feeling' : 'need';
+    var sSolved = isFSubj ? fSubjSolved : nSubjSolved;
+    var sRight = isFSubj ? fSubjRight : nSubjRight;
+
+    var subjCardsHtml = sList.map(function(item, idx) {
+      var res = sResMap[idx];
+      var answered = !!res;
+      var cardCls = 'mcq-card' + (answered ? (res.isCorrect ? ' correct' : ' wrong') : '');
+      var inputId = 'subjInput_' + sType + '_' + idx;
+      var placeholderText = isFSubj ? '예시 빈칸에 들어갈 감정 단어를 입력하세요 (예: 고마운)' : '예시 빈칸에 들어갈 욕구 단어를 입력하세요 (예: 신뢰)';
+
+      var feedbackHtml = answered
+        ? '<div class="mcq-exp ' + (res.isCorrect ? 'exp-correct' : 'exp-wrong') + '">' +
+            '<strong>' + (res.isCorrect ? '✅ 정확하게 맞혔습니다! (입력: ' + escapeHtml(res.userText) + ')' : '❌ 아쉽습니다! (입력: ' + escapeHtml(res.userText) + ')') + '</strong><br>' +
+            escapeHtml(item.explanation) +
+          '</div>'
+        : '';
+
+      return '<div class="' + cardCls + '">' +
+        '<p class="mcq-q">문제 ' + item.num + '. 다음 예시 문장의 빈칸 ( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )에 가장 알맞은 ' + (isFSubj ? '감정 단어' : '욕구 단어') + '는 무엇인가요?</p>' +
+        '<div style="background:#ffffff; border:1.5px solid var(--sage-200); border-radius:11px; padding:12px 15px; font-size:14px; font-weight:700; color:var(--ink-main); line-height:1.65;">' +
+          '"' + escapeHtml(item.example) + '"' +
+        '</div>' +
+        '<div class="subj-input-row">' +
+          '<input type="text" id="' + inputId + '" class="subj-answer-input" value="' + (answered ? escapeHtml(res.userText) : '') + '" placeholder="' + placeholderText + '" ' + (answered ? 'disabled' : '') + ' onkeydown="if(event.key===\'Enter\'){ event.preventDefault(); gradeLearnSubjective(\'' + sType + '\', ' + idx + '); }" />' +
+          (!answered
+            ? '<button type="button" onclick="gradeLearnSubjective(\'' + sType + '\', ' + idx + ')" class="btn btn-primary">정답 확인</button>'
+            : '<span class="badge-pill" style="background:' + (res.isCorrect ? '#d1fae5; color:#065f46;' : '#ffe4e6; color:#7f2d2d;') + '">' + (res.isCorrect ? '정답 (+1)' : '오답') + '</span>') +
+        '</div>' +
+        feedbackHtml +
+      '</div>';
+    }).join('');
+
+    contentHtml =
+      '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--moss-50); border:1.5px solid var(--moss-200); border-radius:14px; padding:12px 16px; margin-bottom:14px;">' +
+        '<div style="font-size:14px; font-weight:800; color:var(--moss-800);">' +
+          (isFSubj ? '✍️ 5. 다음 예시에 적합한 감정 단어는? (주관식 15제)' : '✍️ 6. 다음 예시에 적합한 욕구 단어는? (주관식 15제)') +
+          ' — 진행: ' + sSolved + '/15문항 · 현재 정답: <span style="color:#065f46;">' + sRight + '개</span>' +
+        '</div>' +
+        '<button type="button" onclick="resetLearnSubjective(\'' + sType + '\')" class="btn btn-sm">주관식 문제 다시 풀기 ↻</button>' +
+      '</div>' +
+      '<div class="mcq-list">' + subjCardsHtml + '</div>';
+  }
+
+  ws.innerHTML =
+    '<div class="ws-header">' +
+      '<div class="ws-meta">' +
+        '<span class="part-pill" style="background:var(--blue-50); color:var(--blue-800); border:1px solid var(--blue-200);">📖 GROK 카드 기초 학습</span>' +
+        '<button type="button" onclick="setPartFilter(\'grok\')" class="btn btn-forest btn-sm">🃏 GROK 카드 게임으로 이동 →</button>' +
+      '</div>' +
+      '<h2 class="ws-title">감정과 욕구 익히기 (의미 · 예시 · 객관식 30제 · 주관식 30제)</h2>' +
+      '<p class="ws-subtitle" style="margin-bottom:0;">GROK 카드에 나오는 감정 60개와 욕구 60개의 뜻과 예시 문장을 익히고, 객관식·주관식 총 60문제를 풀며 실력을 완성하세요.</p>' +
+    '</div>' +
+    '<div class="ws-body">' +
+      navHtml +
+      contentHtml +
+    '</div>';
+}
+
+// =========================================================================
+// 4-1. [비로그인 오른쪽 화면] 부록 사전 기반 느낌·욕구 추측 게임
+// =========================================================================
+window.pickGuestFeeling = function(word) {
+  var g = state.guestGame;
+  g.activeFeeling = word;
+  var idx = g.pickedFeelings.indexOf(word);
+  if (idx >= 0) {
+    g.pickedFeelings.splice(idx, 1);
+    g.activeFeeling = g.pickedFeelings[g.pickedFeelings.length - 1] || '';
+  } else {
+    if (g.pickedFeelings.length >= 3) {
+      alert("화자가 가장 잘 말한 느낌 2~3명을 선택하는 활동입니다. 기존 선택을 클릭해 해제한 뒤 새로 선택해 주세요.");
+      return;
+    }
+    g.pickedFeelings.push(word);
+  }
+  renderGuestGameBoard();
+};
+
+window.pickGuestNeed = function(word) {
+  var g = state.guestGame;
+  g.activeNeed = word;
+  var idx = g.pickedNeeds.indexOf(word);
+  if (idx >= 0) {
+    g.pickedNeeds.splice(idx, 1);
+    g.activeNeed = g.pickedNeeds[g.pickedNeeds.length - 1] || '';
+  } else {
+    if (g.pickedNeeds.length >= 3) {
+      alert("화자가 가장 잘 말한 욕구 2~3명을 선택하는 활동입니다. 기존 선택을 클릭해 해제한 뒤 새로 선택해 주세요.");
+      return;
+    }
+    g.pickedNeeds.push(word);
+  }
+  renderGuestGameBoard();
+};
+
+window.resetGuestGameRound = function() {
+  var g = state.guestGame;
+  if (g.pickedFeelings.length > 0 || g.pickedNeeds.length > 0) {
+    g.history.unshift({
+      round: g.round,
+      feelings: g.pickedFeelings.slice(),
+      needs: g.pickedNeeds.slice()
+    });
+  }
+  g.round += 1;
+  g.pickedFeelings = [];
+  g.pickedNeeds = [];
+  g.activeFeeling = '';
+  g.activeNeed = '';
+  renderGuestGameBoard();
+};
+
+function renderGuestGameBoard() {
+  var el = document.getElementById('guestGameBoard');
+  if (!el) return;
+  var g = state.guestGame;
+
+  var feelingDisplay = g.activeFeeling ? escapeHtml(g.activeFeeling) : '_________________';
+  var needDisplay = g.activeNeed ? escapeHtml(g.activeNeed) : '__________________';
+
+  var pickedFHtml = g.pickedFeelings.length === 0
+    ? '<span style="font-size:11.5px; color:var(--ink-sub);">아래 부록 느낌 단어를 클릭해 보세요 (최대 3개 선택)</span>'
+    : g.pickedFeelings.map(function(w, i) {
+        return '<span class="word-chip" style="background:var(--sage-600); color:#fff;" onclick="pickGuestFeeling(\'' + escapeHtml(w) + '\')">' + (i + 1) + '순위: ' + escapeHtml(w) + ' ✕</span>';
+      }).join('');
+
+  var pickedNHtml = g.pickedNeeds.length === 0
+    ? '<span style="font-size:11.5px; color:var(--ink-sub);">아래 부록 욕구 단어를 클릭해 보세요 (최대 3개 선택)</span>'
+    : g.pickedNeeds.map(function(w, i) {
+        return '<span class="word-chip" style="background:#264859; color:#fff;" onclick="pickGuestNeed(\'' + escapeHtml(w) + '\')">' + (i + 1) + '순위: ' + escapeHtml(w) + ' ✕</span>';
+      }).join('');
+
+  var buildSubGroups = function(obj, type) {
+    return Object.keys(obj).map(function(cat) {
+      var chips = obj[cat].map(function(w) {
+        var isPicked = type === 'feeling' ? (g.pickedFeelings.indexOf(w) >= 0) : (g.pickedNeeds.indexOf(w) >= 0);
+        var activeStyle = isPicked
+          ? (type === 'feeling' ? 'background:var(--sage-600); color:#fff; border-color:var(--sage-600);' : 'background:#264859; color:#fff; border-color:#264859;')
+          : '';
+        var fn = type === 'feeling' ? 'pickGuestFeeling' : 'pickGuestNeed';
+        return '<span class="word-chip" style="' + activeStyle + '" onclick="' + fn + '(\'' + escapeHtml(w) + '\')">' + escapeHtml(w) + '</span>';
+      }).join('');
+      return '<div class="sub-cat-box"><div class="sub-cat-title">[' + escapeHtml(cat) + ']</div><div class="chip-wrap">' + chips + '</div></div>';
+    }).join('');
+  };
+
+  var historyHtml = '';
+  if (g.history.length > 0) {
+    historyHtml = '<div style="margin-top:16px; padding-top:12px; border-top:1.5px dashed var(--sage-border);">' +
+      '<div style="font-size:12.5px; font-weight:800; color:var(--ink-main); margin-bottom:6px;">📝 이전 라운드 공감 연습 기록 (' + g.history.length + '회 완료)</div>' +
+      '<div style="display:flex; flex-direction:column; gap:6px; max-height:140px; overflow-y:auto;">' +
+        g.history.map(function(h) {
+          return '<div style="background:var(--sage-surface); border:1px solid var(--sage-border); border-radius:10px; padding:8px 12px; font-size:12px;">' +
+            '<strong>[' + h.round + '라운드]</strong> 선택된 느낌: <span style="color:var(--sage-700); font-weight:700;">' + (h.feelings.join(', ') || '없음') + '</span> · ' +
+            '선택된 욕구: <span style="color:#264859; font-weight:700;">' + (h.needs.join(', ') || '없음') + '</span>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+    '</div>';
+  }
+
+  el.innerHTML =
+    '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">' +
+      '<div>' +
+        '<span class="part-pill" style="background:var(--amber-50); color:var(--amber-800);">🎲 로그인 없이 바로 체험 · 제 ' + g.round + ' 라운드</span>' +
+        '<h2 style="font-size:20px; font-weight:900; color:var(--ink-main); margin-top:6px;">부록 사전으로 느낌과 욕구 추측하기 게임</h2>' +
+      '</div>' +
+      '<button type="button" onclick="resetGuestGameRound()" class="btn btn-forest btn-lg">🔄 반복 연습하기 (다음 사람 차례)</button>' +
+    '</div>' +
+
+    '<div class="game-guide-steps">' +
+      '<strong>📌 모둠·학급 활동 진행 순서</strong>' +
+      '<ol>' +
+        '<li>한 사람씩 돌아가면서 과거에 겪었거나 현재 겪고 있는 <strong>갈등 혹은 축하할 일</strong>을 판단·평가·꼬리표 없이 있는 그대로 <strong>2분 정도</strong> 이야기합니다.</li>' +
+        '<li>학생들은 아래 <strong>부록의 느낌 목록</strong>을 보면서 가장 적합하다고 생각하는 단어를 클릭합니다.</li>' +
+        '<li>학생들은 손을 들고 지목을 받은 후 화면의 문장으로 말하고, 이야기한 사람은 그중 느낌을 가장 잘 짚어준 사람 <strong>2~3명</strong>을 선택합니다.</li>' +
+        '<li>학생들은 아래 <strong>부록의 욕구 목록</strong>을 보면서 말한 사람의 욕구를 추측해 클릭하고, 지목 후 말하면 이야기한 사람이 <strong>2~3명</strong>을 선택합니다.</li>' +
+        '<li>한 사람의 이야기가 끝나면 우측 상단 <strong>[🔄 반복 연습하기]</strong> 버튼을 눌러 다음 사람 차례로 계속 연습합니다.</li>' +
+      '</ol>' +
+    '</div>' +
+
+    '<div class="guess-sentence-grid">' +
+      '<div class="guess-sentence-box">' +
+        '<div style="font-size:12px; font-weight:800; color:var(--sage-700); margin-bottom:8px;">②·③단계 느낌 추측 문장</div>' +
+        '<div style="font-size:18px; font-weight:800; color:var(--ink-main); line-height:1.6;">' +
+          '\'<span class="guess-blank">' + feelingDisplay + '</span>\' 느끼세요?' +
+        '</div>' +
+        '<div class="chip-wrap" style="justify-content:center; margin-top:10px;">' + pickedFHtml + '</div>' +
+      '</div>' +
+      '<div class="guess-sentence-box need-box">' +
+        '<div style="font-size:12px; font-weight:800; color:#264859; margin-bottom:8px;">④·⑤단계 욕구 추측 문장</div>' +
+        '<div style="font-size:18px; font-weight:800; color:var(--ink-main); line-height:1.6;">' +
+          '\'<span class="guess-blank">' + needDisplay + '</span>\'가 중요/필요/원하세요?' +
+        '</div>' +
+        '<div class="chip-wrap" style="justify-content:center; margin-top:10px;">' + pickedNHtml + '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="app-grid">' +
+      '<div class="app-card" style="max-height:460px; overflow-y:auto;">' +
+        '<h4>💚 부록 느낌 목록 (욕구 충족 시 & 미충족 시)</h4>' +
+        buildSubGroups(APPENDIX_DATA.met, 'feeling') +
+        buildSubGroups(APPENDIX_DATA.unmet, 'feeling') +
+      '</div>' +
+      '<div class="app-card" style="max-height:460px; overflow-y:auto;">' +
+        '<h4>🌱 부록 보편적 욕구 목록 (7대 영역)</h4>' +
+        buildSubGroups(APPENDIX_DATA.needs, 'need') +
+      '</div>' +
+    '</div>' +
+    historyHtml;
+}
+
+// =========================================================================
+// 4-2. [로그인 후 GROK 게임] 3단 레이아웃: 가운데 60+60 카드 덱 / 오른쪽 고정 드롭 칸
+// =========================================================================
+function getGrokCardSvg(type) {
+  if (type === 'feeling') {
+    return '<svg width="34" height="34" viewBox="0 0 64 64" fill="none">' +
+      '<path d="M10 22 Q22 14, 32 22 T54 22" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<path d="M14 29 Q24 22, 34 29 T50 29" stroke="#2563eb" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<circle cx="18" cy="36" r="2.4" fill="#dc2626"/><circle cx="25" cy="36" r="2.4" fill="#16a34a"/>' +
+      '<circle cx="32" cy="36" r="2.4" fill="#2563eb"/><circle cx="39" cy="36" r="2.4" fill="#d97706"/>' +
+      '<circle cx="46" cy="36" r="2.4" fill="#7c3aed"/>' +
+      '<path d="M10 43 Q22 36, 32 43 T54 43" stroke="#0d9488" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<path d="M16 50 Q26 44, 36 50 T48 50" stroke="#1d4ed8" stroke-width="3.4" stroke-linecap="round"/>' +
+    '</svg>';
+  }
+  return '<svg width="34" height="34" viewBox="0 0 64 64" fill="none">' +
+    '<defs><radialGradient id="grokGlobe" cx="42%" cy="38%" r="58%">' +
+      '<stop offset="0%" stop-color="#bae6fd"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/>' +
+    '</radialGradient></defs>' +
+    '<circle cx="32" cy="32" r="26" fill="url(#grokGlobe)" stroke="#22c55e" stroke-width="3.5"/>' +
+    '<path d="M12 24 Q20 18, 28 24 T44 22" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>' +
+    '<path d="M16 34 Q26 28, 36 34 T50 32" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.8"/>' +
+    '<path d="M12 46 Q22 40, 32 45 T52 44" fill="#22c55e" opacity="0.9"/>' +
+    '<path d="M16 14 Q26 10, 38 13" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round"/>' +
+  '</svg>';
+}
+
+function buildGrokCardHtml(card, type, isSelected, inSlot) {
+  var cls = 'grok-card' + (isSelected ? ' selected-card' : '') + (inSlot ? ' in-slot' : '');
+  var clickFn = inSlot
+    ? ('removeGrokSlotCard(\'' + type + '\', ' + card.num + ')')
+    : ('toggleGrokCardByClick(\'' + type + '\', ' + card.num + ')');
+  var titleTip = inSlot ? '클릭하면 슬롯에서 제거됩니다' : '오른쪽 칸으로 드래그하거나 클릭하여 선택하세요';
+
+  return '<div class="' + cls + '" draggable="' + (!inSlot) + '" ' +
+    'ondragstart="handleGrokDragStart(event, \'' + type + '\', ' + card.num + ')" ' +
+    'onclick="' + clickFn + '" title="' + titleTip + '">' +
+      '<span class="grok-card-num">' + card.num + '</span>' +
+      '<div class="grok-card-word-top">' + escapeHtml(card.word) + '</div>' +
+      '<div class="grok-card-art">' + getGrokCardSvg(type) + '</div>' +
+      '<div class="grok-card-word-bottom">' + escapeHtml(card.word) + '</div>' +
+  '</div>';
+}
+
+function filterGrokCardDeck(deck, query) {
+  var q = String(query || '').trim();
+  if (!q) return deck;
+  if (/^\d+$/.test(q)) {
+    var targetNum = parseInt(q, 10);
+    return deck.filter(function(c) { return c.num === targetNum; });
+  }
+  if (/^#\d+$/.test(q)) {
+    var hashNum = parseInt(q.slice(1), 10);
+    return deck.filter(function(c) { return c.num === hashNum; });
+  }
+  return deck.filter(function(c) { return c.word.indexOf(q) > -1; });
+}
+
+window.handleGrokDragStart = function(ev, type, num) {
+  if (!ev || !ev.dataTransfer) return;
+  ev.dataTransfer.setData('text/plain', JSON.stringify({ type: type, num: num }));
+};
+
+window.handleGrokDragOver = function(ev, zoneEl) {
+  ev.preventDefault();
+  if (zoneEl && !zoneEl.classList.contains('drag-over')) {
+    zoneEl.classList.add('drag-over');
+  }
+};
+
+window.handleGrokDragLeave = function(zoneEl) {
+  if (zoneEl) zoneEl.classList.remove('drag-over');
+};
+
+window.handleGrokDrop = function(ev, expectedType, zoneEl) {
+  ev.preventDefault();
+  if (zoneEl) zoneEl.classList.remove('drag-over');
+  try {
+    var raw = ev.dataTransfer.getData('text/plain');
+    var parsed = JSON.parse(raw);
+    if (!parsed || parsed.type !== expectedType) {
+      alert(expectedType === 'feeling'
+        ? "위쪽 상자에는 '느낌 카드'만 놓을 수 있습니다."
+        : "아래쪽 상자에는 '욕구 카드'만 놓을 수 있습니다.");
+      return;
+    }
+    addGrokCardToSlot(expectedType, parsed.num);
+  } catch (e) {}
+};
+
+function addGrokCardToSlot(type, num) {
+  var g = state.grokGame;
+  var deck = type === 'feeling' ? GROK_FEELING_CARDS : GROK_NEED_CARDS;
+  var targetList = type === 'feeling' ? g.droppedFeelings : g.droppedNeeds;
+  var found = deck.find(function(c) { return c.num === num; });
+  if (!found) return;
+
+  if (targetList.some(function(c) { return c.num === num; })) return;
+  if (targetList.length >= 3) {
+    alert("이야기한 사람이 가장 잘 맞힌 2~3장의 카드를 고르는 활동입니다. 기존 카드를 클릭해 뺀 뒤 새로운 카드를 올려 주세요.");
+    return;
+  }
+  targetList.push(found);
+  renderWorkspace();
+}
+
+window.toggleGrokCardByClick = function(type, num) {
+  var g = state.grokGame;
+  var targetList = type === 'feeling' ? g.droppedFeelings : g.droppedNeeds;
+  var idx = targetList.findIndex(function(c) { return c.num === num; });
+  if (idx >= 0) {
+    targetList.splice(idx, 1);
+    renderWorkspace();
+  } else {
+    addGrokCardToSlot(type, num);
+  }
+};
+
+window.removeGrokSlotCard = function(type, num) {
+  var g = state.grokGame;
+  if (type === 'feeling') {
+    g.droppedFeelings = g.droppedFeelings.filter(function(c) { return c.num !== num; });
+  } else {
+    g.droppedNeeds = g.droppedNeeds.filter(function(c) { return c.num !== num; });
+  }
+  renderWorkspace();
+};
+
+// 검색창 DOM은 유지하고 카드 덱 영역만 갱신하여 한글 자모 분리 방지
+window.filterGrokDeck = function(type, val) {
+  var g = state.grokGame;
+  if (type === 'feeling') {
+    g.feelingFilter = val;
+    var filteredF = filterGrokCardDeck(GROK_FEELING_CARDS, val);
+    var countF = document.getElementById('grokFeelingCountText');
+    if (countF) countF.textContent = '💚 GROK 느낌 단어 카드 (' + filteredF.length + ' / 60장)';
+    var gridF = document.getElementById('grokFeelingGrid');
+    if (gridF) {
+      gridF.innerHTML = filteredF.map(function(c) {
+        var isSel = g.droppedFeelings.some(function(s) { return s.num === c.num; });
+        return buildGrokCardHtml(c, 'feeling', isSel, false);
+      }).join('');
+    }
+  } else {
+    g.needFilter = val;
+    var filteredN = filterGrokCardDeck(GROK_NEED_CARDS, val);
+    var countN = document.getElementById('grokNeedCountText');
+    if (countN) countN.textContent = '🌍 GROK 욕구 단어 카드 (' + filteredN.length + ' / 60장)';
+    var gridN = document.getElementById('grokNeedGrid');
+    if (gridN) {
+      gridN.innerHTML = filteredN.map(function(c) {
+        var isSel = g.droppedNeeds.some(function(s) { return s.num === c.num; });
+        return buildGrokCardHtml(c, 'need', isSel, false);
+      }).join('');
+    }
+  }
+};
+
+window.resetGrokGameRound = function() {
+  var g = state.grokGame;
+  if (g.droppedFeelings.length > 0 || g.droppedNeeds.length > 0) {
+    g.history.unshift({
+      round: g.round,
+      feelings: g.droppedFeelings.map(function(c) { return c.word; }),
+      needs: g.droppedNeeds.map(function(c) { return c.word; })
+    });
+  }
+  g.round += 1;
+  g.droppedFeelings = [];
+  g.droppedNeeds = [];
+  renderWorkspace();
+};
+
+function renderGrokRightDropPanel() {
+  var panel = document.getElementById('grokRightPanel');
+  if (!panel) return;
+  if (state.partFilter !== 'grok') {
+    panel.innerHTML = '';
+    return;
+  }
+
+  var g = state.grokGame;
+  var latestF = g.droppedFeelings.length > 0 ? g.droppedFeelings[g.droppedFeelings.length - 1].word : '_________________';
+  var latestN = g.droppedNeeds.length > 0 ? g.droppedNeeds[g.droppedNeeds.length - 1].word : '__________________';
+
+  var slotFeelingsHtml = g.droppedFeelings.length === 0
+    ? '<div style="font-size:12px; color:var(--ink-sub); padding:18px 6px;">가운데 느낌 카드를<br><strong>이곳으로 드래그(또는 클릭)</strong>하세요<br>(최대 3장)</div>'
+    : '<div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">' +
+        g.droppedFeelings.map(function(c) { return buildGrokCardHtml(c, 'feeling', true, true); }).join('') +
+      '</div>';
+
+  var slotNeedsHtml = g.droppedNeeds.length === 0
+    ? '<div style="font-size:12px; color:var(--ink-sub); padding:18px 6px;">가운데 욕구 카드를<br><strong>이곳으로 드래그(또는 클릭)</strong>하세요<br>(최대 3장)</div>'
+    : '<div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">' +
+        g.droppedNeeds.map(function(c) { return buildGrokCardHtml(c, 'need', true, true); }).join('') +
+      '</div>';
+
+  panel.innerHTML =
+    '<div class="grok-drop-zone" ondragover="handleGrokDragOver(event, this)" ondragleave="handleGrokDragLeave(this)" ondrop="handleGrokDrop(event, \'feeling\', this)">' +
+      '<div class="grok-zone-title">💚 [느낌 카드 놓는 곳] (' + g.droppedFeelings.length + '/3장)</div>' +
+      slotFeelingsHtml +
+      '<div class="grok-prompt-line">\'<u>' + escapeHtml(latestF) + '</u>\' 느끼세요?</div>' +
+    '</div>' +
+
+    '<div class="grok-drop-zone need-zone" ondragover="handleGrokDragOver(event, this)" ondragleave="handleGrokDragLeave(this)" ondrop="handleGrokDrop(event, \'need\', this)">' +
+      '<div class="grok-zone-title">🌍 [욕구 카드 놓는 곳] (' + g.droppedNeeds.length + '/3장)</div>' +
+      slotNeedsHtml +
+      '<div class="grok-prompt-line">\'<u>' + escapeHtml(latestN) + '</u>\'가 중요/필요/원하세요?</div>' +
+    '</div>';
+}
+
+function renderGrokGameWorkspace() {
+  var ws = document.getElementById('workspace');
+  if (!ws || !state.currentUser) return;
+  var g = state.grokGame;
+
+  renderGrokRightDropPanel();
+
+  var filteredFeelings = filterGrokCardDeck(GROK_FEELING_CARDS, g.feelingFilter);
+  var filteredNeeds = filterGrokCardDeck(GROK_NEED_CARDS, g.needFilter);
+
+  var feelingCardsHtml = filteredFeelings.map(function(c) {
+    var isSel = g.droppedFeelings.some(function(s) { return s.num === c.num; });
+    return buildGrokCardHtml(c, 'feeling', isSel, false);
+  }).join('');
+
+  var needCardsHtml = filteredNeeds.map(function(c) {
+    var isSel = g.droppedNeeds.some(function(s) { return s.num === c.num; });
+    return buildGrokCardHtml(c, 'need', isSel, false);
+  }).join('');
+
+  var historyHtml = '';
+  if (g.history.length > 0) {
+    historyHtml = '<div style="background:var(--sage-cream); border:1.5px solid var(--sage-border); border-radius:14px; padding:14px 16px;">' +
+      '<div style="font-size:13px; font-weight:800; color:var(--ink-main); margin-bottom:8px;">📋 이전 라운드 GROK 카드 공감 기록 (' + g.history.length + '회 완료)</div>' +
+      '<div style="display:flex; flex-direction:column; gap:6px; max-height:150px; overflow-y:auto;">' +
+        g.history.map(function(h) {
+          return '<div style="background:var(--sage-surface); border:1px solid var(--sage-border); border-radius:9px; padding:8px 12px; font-size:12.5px;">' +
+            '<strong>[' + h.round + '라운드]</strong> 느낌 카드: <span style="color:var(--sage-700); font-weight:800;">' + (h.feelings.join(', ') || '미선택') + '</span> · ' +
+            '욕구 카드: <span style="color:#264859; font-weight:800;">' + (h.needs.join(', ') || '미선택') + '</span>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+    '</div>';
+  }
+
+  ws.innerHTML =
+    '<div class="ws-header">' +
+      '<div class="ws-meta">' +
+        '<span class="part-pill" style="background:var(--amber-50); color:var(--amber-800); border:1px solid var(--amber-200);">🃏 GROK 공감 카드 게임 · 제 ' + g.round + ' 라운드</span>' +
+        '<button type="button" onclick="resetGrokGameRound()" class="btn btn-forest btn-lg">🔄 반복 연습하기 (다음 사람 이야기)</button>' +
+      '</div>' +
+      '<h2 class="ws-title">GROK 느낌 · 욕구 카드 추측 게임 (드래그 앤 드롭)</h2>' +
+      '<p class="ws-subtitle" style="margin-bottom:0;">이야기를 들은 뒤 아래 <strong>느낌 카드 60장</strong>과 <strong>욕구 카드 60장</strong>을 오른쪽 고정 칸으로 끌어다 놓으세요(카드 클릭도 가능).</p>' +
+    '</div>' +
+
+    '<div class="ws-body">' +
+      '<div class="grok-deck-section">' +
+        '<div class="grok-deck-header">' +
+          '<h3 id="grokFeelingCountText" style="font-size:15.5px; font-weight:800; color:var(--sage-800);">💚 GROK 느낌 단어 카드 (' + filteredFeelings.length + ' / 60장)</h3>' +
+          '<input type="text" value="' + escapeHtml(g.feelingFilter) + '" oninput="filterGrokDeck(\'feeling\', this.value)" placeholder="번호(예: 1) 또는 느낌 단어 검색..." style="padding:6px 12px; border:1.5px solid var(--sage-border); border-radius:999px; font-size:12.5px; width:215px; background:var(--sage-surface);" />' +
+        '</div>' +
+        '<div id="grokFeelingGrid" class="grok-deck-grid">' + feelingCardsHtml + '</div>' +
+      '</div>' +
+
+      '<div class="grok-deck-section">' +
+        '<div class="grok-deck-header">' +
+          '<h3 id="grokNeedCountText" style="font-size:15.5px; font-weight:800; color:#264859;">🌍 GROK 욕구 단어 카드 (' + filteredNeeds.length + ' / 60장)</h3>' +
+          '<input type="text" value="' + escapeHtml(g.needFilter) + '" oninput="filterGrokDeck(\'need\', this.value)" placeholder="번호(예: 1) 또는 욕구 단어 검색..." style="padding:6px 12px; border:1.5px solid var(--sage-border); border-radius:999px; font-size:12.5px; width:215px; background:var(--sage-surface);" />' +
+        '</div>' +
+        '<div id="grokNeedGrid" class="grok-deck-grid">' + needCardsHtml + '</div>' +
+      '</div>' +
+
+      historyHtml +
+    '</div>';
+}
 
 // =========================================================================
 // 5. 서버 양방향 이중 통신 브릿지 & 리치 HTML 안전 처리 헬퍼
@@ -1566,7 +2760,7 @@ function isUserActivelyTyping() {
   if (active && (active.tagName === 'TEXTAREA' || active.tagName === 'INPUT' || active.isContentEditable)) {
     return true;
   }
-  if (state.editingMasterNote[state.currentChapter] || state.isUploadingMedia || state.isWritingNewBoardPost || !!state.editingBoardPost) {
+  if (state.editingMasterNote[state.currentChapter] || state.isUploadingMedia || state.isWritingNewBoardPost || !!state.editingBoardPost || !!state.editingFreePost) {
     return true;
   }
   return false;
@@ -1655,6 +2849,64 @@ function callBackendServer(gasMethodName, gasArgsArray, postBodyObj) {
 }
 
 // =========================================================================
+// 5-1. 게시판/노트 내 업로드된 이미지 크기 조절(25% / 50% / 75% / 100%) 헬퍼
+// =========================================================================
+var activeResizableImg = null;
+
+window.handleEditorImageClick = function(ev, editorId) {
+  var t = ev.target;
+  var ed = document.getElementById(editorId);
+  if (!ed) return;
+
+  ed.querySelectorAll('img.img-selected').forEach(function(im) {
+    im.classList.remove('img-selected');
+  });
+
+  if (t && t.tagName === 'IMG') {
+    activeResizableImg = t;
+    t.classList.add('img-selected');
+    var bar = document.getElementById('imgResizeBar_' + editorId);
+    if (bar) bar.style.display = 'flex';
+  } else {
+    activeResizableImg = null;
+    var bar2 = document.getElementById('imgResizeBar_' + editorId);
+    if (bar2) bar2.style.display = 'none';
+  }
+};
+
+window.resizeSelectedEditorImg = function(editorId, widthPct) {
+  var ed = document.getElementById(editorId);
+  if (!ed) return;
+  var targetImg = activeResizableImg || ed.querySelector('img.img-selected') || ed.querySelector('img:last-of-type');
+  if (!targetImg) {
+    alert("크기를 조절할 이미지를 먼저 클릭해 선택해 주세요.");
+    return;
+  }
+  targetImg.style.width = widthPct;
+  targetImg.style.maxWidth = '100%';
+  targetImg.style.height = 'auto';
+
+  if (editorId === 'boardPostRichEditor' && state.editingBoardPost) {
+    state.editingBoardPost.contentHtml = ed.innerHTML;
+  } else if (editorId === 'freePostRichEditor' && state.editingFreePost) {
+    state.editingFreePost.contentHtml = ed.innerHTML;
+  } else if (editorId.indexOf('masterRichEditor_') === 0) {
+    var chId = parseInt(editorId.replace('masterRichEditor_', ''), 10);
+    if (!isNaN(chId)) state.draftMasterNotes[chId] = ed.innerHTML;
+  }
+};
+
+function buildImgResizeToolbarHtml(editorId) {
+  return '<div id="imgResizeBar_' + editorId + '" class="img-resize-bar" style="display:none;">' +
+    '<span>🖼️ <strong>선택한 이미지 크기 조절:</strong></span>' +
+    '<button type="button" class="btn btn-xs" onclick="resizeSelectedEditorImg(\'' + editorId + '\', \'25%\')">작게 (25%)</button>' +
+    '<button type="button" class="btn btn-xs" onclick="resizeSelectedEditorImg(\'' + editorId + '\', \'50%\')">중간 (50%)</button>' +
+    '<button type="button" class="btn btn-xs" onclick="resizeSelectedEditorImg(\'' + editorId + '\', \'75%\')">크게 (75%)</button>' +
+    '<button type="button" class="btn btn-xs" onclick="resizeSelectedEditorImg(\'' + editorId + '\', \'100%\')">전체폭 (100%)</button>' +
+  '</div>';
+}
+
+// =========================================================================
 // 6. 회원가입 / 로그인 / 로그아웃 처리
 // =========================================================================
 window.switchAuthMode = function(mode) {
@@ -1727,6 +2979,8 @@ window.logoutUser = function() {
   state.currentResourceChapterId = '';
   state.editingBoardPost = null;
   state.isWritingNewBoardPost = false;
+  state.freePosts = [];
+  state.editingFreePost = null;
   state.draftMasterNotes = {};
   state.editingMasterNote = {};
   state.expandedLearnerIds = {};
@@ -1767,29 +3021,32 @@ function renderAuthOrApp() {
   var celebEl = document.getElementById('celebrationBanner');
 
   if (!state.currentUser) {
-    authEl.style.display = 'flex';
+    authEl.style.display = 'grid';
     mainEl.style.display = 'none';
     bannerEl.style.display = 'none';
     if (celebEl) celebEl.style.display = 'none';
     updateHeaderUI();
+    renderGuestGameBoard();
     return;
   }
 
   authEl.style.display = 'none';
   mainEl.style.display = 'grid';
+  mainEl.className = (state.partFilter === 'grok') ? 'grok-3col' : '';
   bannerEl.style.display = 'flex';
 
   var isMaster = isCurrentUserMaster();
   var roleEl = document.getElementById('roleBadge');
   if (roleEl) {
     roleEl.innerHTML = isMaster
-      ? '<span class="role-badge-master">👑 MASTER 관리자 (책노트 · 비폭력 대화 자료실 챕터/게시판 · 진도 조회)</span>'
-      : '<span class="role-badge-viewer">🌿 일반 학습자 (마스터 책 노트 · 비폭력 대화 자료실 열람 · 순차 학습)</span>';
+      ? '<span class="role-badge-master">👑 MASTER 관리자 (책노트 · 자료실 · 자유게시판 · 감정·욕구 익히기 · GROK 게임)</span>'
+      : '<span class="role-badge-viewer">🌿 일반 학습자 (순차 학습 · 자료실 · 자유게시판 · 감정·욕구 익히기 · GROK 게임)</span>';
   }
   var devEl = document.getElementById('deviceBadge');
   if (devEl) devEl.textContent = state.currentUser.displayName + "(" + state.currentUser.userId + ") · " + getDeviceLabel();
 
   updateHeaderUI();
+  updateBottomToolsBar();
   renderSidebar();
   renderWorkspace();
   checkCompletionAndCertificate(false);
@@ -1819,12 +3076,14 @@ window.loadFromServer = function(showAlert, isSilentBackground) {
         JSON.stringify(state.mediaLibrary) +
         JSON.stringify(state.resourceChapters) +
         JSON.stringify(state.resourcePostsByChapter) +
+        JSON.stringify(state.freePosts) +
         JSON.stringify(state.chapterScores);
 
       state.masterBookNotes = res.masterNotes || {};
       state.mediaLibrary = res.mediaLibrary || {};
       state.resourceChapters = res.resourceChapters || [];
       state.resourcePostsByChapter = res.resourcePostsByChapter || {};
+      state.freePosts = res.freePosts || [];
 
       if (state.resourceChapters.length > 0) {
         var exists = state.resourceChapters.some(function(c) { return c.id === state.currentResourceChapterId; });
@@ -1843,11 +3102,15 @@ window.loadFromServer = function(showAlert, isSilentBackground) {
         JSON.stringify(state.mediaLibrary) +
         JSON.stringify(state.resourceChapters) +
         JSON.stringify(state.resourcePostsByChapter) +
+        JSON.stringify(state.freePosts) +
         JSON.stringify(state.chapterScores);
 
       if (prevSnapshot !== nextSnapshot || !isSilentBackground) {
         renderSidebar();
-        if (!isUserActivelyTyping()) {
+        // '감정과 욕구 익히기(learn)', 'GROK 게임(grok)', '이수증 조회(certificate)' 화면을 보고 있을 때는
+        // 백그라운드 동기화로 인해 화면이 다시 그려지며 스크롤이 위로 올라가지 않도록 보호
+        var isLocalInteractiveView = (state.partFilter === 'learn' || state.partFilter === 'grok' || state.partFilter === 'certificate');
+        if (!isUserActivelyTyping() && !(isSilentBackground && isLocalInteractiveView)) {
           renderWorkspace();
         }
         checkCompletionAndCertificate(false);
@@ -1855,12 +3118,9 @@ window.loadFromServer = function(showAlert, isSilentBackground) {
 
       var masterCnt = Object.keys(state.masterBookNotes).length;
       var resChCnt = state.resourceChapters.length;
-      if (isCurrentUserMaster()) {
-        setSyncStatus("✓ 실시간 동기화됨 (책노트 " + masterCnt + "장 · 자료챕터 " + resChCnt + "개)", "#244536");
-        if (showAlert) alert("실시간 동기화 완료!\n- 마스터 책 노트: " + masterCnt + "장\n- 비폭력 대화 자료 챕터: " + resChCnt + "개");
-      } else {
-        setSyncStatus("✓ 실시간 동기화됨 (책노트 " + masterCnt + "장 · 자료챕터 " + resChCnt + "개)", "#244536");
-        if (showAlert) alert("최신 책 노트와 비폭력 대화 자료실을 불러왔습니다.");
+      setSyncStatus("✓ 실시간 동기화됨 (책노트 " + masterCnt + "장 · 자료챕터 " + resChCnt + "개 · 자유게시판 " + state.freePosts.length + "건)", "#244536");
+      if (showAlert) {
+        alert("실시간 동기화 완료!\n- 마스터 책 노트: " + masterCnt + "장\n- 비폭력 대화 자료 챕터: " + resChCnt + "개\n- 자유게시판 게시글: " + state.freePosts.length + "건");
       }
     } else if (!isSilentBackground) {
       setSyncStatus("❌ 동기화 오류: " + (res && res.message ? res.message : ""), "#7f2d2d");
@@ -1873,7 +3133,6 @@ window.loadFromServer = function(showAlert, isSilentBackground) {
   });
 };
 
-// --- [마스터 전용] 비폭력 대화 자료 챕터 추가 · 수정 · 삭제 ---
 window.addResourceChapter = function() {
   if (!isCurrentUserMaster()) return;
   var title = prompt("새로 추가할 '비폭력 대화 자료' 챕터 제목을 입력하세요:\n(예: 1. 기린의 춤 실전 사례집, 2. 수업 활동지 및 워크시트)");
@@ -1969,13 +3228,416 @@ window.selectResourceChapter = function(chapterId) {
   state.currentResourceChapterId = chapterId;
   state.isWritingNewBoardPost = false;
   state.editingBoardPost = null;
+  var mainEl = document.getElementById('mainApp');
+  if (mainEl) mainEl.className = '';
   renderSidebar();
   renderWorkspace();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
 // =========================================================================
-// 7-1. [비폭력 대화 자료실] 우측 게시판 글 작성 · 수정 · 저장 · 삭제 & 미디어 삽입
+// 7-1. [자유게시판] 글 작성 · 수정 · 삭제 · 공지사항 누적 고정 · 비밀글
+// =========================================================================
+window.startNewFreePost = function(asNotice) {
+  if (!state.currentUser) return;
+  var isMaster = isCurrentUserMaster();
+  state.editingFreePost = {
+    postId: '',
+    title: '',
+    contentHtml: '',
+    isNotice: isMaster && !!asNotice,
+    isSecret: false
+  };
+  renderWorkspace();
+  setTimeout(function() {
+    var titleEl = document.getElementById('freePostTitleInput');
+    if (titleEl) titleEl.focus();
+  }, 50);
+};
+
+window.startEditFreePost = function(postId) {
+  if (!state.currentUser) return;
+  var found = state.freePosts.find(function(p) { return p.postId === postId; });
+  if (!found || !found.canRead) return;
+
+  var isMaster = isCurrentUserMaster();
+  var isOwner = (String(found.authorId).toLowerCase() === String(state.currentUser.userId).toLowerCase());
+  if (!isMaster && !isOwner) return;
+
+  state.editingFreePost = {
+    postId: found.postId,
+    title: found.title,
+    contentHtml: formatBookNoteDisplayHtml(found.contentHtml),
+    isNotice: !!found.isNotice,
+    isSecret: !!found.isSecret
+  };
+  renderWorkspace();
+  setTimeout(function() {
+    var titleEl = document.getElementById('freePostTitleInput');
+    if (titleEl) titleEl.focus();
+  }, 50);
+};
+
+window.cancelFreePostEdit = function() {
+  state.editingFreePost = null;
+  renderWorkspace();
+};
+
+window.handleFreePostTitleInput = function(val) {
+  if (state.editingFreePost) state.editingFreePost.title = val;
+};
+
+window.handleFreePostRichInput = function() {
+  var ed = document.getElementById('freePostRichEditor');
+  if (ed && state.editingFreePost) {
+    state.editingFreePost.contentHtml = ed.innerHTML;
+  }
+};
+
+window.toggleFreePostOption = function(optKey, checked) {
+  if (!state.editingFreePost) return;
+  if (optKey === 'isNotice') {
+    state.editingFreePost.isNotice = checked;
+    if (checked) state.editingFreePost.isSecret = false;
+  } else if (optKey === 'isSecret') {
+    state.editingFreePost.isSecret = checked;
+    if (checked) state.editingFreePost.isNotice = false;
+  }
+  renderWorkspace();
+};
+
+window.execFreeRichCmd = function(cmd, val) {
+  var ed = document.getElementById('freePostRichEditor');
+  if (!ed) return;
+  ed.focus();
+  try {
+    document.execCommand('styleWithCSS', false, true);
+  } catch (e) {}
+  document.execCommand(cmd, false, val || null);
+  if (state.editingFreePost) {
+    state.editingFreePost.contentHtml = ed.innerHTML;
+  }
+};
+
+window.saveFreePost = function() {
+  if (!state.currentUser || !state.editingFreePost) return;
+  var titleEl = document.getElementById('freePostTitleInput');
+  var edEl = document.getElementById('freePostRichEditor');
+  var title = (titleEl ? titleEl.value : state.editingFreePost.title).trim();
+  var contentHtml = edEl ? edEl.innerHTML : state.editingFreePost.contentHtml;
+  var plainCheck = contentHtml.replace(/<[^>]*>/g, '').trim();
+
+  if (!title) {
+    alert("제목을 입력해 주세요.");
+    if (titleEl) titleEl.focus();
+    return;
+  }
+  if (!plainCheck) {
+    alert("내용을 입력해 주세요.");
+    if (edEl) edEl.focus();
+    return;
+  }
+
+  state.isSavingFreePost = true;
+  renderWorkspace();
+  setSyncStatus("⏳ 자유게시판 글 저장 중...", "#d97706");
+
+  var payload = {
+    actorUserId: state.currentUser.userId,
+    postId: state.editingFreePost.postId || '',
+    title: title,
+    contentHtml: contentHtml,
+    authorName: state.currentUser.displayName,
+    isNotice: isCurrentUserMaster() && !!state.editingFreePost.isNotice,
+    isSecret: !!state.editingFreePost.isSecret,
+    deviceInfo: getDeviceLabel()
+  };
+
+  callBackendServer('saveFreeBoardPost', [payload], { action: 'saveFreePost', payload: payload })
+    .then(function(res) {
+      state.isSavingFreePost = false;
+      if (res && res.status === 'SUCCESS' && res.post) {
+        var idx = state.freePosts.findIndex(function(p) { return p.postId === res.post.postId; });
+        if (idx >= 0) {
+          state.freePosts[idx] = res.post;
+        } else {
+          state.freePosts.unshift(res.post);
+        }
+        state.editingFreePost = null;
+        setSyncStatus("✓ 자유게시판 저장 완료", "#244536");
+        renderSidebar();
+        renderWorkspace();
+      } else {
+        setSyncStatus("❌ 저장 실패: " + (res && res.message ? res.message : ""), "#7f2d2d");
+        alert("저장 실패: " + (res && res.message ? res.message : ""));
+        renderWorkspace();
+      }
+    })
+    .catch(function(err) {
+      state.isSavingFreePost = false;
+      setSyncStatus("❌ 통신 오류 (" + err.message + ")", "#7f2d2d");
+      alert("저장 중 오류가 발생했습니다: " + err.message);
+      renderWorkspace();
+    });
+};
+
+window.deleteFreePost = function(postId) {
+  if (!state.currentUser) return;
+  var target = state.freePosts.find(function(p) { return p.postId === postId; });
+  if (!target) return;
+  if (!confirm("'" + target.title + "' 게시글을 삭제하시겠습니까?")) return;
+
+  state.freePosts = state.freePosts.filter(function(p) { return p.postId !== postId; });
+  if (state.editingFreePost && state.editingFreePost.postId === postId) {
+    state.editingFreePost = null;
+  }
+  renderSidebar();
+  renderWorkspace();
+  setSyncStatus("⏳ 게시글 삭제 중...", "#d97706");
+
+  var payload = { actorUserId: state.currentUser.userId, postId: postId };
+  callBackendServer('deleteFreeBoardPost', [payload], { action: 'deleteFreePost', payload: payload })
+    .then(function(res) {
+      if (res && res.status === 'SUCCESS') {
+        setSyncStatus("✓ 게시글 삭제 완료", "#244536");
+      } else {
+        alert("삭제 오류: " + (res && res.message ? res.message : ""));
+      }
+    })
+    .catch(function() { setSyncStatus("❌ 삭제 통신 오류", "#7f2d2d"); });
+};
+
+function renderFreeBoardWorkspace() {
+  var ws = document.getElementById('workspace');
+  if (!ws || !state.currentUser) return;
+  var isMaster = isCurrentUserMaster();
+  var myId = String(state.currentUser.userId).toLowerCase();
+
+  var notices = state.freePosts.filter(function(p) { return !!p.isNotice; });
+  var normalPosts = state.freePosts.filter(function(p) { return !p.isNotice; });
+
+  var editorHtml = '';
+  if (state.editingFreePost) {
+    var isEdit = !!state.editingFreePost.postId;
+    var saveLabel = state.isSavingFreePost ? '⏳ 저장 중...' : (isEdit ? '💾 수정 내용 저장하기' : '💾 게시글 등록하기');
+
+    var optChecksHtml = '';
+    if (isMaster) {
+      optChecksHtml =
+        '<label class="toggle-pill" style="background:var(--amber-50); border-color:var(--amber-200); color:var(--amber-800);">' +
+          '<input type="checkbox" ' + (state.editingFreePost.isNotice ? 'checked' : '') + ' onchange="toggleFreePostOption(\'isNotice\', this.checked)">' +
+          '<span>📌 공지사항으로 상단 고정</span>' +
+        '</label>' +
+        '<label class="toggle-pill">' +
+          '<input type="checkbox" ' + (state.editingFreePost.isSecret ? 'checked' : '') + ' onchange="toggleFreePostOption(\'isSecret\', this.checked)">' +
+          '<span>🔒 비밀글</span>' +
+        '</label>';
+    } else {
+      optChecksHtml =
+        '<label class="toggle-pill" style="background:var(--blue-50); border-color:var(--blue-200); color:var(--blue-800);">' +
+          '<input type="checkbox" ' + (state.editingFreePost.isSecret ? 'checked' : '') + ' onchange="toggleFreePostOption(\'isSecret\', this.checked)">' +
+          '<span>🔒 비밀글로 작성 (작성자와 마스터만 열람 가능)</span>' +
+        '</label>';
+    }
+
+    var toolbarHtml =
+      '<div class="rich-toolbar">' +
+        '<select class="tb-select" onchange="execFreeRichCmd(\'fontName\', this.value)" title="글씨체 선택">' +
+          '<option value="Noto Sans KR, sans-serif">기본 고딕체</option>' +
+          '<option value="Gowun Batang, serif">고운 바탕체(명조)</option>' +
+          '<option value="Gowun Dodum, sans-serif">고운 돋움체</option>' +
+          '<option value="Nanum Pen Script, cursive">나눔 손글씨체</option>' +
+        '</select>' +
+        '<select class="tb-select" onchange="execFreeRichCmd(\'fontSize\', this.value)" title="글자 크기">' +
+          '<option value="3">보통 크기</option>' +
+          '<option value="2">작게</option>' +
+          '<option value="4">조금 크게</option>' +
+          '<option value="5">제목 크기</option>' +
+        '</select>' +
+        '<span class="tb-sep"></span>' +
+        '<button type="button" class="tb-btn" onclick="execFreeRichCmd(\'bold\')" title="진하게"><strong>B</strong></button>' +
+        '<button type="button" class="tb-btn" onclick="execFreeRichCmd(\'italic\')" title="기울임"><em>I</em></button>' +
+        '<button type="button" class="tb-btn" onclick="execFreeRichCmd(\'underline\')" title="밑줄"><u>U</u></button>' +
+        '<span class="tb-sep"></span>' +
+        '<label class="tb-color-label" title="글자 색상">가<input type="color" value="#1f2d27" onchange="execFreeRichCmd(\'foreColor\', this.value)"></label>' +
+        '<label class="tb-color-label" title="형광펜 배경색">형광<input type="color" value="#fef08a" onchange="execFreeRichCmd(\'hiliteColor\', this.value)"></label>' +
+      '</div>';
+
+    editorHtml =
+      '<div class="board-editor-card">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">' +
+          '<strong style="font-size:14.5px; color:var(--moss-800);">' + (isEdit ? '✏️ 게시글 수정하기' : '✍️ 새 게시글 작성하기') + '</strong>' +
+          '<div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">' + optChecksHtml +
+            '<button type="button" onclick="cancelFreePostEdit()" class="btn btn-sm">닫기 ✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<div style="margin-bottom:10px;">' +
+          '<input type="text" id="freePostTitleInput" class="board-title-input" value="' + escapeHtml(state.editingFreePost.title) + '" oninput="handleFreePostTitleInput(this.value)" placeholder="제목을 입력하세요..." />' +
+        '</div>' +
+        toolbarHtml +
+        '<div id="freePostRichEditor" class="rich-editor-area" contenteditable="true" oninput="handleFreePostRichInput()" data-placeholder="비폭력 대화 연습 소감, 질문, 나눔 이야기를 자유롭게 작성해 주세요...">' + (state.editingFreePost.contentHtml || '') + '</div>' +
+        '<div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">' +
+          '<button type="button" onclick="cancelFreePostEdit()" class="btn">취소</button>' +
+          '<button type="button" onclick="saveFreePost()" class="btn btn-primary" ' + (state.isSavingFreePost ? 'disabled' : '') + '>' + saveLabel + '</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderPostCard(p, numBadge) {
+    var isOwner = (String(p.authorId).toLowerCase() === myId);
+    var canManage = isMaster || isOwner;
+    var cardCls = 'board-post-card' + (p.isNotice ? ' notice-card' : (p.isSecret ? ' secret-card' : ''));
+    var badgeHtml = p.isNotice
+      ? '<span class="notice-pill">📌 공지사항</span>'
+      : (p.isSecret ? '<span class="secret-pill">🔒 비밀글</span>' : '<span style="color:var(--sage-600); font-weight:800;">#' + numBadge + '</span>');
+
+    var actionBtns = canManage && p.canRead
+      ? '<div style="display:flex; gap:5px;">' +
+          '<button type="button" onclick="startEditFreePost(\'' + escapeHtml(p.postId) + '\')" class="btn btn-amber-soft btn-sm">✏️ 수정</button>' +
+          '<button type="button" onclick="deleteFreePost(\'' + escapeHtml(p.postId) + '\')" class="btn btn-danger-soft btn-sm">삭제</button>' +
+        '</div>'
+      : '';
+
+    var timeInfo = p.updatedAt && p.updatedAt !== p.createdAt ? (p.updatedAt + ' 수정됨') : (p.createdAt || '');
+    var bodyHtml = p.canRead
+      ? '<div class="board-post-body">' + formatBookNoteDisplayHtml(p.contentHtml) + '</div>'
+      : '<div class="board-post-body" style="color:var(--ink-sub); font-style:italic;">🔒 비공개 게시글입니다. 작성자 본인과 마스터만 내용을 확인할 수 있습니다.</div>';
+
+    return '<article class="' + cardCls + '">' +
+      '<div class="board-post-head">' +
+        '<div>' +
+          '<div class="board-post-title">' + badgeHtml + '<span>' + escapeHtml(p.title) + '</span></div>' +
+          '<div class="board-post-meta">작성자: ' + escapeHtml(p.authorName) + ' (' + escapeHtml(p.authorId) + ') · ' + escapeHtml(timeInfo) + (p.device ? ' · ' + escapeHtml(p.device) : '') + '</div>' +
+        '</div>' +
+        actionBtns +
+      '</div>' +
+      bodyHtml +
+    '</article>';
+  }
+
+  var listHtml = '';
+  if (notices.length === 0 && normalPosts.length === 0) {
+    listHtml = '<div style="text-align:center; padding:36px 16px; background:var(--sage-surface); border:1.5px dashed var(--sage-border); border-radius:16px; color:var(--ink-sub); font-size:13.5px;">' +
+      '아직 등록된 게시글이 없습니다. 첫 번째 글을 남겨보세요!' +
+    '</div>';
+  } else {
+    var noticeCardsHtml = notices.map(function(n) { return renderPostCard(n, '공지'); }).join('');
+    var normalCardsHtml = normalPosts.map(function(p, idx) { return renderPostCard(p, normalPosts.length - idx); }).join('');
+    listHtml = '<div class="board-post-list">' + noticeCardsHtml + normalCardsHtml + '</div>';
+  }
+
+  var headerBtns = '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+    (isMaster && !state.editingFreePost ? '<button type="button" onclick="startNewFreePost(true)" class="btn btn-amber-soft">📌 공지사항 등록</button>' : '') +
+    (!state.editingFreePost ? '<button type="button" onclick="startNewFreePost(false)" class="btn btn-forest">✍️ 자유글 쓰기</button>' : '') +
+    '<button type="button" onclick="loadFromServer(false, false)" class="btn btn-sage-soft btn-sm">🔄 새로고침</button>' +
+  '</div>';
+
+  ws.innerHTML =
+    '<div class="ws-header">' +
+      '<div class="ws-meta">' +
+        '<span class="part-pill" style="background:var(--blue-50); color:var(--blue-800); border:1px solid var(--blue-200);">💬 NVC 자유게시판 (공지 ' + notices.length + '건 · 일반 ' + normalPosts.length + '건)</span>' +
+        headerBtns +
+      '</div>' +
+      '<h2 class="ws-title">자유게시판 · 소통과 나눔</h2>' +
+      '<p class="ws-subtitle" style="margin-bottom:0;">학습 소감, 질문, 일상 대화 연습 경험을 자유롭게 나누는 공간입니다. 비밀글 설정 시 작성자와 마스터만 열람할 수 있습니다.</p>' +
+    '</div>' +
+    '<div class="ws-body">' +
+      editorHtml +
+      listHtml +
+    '</div>';
+}
+
+// =========================================================================
+// 7-2. [이수증 조회] 오른쪽 창 전용 이수증 조회 · 출력 · JPG/PDF 다운로드
+// =========================================================================
+function buildCertificateCardHtml() {
+  var totalSum = 0;
+  for (var i = 1; i <= 14; i++) totalSum += (state.chapterScores[i] || 0);
+  var avgScore = Math.round(totalSum / 14);
+  var today = new Date();
+  var dateStr = today.getFullYear() + '년 ' + (today.getMonth() + 1) + '월 ' + today.getDate() + '일';
+  var certNo = 'NVC-' + today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + String(today.getDate()).padStart(2, '0') + '-' + state.currentUser.userId.toUpperCase();
+
+  return '<div id="certificatePrintArea" class="cert-frame">' +
+    '<div class="cert-badge-top">CERTIFICATE OF NVC MASTERY · 제 ' + escapeHtml(certNo) + ' 호</div>' +
+    '<div class="cert-main-title">NVC 마스터 인증서</div>' +
+    '<div class="cert-sub-title">NONVIOLENT COMMUNICATION MASTERY ACADEMY (CHAPTERS 1–14)</div>' +
+    '<div class="cert-recipient">성명: ' + escapeHtml(state.currentUser.displayName) + ' (' + escapeHtml(state.currentUser.userId) + ')</div>' +
+    '<div class="cert-body-text">' +
+      '위 사람은 <strong>NVC 마스터리 아카데미</strong>의 비폭력 대화 워크북 제1장(마음으로 주기)부터 제14장(NVC로 감사 표현하기)까지 전 과정을 성실히 이수하고, ' +
+      '관찰·느낌·욕구·부탁의 4요소 및 공감적 경청과 갈등 중재 역량 기준을 모두 통과하였으므로 <strong>NVC 마스터</strong> 자격을 인증합니다.' +
+    '</div>' +
+    '<div class="cert-stats-pill">' +
+      '<span>📚 이수 과정: 제1장 ~ 제14장 (14/14장 완주)</span>' +
+      '<span>⭐ 종합 평균 성취도: ' + avgScore + '점 / 100점</span>' +
+    '</div>' +
+    '<div class="cert-footer">' +
+      '<div>발급일자: ' + dateStr + '</div>' +
+      '<div style="margin-top:8px; font-size:15px; font-weight:800; color:var(--sage-800);">' +
+        'NVC 마스터리 아카데미 아카데미장 (마스터 안샘) <span class="cert-seal">NVC<br>인증인</span>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderCertificateWorkspace() {
+  var ws = document.getElementById('workspace');
+  if (!ws || !state.currentUser) return;
+
+  var completed = isAll14ChaptersCompleted();
+  var passedCount = CHAPTERS.filter(function(c) { return (state.chapterScores[c.id] || 0) >= 80; }).length;
+  var totalSum = 0;
+  for (var i = 1; i <= 14; i++) totalSum += (state.chapterScores[i] || 0);
+  var avgScore = Math.round(totalSum / 14);
+
+  var statusGridHtml = '<div class="ch-mini-grid" style="border:1.5px solid var(--sage-border); border-radius:14px; padding:12px;">' +
+    CHAPTERS.map(function(c) {
+      var sc = state.chapterScores[c.id] || 0;
+      var cls = 'ch-mini-cell' + (sc >= 80 ? ' pass' : (sc > 0 ? ' started' : ''));
+      return '<div class="' + cls + '" style="cursor:pointer;" onclick="selectChapter(' + c.id + ')"><div>제' + c.id + '장</div><div>' + sc + '점 ' + (sc >= 80 ? '✅' : '') + '</div></div>';
+    }).join('') +
+  '</div>';
+
+  if (completed) {
+    ws.innerHTML =
+      '<div class="ws-header">' +
+        '<div class="ws-meta">' +
+          '<span class="part-pill" style="background:#d1fae5; color:#065f46;">🏆 전 과정 수료 완료 (14/14장)</span>' +
+          '<div style="display:flex; gap:7px; flex-wrap:wrap;">' +
+            '<button type="button" onclick="printCertificatePdf()" class="btn btn-primary">🖨️ 인쇄 / PDF 다운로드</button>' +
+            '<button type="button" onclick="downloadCertificateJpg()" class="btn btn-amber-soft">🖼️ JPG 이미지 다운로드</button>' +
+          '</div>' +
+        '</div>' +
+        '<h2 class="ws-title">NVC 마스터 이수증 조회 및 발급</h2>' +
+        '<p class="ws-subtitle" style="margin-bottom:0;">1장부터 14장까지 모든 과정을 80점 이상으로 수료하여 공식 이수증이 발급되었습니다.</p>' +
+      '</div>' +
+      '<div class="ws-body">' +
+        buildCertificateCardHtml() +
+        '<div><h3 class="section-heading" style="font-size:14px;">📊 장별 이수 점수 내역 (평균 ' + avgScore + '점)</h3>' + statusGridHtml + '</div>' +
+      '</div>';
+  } else {
+    var remaining = CHAPTERS.filter(function(c) { return (state.chapterScores[c.id] || 0) < 80; })
+      .map(function(c) { return '제' + c.id + '장(' + (state.chapterScores[c.id] || 0) + '점)'; }).join(', ');
+
+    ws.innerHTML =
+      '<div class="ws-header">' +
+        '<div class="ws-meta"><span class="part-pill">🏆 이수증 조회 (현재 수료 ' + passedCount + ' / 14장)</span></div>' +
+        '<h2 class="ws-title">NVC 마스터 이수증 조회</h2>' +
+        '<p class="ws-subtitle" style="margin-bottom:0;">제1장부터 제14장까지 <strong>모든 장을 80점 이상으로 이수</strong>하면 이곳에서 이수증 조회·출력 및 JPG·PDF 다운로드가 활성화됩니다.</p>' +
+      '</div>' +
+      '<div class="ws-body">' +
+        '<div style="background:var(--amber-50); border:1.5px solid var(--amber-200); border-radius:16px; padding:22px; text-align:center;">' +
+          '<div style="font-size:28px; margin-bottom:8px;">🎓</div>' +
+          '<div style="font-size:16px; font-weight:800; color:var(--amber-800); margin-bottom:6px;">아직 전 과정 이수가 완료되지 않았습니다 (수료 ' + passedCount + '/14장)</div>' +
+          '<p style="font-size:13px; color:var(--ink-main); line-height:1.7;">남은 미수료 장: <strong>' + escapeHtml(remaining) + '</strong></p>' +
+        '</div>' +
+        '<div><h3 class="section-heading" style="font-size:14px;">📊 장별 현재 점수 현황 (클릭 시 해당 장으로 이동)</h3>' + statusGridHtml + '</div>' +
+      '</div>';
+  }
+}
+
+// =========================================================================
+// 7-3. [비폭력 대화 자료실] 우측 게시판 글 작성 · 수정 · 저장 · 삭제 & 미디어 삽입
 // =========================================================================
 window.startNewBoardPost = function() {
   if (!isCurrentUserMaster() || !state.currentResourceChapterId) return;
@@ -2181,7 +3843,6 @@ function renderResourceBoardWorkspace() {
   var mediaKey = 'RES_' + activeCh.id;
   var mediaList = state.mediaLibrary[mediaKey] || [];
 
-  // 마스터 전용: 글 작성/수정 폼
   var editorHtml = '';
   if (isMaster && state.editingBoardPost) {
     var isEditMode = !!state.editingBoardPost.postId;
@@ -2226,8 +3887,9 @@ function renderResourceBoardWorkspace() {
         '<div style="margin-bottom:10px;">' +
           '<input type="text" id="boardPostTitleInput" class="board-title-input" value="' + escapeHtml(state.editingBoardPost.title) + '" oninput="handleBoardPostTitleInput(this.value)" placeholder="게시글 제목을 입력하세요..." />' +
         '</div>' +
+        buildImgResizeToolbarHtml('boardPostRichEditor') +
         toolbarHtml +
-        '<div id="boardPostRichEditor" class="rich-editor-area" contenteditable="true" oninput="handleBoardPostRichInput()" data-placeholder="비폭력 대화 자료 내용을 자유롭게 작성하세요. 글씨체와 굵기를 바꾸고 아래 미디어 보관함에서 이미지·음성·영상을 삽입할 수 있습니다...">' + (state.editingBoardPost.contentHtml || '') + '</div>' +
+        '<div id="boardPostRichEditor" class="rich-editor-area" contenteditable="true" onclick="handleEditorImageClick(event, \'boardPostRichEditor\')" oninput="handleBoardPostRichInput()" data-placeholder="비폭력 대화 자료 내용을 자유롭게 작성하세요. 삽입된 이미지를 클릭하면 상단에 크기 조절 버튼이 나타납니다...">' + (state.editingBoardPost.contentHtml || '') + '</div>' +
         '<div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">' +
           '<button type="button" onclick="cancelBoardPostEdit()" class="btn">취소</button>' +
           '<button type="button" onclick="saveBoardPost()" class="btn btn-primary" ' + (state.isSavingBoardPost ? 'disabled' : '') + '>' + saveBtnLabel + '</button>' +
@@ -2235,7 +3897,6 @@ function renderResourceBoardWorkspace() {
       '</div>';
   }
 
-  // 마스터 전용: 해당 자료 챕터용 미디어 업로드 보관함
   var vaultHtml = '';
   if (isMaster) {
     var uploadBtnText = state.isUploadingMedia ? '⏳ 업로드 중...' : '📤 이미지 · 음성 · 영상 업로드';
@@ -2270,7 +3931,6 @@ function renderResourceBoardWorkspace() {
       '</div>';
   }
 
-  // 게시글 목록 렌더링
   var postsHtml = '';
   if (posts.length === 0) {
     postsHtml = '<div style="text-align:center; padding:34px 16px; background:var(--sage-surface); border:1.5px dashed var(--sage-border); border-radius:16px; color:var(--ink-sub); font-size:13.5px;">' +
@@ -2331,7 +3991,6 @@ window.insertMediaIntoBoardPost = function(mediaKey, mediaId) {
 
   var insertHtml = buildMediaEmbedHtml(item.mediaType, item.fileUrl, item.fileName);
 
-  // 글쓰기 창이 닫혀 있으면 자동으로 새 글 작성 모드를 연 뒤 본문에 삽입
   if (!state.editingBoardPost) {
     state.isWritingNewBoardPost = true;
     state.editingBoardPost = { postId: '', title: item.fileName, contentHtml: insertHtml };
@@ -2351,7 +4010,7 @@ window.insertMediaIntoBoardPost = function(mediaKey, mediaId) {
 };
 
 // =========================================================================
-// 7-2. 리치 텍스트 에디터 · 미디어 보관함 및 1~14장 마스터 책 노트
+// 7-4. 리치 텍스트 에디터 · 미디어 보관함 · 책 노트
 // =========================================================================
 window.execRichCmd = function(chId, cmd, val) {
   var ed = document.getElementById('masterRichEditor_' + chId);
@@ -2382,7 +4041,6 @@ function compressImageFileToSafeDataUrl(file) {
     reader.onload = function(e) {
       var img = new Image();
       img.onload = function() {
-        // 가로 최대 폭을 720px로 조정하여 모든 스크린샷/PNG가 시트 셀 한도(48,000자) 이내로 압축되도록 보장
         var maxW = 720;
         var scale = img.width > maxW ? (maxW / img.width) : 1;
         var w = Math.round(img.width * scale);
@@ -2391,7 +4049,6 @@ function compressImageFileToSafeDataUrl(file) {
         canvas.width = w;
         canvas.height = h;
         var ctx = canvas.getContext('2d');
-        // 투명 배경 PNG를 흰색 배경 JPEG로 변환해 용량을 1/5로 절감
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
@@ -2568,7 +4225,7 @@ function buildMediaEmbedHtml(mediaType, fileUrl, fileName) {
   var safeUrl = escapeHtml(fileUrl);
   var safeName = escapeHtml(fileName || '첨부 미디어');
   if (mediaType === 'image') {
-    return '<div class="note-media-embed" contenteditable="false"><img src="' + safeUrl + '" alt="' + safeName + '" /><div class="note-media-caption">🖼️ ' + safeName + '</div></div><p><br></p>';
+    return '<div class="note-media-embed" contenteditable="false"><img src="' + safeUrl + '" alt="' + safeName + '" style="width:75%; max-width:100%;" /><div class="note-media-caption">🖼️ ' + safeName + ' (이미지를 클릭하면 크기를 조절할 수 있습니다)</div></div><p><br></p>';
   }
   if (mediaType === 'audio') {
     if (fileUrl.indexOf('data:audio/') === 0) {
@@ -2658,7 +4315,6 @@ function renderBookNoteSectionHtml(ch) {
   var masterNote = state.masterBookNotes[ch.id];
   var hasMasterNote = masterNote && masterNote.text && masterNote.text.trim().length > 0;
 
-  // [A] 일반 학습자 화면: 마스터가 작성한 서식·미디어 책 노트를 그대로 열람
   if (!isMaster) {
     if (!hasMasterNote) {
       return '<div class="book-note-box">' +
@@ -2682,9 +4338,9 @@ function renderBookNoteSectionHtml(ch) {
     '</div>';
   }
 
-  // [B] 마스터(ysgutman) 화면: 1) 서식·미디어 리치 에디터 + 2) [마스터 전용] 미디어 업로드 보관함
   var isEditingMaster = !hasMasterNote || !!state.editingMasterNote[ch.id];
   var masterBoxHtml = '';
+  var edId = 'masterRichEditor_' + ch.id;
 
   if (isEditingMaster) {
     var currentHtml = state.draftMasterNotes[ch.id] !== undefined
@@ -2726,10 +4382,11 @@ function renderBookNoteSectionHtml(ch) {
     masterBoxHtml = '<div class="book-note-box">' +
       '<div class="book-note-header">' +
         '<div class="book-note-title">👑 ' + ch.title + ' — 마스터 책 내용 노트 작성·수정 (서식·미디어 지원)</div>' +
-        '<span class="book-note-meta">글씨체·굵기·이미지·음성·영상이 그대로 저장됩니다</span>' +
+        '<span class="book-note-meta">삽입된 이미지를 클릭하면 크기를 조절할 수 있습니다</span>' +
       '</div>' +
+      buildImgResizeToolbarHtml(edId) +
       toolbarHtml +
-      '<div id="masterRichEditor_' + ch.id + '" class="rich-editor-area" contenteditable="true" oninput="handleMasterRichInput(' + ch.id + ')" data-placeholder="이 장의 비폭력 대화 책 본문과 핵심 요약을 입력하세요. 위 도구모음으로 글씨체·진하게를 조절하고, 아래 미디어 보관함에서 업로드한 이미지·음성·영상을 클릭해 삽입할 수 있습니다...">' + currentHtml + '</div>' +
+      '<div id="' + edId + '" class="rich-editor-area" contenteditable="true" onclick="handleEditorImageClick(event, \'' + edId + '\')" oninput="handleMasterRichInput(' + ch.id + ')" data-placeholder="이 장의 비폭력 대화 책 본문과 핵심 요약을 입력하세요...">' + currentHtml + '</div>' +
       '<div class="book-note-actions">' +
         '<span style="font-size:11.5px; color:var(--ink-sub);">마스터 계정: ysgutman</span>' +
         '<div style="display:flex; gap:6px;">' + cancelBtn +
@@ -2925,7 +4582,7 @@ window.deleteMasterBookNote = function(chId) {
 };
 
 // =========================================================================
-// 7-3. [마스터 전용] 아이디별 학습 진행사항 및 단계별 답안·점수 대시보드 모달
+// 7-5. [마스터 전용] 아이디별 학습 진행사항 및 단계별 답안·점수 대시보드 모달
 // =========================================================================
 window.openMasterProgressModal = function() {
   if (!isCurrentUserMaster()) {
@@ -3044,7 +4701,7 @@ window.loadMasterProgressModal = function(showLoading) {
 };
 
 // =========================================================================
-// 7-4. 1~14장 완주 판정 및 NVC 마스터 인증서(PDF 출력 / JPG 다운로드)
+// 7-6. 1~14장 완주 판정 및 NVC 마스터 인증서(PDF 출력 / JPG 다운로드)
 // =========================================================================
 function isAll14ChaptersCompleted() {
   for (var i = 1; i <= 14; i++) {
@@ -3064,43 +4721,15 @@ function checkCompletionAndCertificate(autoPopupOnFinish) {
   if (completed && autoPopupOnFinish && !state.celebratedShown) {
     state.celebratedShown = true;
     setTimeout(function() {
-      openCertificateModal();
+      setPartFilter('certificate');
     }, 450);
   }
 }
 
 window.openCertificateModal = function() {
   if (!state.currentUser) return;
-  var totalSum = 0;
-  for (var i = 1; i <= 14; i++) totalSum += (state.chapterScores[i] || 0);
-  var avgScore = Math.round(totalSum / 14);
-  var today = new Date();
-  var dateStr = today.getFullYear() + '년 ' + (today.getMonth() + 1) + '월 ' + today.getDate() + '일';
-  var certNo = 'NVC-' + today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + String(today.getDate()).padStart(2, '0') + '-' + state.currentUser.userId.toUpperCase();
-
   var body = document.getElementById('certificateModalBody');
-  body.innerHTML =
-    '<div id="certificatePrintArea" class="cert-frame">' +
-      '<div class="cert-badge-top">CERTIFICATE OF NVC MASTERY · 제 ' + escapeHtml(certNo) + ' 호</div>' +
-      '<div class="cert-main-title">NVC 마스터 인증서</div>' +
-      '<div class="cert-sub-title">NONVIOLENT COMMUNICATION MASTERY ACADEMY (CHAPTERS 1–14)</div>' +
-      '<div class="cert-recipient">성명: ' + escapeHtml(state.currentUser.displayName) + ' (' + escapeHtml(state.currentUser.userId) + ')</div>' +
-      '<div class="cert-body-text">' +
-        '위 사람은 <strong>NVC 마스터리 아카데미</strong>의 비폭력 대화 워크북 제1장(마음으로 주기)부터 제14장(NVC로 감사 표현하기)까지 전 과정을 성실히 이수하고, ' +
-        '관찰·느낌·욕구·부탁의 4요소 및 공감적 경청과 갈등 중재 역량 기준을 모두 통과하였으므로 <strong>NVC 마스터</strong> 자격을 인증합니다.' +
-      '</div>' +
-      '<div class="cert-stats-pill">' +
-        '<span>📚 이수 과정: 제1장 ~ 제14장 (14/14장 완주)</span>' +
-        '<span>⭐ 종합 평균 성취도: ' + avgScore + '점 / 100점</span>' +
-      '</div>' +
-      '<div class="cert-footer">' +
-        '<div>발급일자: ' + dateStr + '</div>' +
-        '<div style="margin-top:8px; font-size:15px; font-weight:800; color:var(--sage-800);">' +
-          'NVC 마스터리 아카데미 아카데미장 (마스터 안샘) <span class="cert-seal">NVC<br>인증인</span>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-
+  body.innerHTML = buildCertificateCardHtml();
   document.getElementById('certificateModal').classList.add('open');
 };
 
@@ -3283,7 +4912,7 @@ function syncRecordToSheet(submittedText, aiFeedback) {
 }
 
 // =========================================================================
-// 9. UI 초기화, 네비게이션(4칸 탭 + 비폭력 대화 자료실 챕터) 및 워크스페이스 렌더링
+// 9. UI 초기화, 네비게이션(좌측 8칸 메뉴 + 3단 GROK 레이아웃 + 라우팅) 및 워크스페이스 렌더링
 // =========================================================================
 function init() {
   renderAppendixContent();
@@ -3294,6 +4923,15 @@ function init() {
   } else {
     renderAuthOrApp();
   }
+
+  window.addEventListener('scroll', function() {
+    if (window.scrollY <= 30) {
+      var sb = document.getElementById('leftSidebar');
+      if (sb && sb.scrollTop > 0) {
+        sb.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  }, { passive: true });
 
   document.addEventListener('visibilitychange', function() {
     if (document.visibilityState === 'visible' && state.currentUser) {
@@ -3310,21 +4948,33 @@ function updateHeaderUI() {
 
   if (!state.currentUser) {
     actionsEl.innerHTML =
-      '<button type="button" onclick="openAppendixModal()" class="btn btn-amber-soft">📚 부록 사전</button>';
+      '<span class="badge-pill" style="background:var(--sage-soft); color:var(--sage-800); border:1px solid var(--sage-200);">🌿 비로그인 체험 모드 (우측에서 추측 게임 가능)</span>';
     return;
   }
 
   var apiActive = !!(state.apiKey || isGasEnvironment());
   var isMaster = isCurrentUserMaster();
   var userPillStyle = isMaster
-    ? 'background:var(--amber-50); color:var(--amber-800); border:1.5px solid var(--amber-200);'
-    : 'background:var(--sage-soft); color:var(--sage-800); border:1.5px solid var(--sage-200);';
+    ? 'background:var(--amber-50); color:var(--amber-800); border:1.5px solid var(--amber-200); padding:6px 13px; font-size:12.5px;'
+    : 'background:var(--sage-soft); color:var(--sage-800); border:1.5px solid var(--sage-200); padding:6px 13px; font-size:12.5px;';
 
-  var certBtnHtml = isAll14ChaptersCompleted()
-    ? '<button type="button" onclick="openCertificateModal()" class="btn btn-forest">🏆 NVC 마스터 인증서</button>'
-    : '';
+  actionsEl.innerHTML =
+    '<span class="badge-pill" style="' + userPillStyle + '">' + (isMaster ? '👑 ' : '🌿 ') + escapeHtml(state.currentUser.displayName) + ' (' + escapeHtml(state.currentUser.userId) + ')</span>' +
+    '<button type="button" onclick="openApiModal()" class="btn"><span class="status-dot ' + (apiActive ? 'dot-green' : 'dot-amber') + '"></span><span>' + (isGasEnvironment() ? 'AI 연결됨' : 'AI 연결됨 (API 키)') + '</span></button>' +
+    '<button type="button" onclick="logoutUser()" class="btn btn-danger-soft">로그아웃</button>';
+}
 
-  var masterControlsHtml = isMaster
+function updateBottomToolsBar() {
+  var bar = document.getElementById('bottomToolsBar');
+  if (!bar) return;
+  if (!state.currentUser) {
+    bar.style.display = 'none';
+    return;
+  }
+  bar.style.display = 'flex';
+  var isMaster = isCurrentUserMaster();
+
+  var masterBtns = isMaster
     ? '<button type="button" onclick="openMasterProgressModal()" class="btn btn-purple-soft">📊 학습자 진도·답안 현황</button>' +
       '<label class="toggle-pill">' +
         '<input type="checkbox" id="unlockAllToggle" ' + (state.unlockAll ? 'checked' : '') + ' onchange="toggleUnlockAll(this.checked)">' +
@@ -3332,30 +4982,45 @@ function updateHeaderUI() {
       '</label>'
     : '';
 
-  actionsEl.innerHTML =
-    certBtnHtml +
-    masterControlsHtml +
-    '<button type="button" onclick="openAppendixModal()" class="btn btn-amber-soft">📚 부록 사전</button>' +
-    '<button type="button" onclick="loadFromServer(true, false)" class="btn btn-sage-soft">🔄 실시간 동기화</button>' +
-    '<span class="badge-pill" style="' + userPillStyle + '">' + (isMaster ? '👑 ' : '🌿 ') + escapeHtml(state.currentUser.displayName) + ' (' + escapeHtml(state.currentUser.userId) + ')</span>' +
-    '<button type="button" onclick="openApiModal()" class="btn"><span class="status-dot ' + (apiActive ? 'dot-green' : 'dot-amber') + '"></span><span>' + (isGasEnvironment() ? 'AI 연결됨' : 'API 키') + '</span></button>' +
-    '<button type="button" onclick="exportPortfolio()" class="btn btn-primary">리포트 저장</button>' +
-    '<button type="button" onclick="logoutUser()" class="btn btn-danger-soft">로그아웃</button>';
+  bar.innerHTML =
+    masterBtns +
+    '<button type="button" onclick="openAppendixModal()" class="btn btn-amber-soft">📚 부록 사전</button>';
+}
+
+function updatePartTabActiveClasses(activeKey) {
+  var map = {
+    all: 'part-tab',
+    1: 'part-tab',
+    2: 'part-tab',
+    resources: 'part-tab res-tab',
+    freeboard: 'part-tab free-tab',
+    certificate: 'part-tab cert-tab',
+    learn: 'part-tab learn-tab',
+    grok: 'part-tab grok-tab'
+  };
+  Object.keys(map).forEach(function(k) {
+    var el = document.getElementById('pt_' + k);
+    if (el) {
+      el.className = map[k] + (String(activeKey) === String(k) ? ' active' : '');
+    }
+  });
 }
 
 window.setPartFilter = function(part) {
   state.partFilter = part;
-  ['all', 1, 2, 'resources'].forEach(function(p) {
-    var el = document.getElementById('pt_' + p);
-    if (el) {
-      el.className = 'part-tab' + (p === 'resources' ? ' res-tab' : '') + (state.partFilter === p ? ' active' : '');
-    }
-  });
+  updatePartTabActiveClasses(part);
+
+  var mainEl = document.getElementById('mainApp');
+  if (mainEl) {
+    mainEl.className = (part === 'grok') ? 'grok-3col' : '';
+  }
+
   if (part === 'resources' && state.resourceChapters.length > 0 && !state.currentResourceChapterId) {
     state.currentResourceChapterId = state.resourceChapters[0].id;
   }
   renderSidebar();
   renderWorkspace();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
 function isChapterUnlocked(chId) {
@@ -3372,13 +5037,13 @@ window.toggleUnlockAll = function(checked) {
 
 window.selectChapter = function(chId) {
   if (!isChapterUnlocked(chId)) return;
-  if (state.partFilter === 'resources') {
+  if (['resources', 'freeboard', 'certificate', 'grok', 'learn'].indexOf(state.partFilter) >= 0) {
     state.partFilter = 'all';
-    ['all', 1, 2, 'resources'].forEach(function(p) {
-      var el = document.getElementById('pt_' + p);
-      if (el) el.className = 'part-tab' + (p === 'resources' ? ' res-tab' : '') + (p === 'all' ? ' active' : '');
-    });
+    updatePartTabActiveClasses('all');
   }
+  var mainEl = document.getElementById('mainApp');
+  if (mainEl) mainEl.className = '';
+
   state.currentChapter = chId;
   renderSidebar();
   renderWorkspace();
@@ -3426,6 +5091,40 @@ function renderSidebar() {
 
       nav.innerHTML = addBtnHtml + resListHtml;
     }
+  } else if (state.partFilter === 'freeboard') {
+    var noticeCnt = state.freePosts.filter(function(p) { return p.isNotice; }).length;
+    var normalCnt = state.freePosts.length - noticeCnt;
+    nav.innerHTML =
+      '<div style="background:var(--blue-50); border:1.5px solid var(--blue-200); border-radius:13px; padding:12px; font-size:12.5px; color:var(--blue-800); line-height:1.6;">' +
+        '<strong>💬 자유게시판 안내</strong><br>' +
+        '• 공지사항: <strong>' + noticeCnt + '건</strong> (상단 고정)<br>' +
+        '• 전체 게시글: <strong>' + normalCnt + '건</strong><br>' +
+        '• 본인 작성 글 수정·삭제 및 비밀글 작성을 지원합니다.' +
+      '</div>';
+  } else if (state.partFilter === 'certificate') {
+    var passedCnt = CHAPTERS.filter(function(c) { return (state.chapterScores[c.id] || 0) >= 80; }).length;
+    nav.innerHTML =
+      '<div style="background:var(--sage-soft); border:1.5px solid var(--sage-200); border-radius:13px; padding:12px; font-size:12.5px; color:var(--sage-800); line-height:1.6;">' +
+        '<strong>🏆 이수증 발급 기준</strong><br>' +
+        '• 현재 수료 현황: <strong>' + passedCnt + ' / 14장</strong><br>' +
+        '• 14개 장 모두 80점 이상 달성 시 우측 화면에서 이수증 출력 및 JPG·PDF 다운로드가 가능합니다.' +
+      '</div>';
+  } else if (state.partFilter === 'grok') {
+    nav.innerHTML =
+      '<div style="background:var(--amber-50); border:1.5px solid var(--amber-200); border-radius:13px; padding:12px; font-size:12.5px; color:var(--amber-800); line-height:1.6;">' +
+        '<strong>🃏 GROK 카드 게임 안내</strong><br>' +
+        '• 가운데 느낌 카드 <strong>60장</strong> · 욕구 카드 <strong>60장</strong><br>' +
+        '• 오른쪽 고정 칸으로 카드를 끌어다 놓거나(드래그 앤 드롭) 카드를 클릭해 선택하세요.' +
+      '</div>';
+  } else if (state.partFilter === 'learn') {
+    nav.innerHTML =
+      '<div style="background:var(--blue-50); border:1.5px solid var(--blue-200); border-radius:13px; padding:12px; font-size:12.5px; color:var(--blue-800); line-height:1.6;">' +
+        '<strong>📖 감정과 욕구 익히기</strong><br>' +
+        '• 1. 감정 단어 60개 의미 & 예시 2개<br>' +
+        '• 2. 욕구 단어 60개 의미 & 예시 2개<br>' +
+        '• 3·4. 감정·욕구 객관식 각 15제<br>' +
+        '• 5·6. 예시 빈칸 주관식 각 15제' +
+      '</div>';
   } else {
     var visibleChapters = CHAPTERS.filter(function(c) {
       var partMatch = state.partFilter === 'all' ? true : (state.partFilter === 1 ? c.id <= 6 : c.id >= 7);
@@ -3557,8 +5256,29 @@ function renderWorkspace() {
   var ws = document.getElementById('workspace');
   if (!ws || !state.currentUser) return;
 
+  if (state.partFilter !== 'grok') {
+    var rp = document.getElementById('grokRightPanel');
+    if (rp) rp.innerHTML = '';
+  }
+
   if (state.partFilter === 'resources') {
     renderResourceBoardWorkspace();
+    return;
+  }
+  if (state.partFilter === 'freeboard') {
+    renderFreeBoardWorkspace();
+    return;
+  }
+  if (state.partFilter === 'certificate') {
+    renderCertificateWorkspace();
+    return;
+  }
+  if (state.partFilter === 'grok') {
+    renderGrokGameWorkspace();
+    return;
+  }
+  if (state.partFilter === 'learn') {
+    renderLearnVocabWorkspace();
     return;
   }
 
@@ -3718,7 +5438,7 @@ window.evaluateWriting = async function(chId) {
 };
 
 // =========================================================================
-// 10. 부록 모달 제어 & 포트폴리오 내보내기
+// 10. 부록 모달 제어
 // =========================================================================
 window.switchAppTab = function(tabKey) {
   ['vocab', 'flow', 'feedback', 'guide'].forEach(function(k) {
@@ -3753,38 +5473,6 @@ window.closeApiModal = function() { document.getElementById('apiModal').classLis
 window.saveApiKey = function() { state.apiKey = document.getElementById('apiKeyInput').value.trim(); safeSetItem('nvc_gemini_api_key', state.apiKey); updateHeaderUI(); window.closeApiModal(); };
 window.openAppendixModal = function() { document.getElementById('appendixModal').classList.add('open'); };
 window.closeAppendixModal = function() { document.getElementById('appendixModal').classList.remove('open'); };
-
-window.exportPortfolio = function() {
-  if (!state.currentUser) return;
-  var date = new Date().toLocaleDateString('ko-KR'), learner = state.currentUser.displayName;
-  var md = "# NVC 마스터리 아카데미 (1~14장) 훈련 포트폴리오\n- **학습자:** " + learner + " (" + state.currentUser.userId + ")\n- **발급일:** " + date + "\n\n## 1. 장별 역량 성취도 (1장 ~ 14장)\n";
-  CHAPTERS.forEach(function(c) { md += "- **" + c.title + ":** " + (state.chapterScores[c.id] || 0) + "점 / 100점\n"; });
-  md += "\n## 2. 마스터 책 내용 및 핵심 노트\n";
-  var hasAnyNote = false;
-  CHAPTERS.forEach(function(c) {
-    var note = state.masterBookNotes[c.id];
-    if (note && note.text) {
-      hasAnyNote = true;
-      var plainNote = String(note.text).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-      md += "### " + c.title + "\n" + plainNote + "\n\n";
-    }
-  });
-  if (!hasAnyNote) md += "- 저장된 책 내용 노트가 없습니다.\n\n";
-  md += "## 3. 실전 문장 변환 실습 기록\n";
-  CHAPTERS.forEach(function(c) {
-    var sub = state.writingSubmissions[c.id];
-    if (sub && sub.text) md += "### " + c.title + "\n- **제출 문장:** " + sub.text + "\n\n";
-  });
-  if (state.wrongNotes.length > 0) {
-    md += "## 4. 집중 복습이 필요한 자칼 언어 패턴\n";
-    state.wrongNotes.forEach(function(w) { md += "- [제" + w.ch + "장] " + w.trap + "\n"; });
-  }
-  var blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = "NVC_14장_트레이닝_포트폴리오_" + learner + "_" + new Date().toISOString().slice(0,10) + ".md";
-  a.click();
-};
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
