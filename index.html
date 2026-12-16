@@ -981,7 +981,7 @@
 // 0. 안전 스토리지 및 기기/권한 판별 헬퍼
 // =========================================================================
 var MASTER_ID = 'ysgutman';
-var DEFAULT_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwpRCLyCWg3Aw9EeksthczNBSqujbrjcB-PJeuMudgEbb4t1DhUFYo_EOujxzBCfV65/exec';
+var DEFAULT_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwHcPUXvmsJYFyhESKfd09jcjoDJpj5HGrCB3_sOJs2qGDXkYaQSMxpO4vRUtFqCXX6qg/exec';
 var memoryStore = {};
 function safeGetItem(k) { try { return window.localStorage.getItem(k) || memoryStore[k] || ''; } catch (e) { return memoryStore[k] || ''; } }
 function safeSetItem(k, v) { memoryStore[k] = v; try { window.localStorage.setItem(k, v); } catch (e) {} }
